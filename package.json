@@ -1,0 +1,1 @@
+{"name":"ptolemy-explorable","private":true,"type":"module","scripts":{"test":"node tests/geometry.test.mjs","test:browser":"playwright test"},"devDependencies":{"@playwright/test":"1.65.1","@axe-core/playwright":"4.14.1"}}

@@ -1,0 +1,60 @@
+import {Diagram, products, onCircle, construction, distance} from './geometry.js';
+const diagrams=new Map();document.querySelectorAll('.geometry').forEach(root=>diagrams.set(root.id,new Diagram(root)));
+const themeButton=document.querySelector('#theme-toggle');function themeLabel(){const dark=document.documentElement.dataset.theme==='dark';themeButton.setAttribute('aria-label',`Switch to ${dark?'light':'dark'} theme`);themeButton.textContent=dark?'☼':'☾';}themeLabel();themeButton.addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('ptolemy-theme',theme);}catch(e){}themeLabel();});
+let scrollFrame=0;function readingProgress(){const max=document.documentElement.scrollHeight-innerHeight;const percent=max>0?Math.min(100,scrollY/max*100):100;const p=document.querySelector('#reading-progress');p.style.width=`${percent}%`;p.setAttribute('aria-valuenow',Math.round(percent));scrollFrame=0;}addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(readingProgress);},{passive:true});addEventListener('resize',readingProgress);readingProgress();
+document.querySelectorAll('.unlock-d,.unlock-all').forEach(input=>input.addEventListener('change',()=>diagrams.get(input.dataset.target).setUnlocked(input.classList.contains('unlock-all'),input.checked)));
+document.querySelectorAll('[data-display]').forEach(input=>input.addEventListener('change',()=>{const d=diagrams.get('sandbox');d.visible[input.dataset.display]=input.checked;d.render();}));
+document.querySelectorAll('.randomise').forEach(b=>b.addEventListener('click',()=>{const d=diagrams.get(b.dataset.target);d.randomise();}));document.querySelectorAll('.reset-external').forEach(b=>b.addEventListener('click',()=>diagrams.get(b.dataset.target).reset()));
+const captions={square:['The square connection','All four sides are s. Both diagonals are d.','d² = s² + s² = 2s²'],rectangle:['Hello again, Pythagoras.','Opposite sides match: a with a, b with b. Both diagonals are d.','d² = a² + b²'],trapezoid:['An isosceles trapezoid.','The legs are equal, and so are the diagonals. Call the bases a and b, each leg c.','d² = ab + c²']};
+document.querySelectorAll('.preset-buttons').forEach(group=>{const d=diagrams.get(group.dataset.target);group.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{group.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});const speed=Number(document.querySelector('.preset-speed')?.value||1);if(d.freeD){d.setUnlocked(false,false);const toggle=document.querySelector('.unlock-d');if(toggle)toggle.checked=false;}d.preset(button.dataset.preset,speed);if(group.dataset.target==='preset-diagram'){const cap=document.querySelector('.preset-caption'),v=captions[button.dataset.preset];cap.querySelector('h3').textContent=v[0];cap.querySelector('p').textContent=v[1];cap.querySelector('.step-equation').textContent=v[2];}}));});
+if(diagrams.has('preset-diagram')){diagrams.get('preset-diagram').preset('square',0);document.querySelector('.preset-replay').addEventListener('click',()=>{const d=diagrams.get('preset-diagram');d.reset();d.preset(d.lastPreset||'square',Number(document.querySelector('.preset-speed').value));});}
+// A fixed correspondence makes the smaller triangles directly comparable.
+function triangleComparison(step){if(step===3)return [['A','B','P'],['D','B','C']];if(step===5)return [['A','B','D'],['P','B','C']];return null;}
+document.querySelectorAll('.proof-player').forEach(player=>{
+  const diagram=diagrams.get('proof-diagram'),steps=[...player.querySelectorAll('.proof-step')];
+  const prev=player.querySelector('.prev'),next=player.querySelector('.next'),comp=player.querySelector('.compare-triangles');
+  let n=0;
+  function compare(replay=false){
+    const pair=triangleComparison(n);comp.replaceChildren();
+    if(replay)comp.classList.remove('active');
+    if(!pair)return;
+    const vertices={A:diagram.points[0],B:diagram.points[1],C:diagram.points[2],D:diagram.points[3],P:construction(diagram.points)};
+    pair.forEach((names,i)=>{
+      if(i){const equal=document.createElement('span');equal.textContent='∼';comp.append(equal);}
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 140 80');
+      const [a,b,c]=names.map(key=>vertices[key]),len=distance(a,b),ux=(b.x-a.x)/len,uy=(b.y-a.y)/len;
+      const raw=[{x:0,y:0},{x:len,y:0},{x:(c.x-a.x)*ux+(c.y-a.y)*uy,y:-Math.abs((c.x-a.x)*uy-(c.y-a.y)*ux)}];
+      const minX=Math.min(...raw.map(p=>p.x)),maxX=Math.max(...raw.map(p=>p.x)),height=Math.max(.01,-raw[2].y);
+      const scale=Math.min(104/Math.max(.01,maxX-minX),44/height),points=raw.map(p=>({x:18+(p.x-minX)*scale,y:62+p.y*scale}));
+      svg.innerHTML=`<polygon points="${points.map(p=>`${p.x},${p.y}`).join(' ')}"/>${points.map((p,j)=>`<text x="${p.x-4}" y="${p.y+(j===2?-5:13)}">${names[j]}</text>`).join('')}`;
+      comp.append(svg);
+    });
+    if(replay)requestAnimationFrame(()=>comp.classList.add('active'));
+  }
+  function show(replay=false){
+    steps.forEach((s,i)=>s.hidden=i!==n);player.dataset.step=n;
+    player.querySelector('.step-count').textContent=`${String(n+1).padStart(2,'0')} / 07`;
+    player.querySelector('.step-track span').style.width=`${(n+1)/7*100}%`;
+    prev.disabled=n===0;next.disabled=n===6;next.textContent=n===6?'Proof complete ✓':'Next idea →';
+    diagram.setStep(n,replay);compare(replay);
+  }
+  diagram.root.addEventListener('geometrychange',()=>compare());
+  prev.addEventListener('click',()=>{if(n>0){n--;show(true);}});
+  next.addEventListener('click',()=>{if(n<6){n++;show(true);}});
+  player.querySelector('.replay').addEventListener('click',()=>show(true));
+  player.querySelector('.speed').addEventListener('change',e=>{player.style.setProperty('--motion',`${900*Number(e.target.value)}ms`);show(true);});
+  show();
+});
+document.querySelectorAll('.print-button').forEach(b=>b.addEventListener('click',()=>window.print()));
+// KaTeX is optional: meaningful Unicode mathematics remains when the CDN is offline.
+function typeset(){if(window.katex)document.querySelectorAll('[data-tex]').forEach(e=>{try{window.katex.render(e.dataset.tex,e,{throwOnError:false,output:'htmlAndMathml'});}catch(error){}});}if(document.readyState==='complete')typeset();else addEventListener('load',typeset,{once:true});
+function buildQuiz(){const container=document.querySelector('#questions');if(!container)return;container.replaceChildren();let score=0;document.querySelector('#score').textContent='0 / 6';const integer=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const a=integer(3,9),b=integer(10,16),s=integer(3,10);const m=products([-.9,.1,1.5,3.1].map(onCircle));const scale=integer(2,7),known={};for(const [k,v]of Object.entries(m.lengths))known[k]=v*scale;const randomAngles=[-2.6,-.7,.7,2.3].map(t=>t+(Math.random()-.5)*.1),other=products(randomAngles.map(onCircle)),sideSum=other.right;const yes=Math.random()>.5,diagonalProduct=yes?sideSum:sideSum*.85;const n=integer(2,8),pb=integer(2,8);const quizzes=[
+{title:`A cyclic rectangle has side lengths ${a} and ${b}. What is the product AC × BD?`,answer:a*a+b*b,hint:`Opposite sides have equal lengths. Try ${a} × ${a} + ${b} × ${b}.`,explanation:`Both diagonals have length d, so d² = ${a*a} + ${b*b} = ${a*a+b*b}. Pythagoras is inside Ptolemy!`},
+{title:`A square has side length ${s}. How long is one diagonal?`,answer:s*Math.sqrt(2),hint:`First find d² = 2 × ${s}². Then take a square root.`,explanation:`d = ${s}√2 = ${(s*Math.sqrt(2)).toFixed(4)}.`},
+{title:'Find the missing diagonal BD.',text:`A cyclic quadrilateral has AB = ${known.AB.toFixed(6)}, CD = ${known.CD.toFixed(6)}, AD = ${known.AD.toFixed(6)}, BC = ${known.BC.toFixed(6)}, AC = ${known.AC.toFixed(6)}.`,answer:known.BD,hint:'Add the two opposite-side products, then divide by AC.',explanation:`BD = (AB × CD + AD × BC) / AC ≈ ${known.BD.toFixed(4)}. (Given lengths are rounded to six decimals.)`},
+{title:'Does the converse certify that this shape is cyclic?',text:`For four distinct noncollinear points in boundary order, AB × CD + AD × BC = ${sideSum.toFixed(6)} and AC × BD = ${diagonalProduct.toFixed(6)}. Treat the displayed values as exact.`,answer:yes?'yes':'no',choices:[['yes','Yes, it is cyclic'],['no','No, the products differ']],hint:'For a nondegenerate quadrilateral, equality is exactly the cyclic condition. Compare the two products.',explanation:yes?'The products agree. By the converse of Ptolemy’s theorem, the quadrilateral is cyclic.':'The diagonal product is smaller. Equality fails, so the quadrilateral is not cyclic.'},
+{title:'An equilateral triangle has vertices A, B, C on a circle. P is on the arc BC that does not contain A.',text:`If PB = ${n} and PC = ${pb}, what is PA?`,answer:n+pb,hint:'Use cyclic order A, B, P, C. Ptolemy says AP × BC = AB × PC + AC × PB. All triangle sides are equal.',explanation:`Cancel the common side length to get PA = PB + PC = ${n+pb}.`},
+{title:'Which pair contains exactly the two diagonals of ABCD?',answer:'AC, BD',choices:[['AB, CD','AB and CD'],['AC, BD','AC and BD'],['AD, BC','AD and BC']],hint:'A diagonal joins opposite corners, skipping one vertex.',explanation:'AC and BD join opposite corners. AB with CD, and AD with BC, are the two opposite-side pairs.'}
+];quizzes.forEach((q,i)=>{const card=document.createElement('article');card.className='question';const count=document.createElement('span');count.className='question-number';count.textContent=`QUESTION ${String(i+1).padStart(2,'0')} / 06`;const heading=document.createElement('h2');heading.textContent=q.title;card.append(count,heading);if(q.text){const p=document.createElement('p');p.textContent=q.text;card.append(p);}const form=document.createElement('form'),label=document.createElement('label');label.textContent='Your answer';const input=document.createElement(q.choices?'select':'input');input.id=`answer-${i}`;input.required=true;if(q.choices){const option=document.createElement('option');option.value='';option.textContent='Choose an answer';input.append(option);for(const [value,text]of q.choices){const o=document.createElement('option');o.value=value;o.textContent=text;input.append(o);}}else{input.type='number';input.step='any';input.inputMode='decimal';}label.append(input);const button=document.createElement('button');button.className='button secondary';button.textContent='Check answer →';const feedback=document.createElement('p');feedback.className='feedback';feedback.setAttribute('aria-live','polite');form.append(label,button);card.append(form,feedback);container.append(card);let done=false;form.addEventListener('submit',e=>{e.preventDefault();const correct=q.choices?input.value===q.answer:Math.abs(Number(input.value)-q.answer)<.010001;if(correct){if(!done)score++;done=true;card.classList.add('correct');feedback.textContent=`✓ ${q.explanation}`;document.querySelector('#score').textContent=`${score} / 6`;input.disabled=true;button.disabled=true;button.textContent='Understood ✓';}else{feedback.textContent=`Try again. ${q.hint}`;input.setAttribute('aria-describedby',`feedback-${i}`);feedback.id=`feedback-${i}`;}});});}
+if(document.querySelector('#questions')){buildQuiz();document.querySelector('#new-quiz').addEventListener('click',buildQuiz);}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});

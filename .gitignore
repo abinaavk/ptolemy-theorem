@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.paperclip/
+node_modules/
+test-results/

@@ -1,0 +1,113 @@
+// Coordinates and products are kept at full precision. Round only at display time.
+export const TAU = Math.PI * 2;
+export const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+export const onCircle = angle => ({x: Math.cos(angle), y: Math.sin(angle)});
+export const initialPoints = () => [-2.28, -.45, .9, 2.6].map(onCircle);
+export function products([a,b,c,d]) {
+  const lengths = {AB:distance(a,b), BC:distance(b,c), CD:distance(c,d), AD:distance(a,d), AC:distance(a,c), BD:distance(b,d)};
+  const left=lengths.AC*lengths.BD, first=lengths.AB*lengths.CD, second=lengths.AD*lengths.BC;
+  return {lengths, left, right:first+second, first, second, gap:first+second-left};
+}
+export function construction(points) {
+  const a=points[0], c=points[2];
+  const m=products(points);
+  const t=m.lengths.AB*m.lengths.CD/(m.lengths.BD*m.lengths.AC);
+  return {x:a.x+(c.x-a.x)*t, y:a.y+(c.y-a.y)*t, t};
+}
+export function projectDistinctToCircle(points) {
+  const placed=[];
+  for(const p of points){
+    let angle=Math.atan2(p.y,p.x),candidate=onCircle(angle);
+    while(placed.some(other=>distance(other,candidate)<.045)){angle+=.05;candidate=onCircle(angle);}
+    placed.push(candidate);
+  }
+  return placed.sort((a,b)=>Math.atan2(a.y,a.x)-Math.atan2(b.y,b.x));
+}
+export function angleAt(a,b,c) {
+  const u={x:a.x-b.x,y:a.y-b.y},v={x:c.x-b.x,y:c.y-b.y};
+  return Math.acos(Math.max(-1,Math.min(1,(u.x*v.x+u.y*v.y)/(Math.hypot(u.x,u.y)*Math.hypot(v.x,v.y)))));
+}
+export function presetPoints(name) {
+  if(name==='square') return [-3*Math.PI/4,-Math.PI/4,Math.PI/4,3*Math.PI/4].map(onCircle);
+  if(name==='rectangle') {const t=Math.atan2(1,1.7);return [-Math.PI+t,-t,t,Math.PI-t].map(onCircle);}
+  return [-2.05,-1.09,.45,Math.PI-.45].map(onCircle);
+}
+const NS='http://www.w3.org/2000/svg';
+const letters=['A','B','C','D'];
+function element(name,attrs={},text='') {const e=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text)e.textContent=text;return e;}
+const screen=p=>({x:280+167*p.x,y:220+167*p.y});
+const coords=p=>`${screen(p).x},${screen(p).y}`;
+function arc(a,b,c,r=25) {
+  const o=screen(b);let start=Math.atan2(a.y-b.y,a.x-b.x),end=Math.atan2(c.y-b.y,c.x-b.x);let diff=((end-start+Math.PI*3)%TAU)-Math.PI;
+  return `M${o.x+r*Math.cos(start)},${o.y+r*Math.sin(start)} A${r},${r} 0 0 ${diff>0?1:0} ${o.x+r*Math.cos(start+diff)},${o.y+r*Math.sin(start+diff)}`;
+}
+export class Diagram {
+  constructor(root) {
+    this.root=root;this.svg=root.querySelector('svg');this.points=initialPoints();this.mode=root.dataset.mode;this.proof=root.dataset.proof==='true';this.step=0;this.free=false;this.freeD=false;this.visible={sides:this.mode==='playground',diagonals:true,angles:false};this.frame=0;this.dragPoint=null;this.animation=null;
+    this.setup();this.render();root.querySelector('.reset').addEventListener('click',()=>this.reset());
+  }
+  setup() {
+    const s=this.svg;
+    for(let x=40;x<=520;x+=24)for(let y=28;y<=412;y+=24)s.append(element('circle',{cx:x,cy:y,r:.8,class:'grid-dot','aria-hidden':'true'}));
+    s.append(element('circle',{cx:280,cy:220,r:167,class:'orbit'}));
+    this.fill=element('polygon',{class:'shape-fill'});s.append(this.fill);
+    this.highlightLayer=element('g');s.append(this.highlightLayer);
+    this.lines={};this.labels={};
+    for(const [name,color] of [['AB','blue'],['BC','green'],['CD','blue'],['AD','green'],['AC','amber'],['BD','amber']]){
+      const line=element('line',{class:`${name==='AC'||name==='BD'?'diagonal':'side'} ${color}`});s.append(line);this.lines[name]=line;
+      const label=element('text',{class:`length-label ${color}`,'text-anchor':'middle','aria-hidden':'true'});s.append(label);this.labels[name]=label;
+    }
+    this.proofLayer=element('g');s.append(this.proofLayer);
+    this.angles=element('g');s.append(this.angles);
+    this.vertices=letters.map((letter,i)=>{
+      const g=element('g',{class:'vertex',tabindex:0,role:'button','aria-label':`Move point ${letter} using arrow keys`,'data-point':letter});
+      // Radius is adjusted on resize so the hit target remains >=44 CSS pixels.
+      g.append(element('circle',{r:27,class:'hit'}),element('circle',{r:5,class:'visible'}),element('text',{'text-anchor':'middle',class:'vertex-label'},letter));
+      g.addEventListener('pointerdown',e=>{e.preventDefault();this.cancelAnimation();g.setPointerCapture(e.pointerId);this.dragPoint=this.points[i];g.classList.add('dragging');g.focus({preventScroll:true});});
+      g.addEventListener('pointermove',e=>{if(this.dragPoint&&g.hasPointerCapture(e.pointerId)){this.move(this.dragPoint,this.pointer(e));}});
+      const stop=()=>{this.dragPoint=null;g.classList.remove('dragging');};g.addEventListener('pointerup',stop);g.addEventListener('pointercancel',stop);g.addEventListener('lostpointercapture',stop);
+      g.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();this.cancelAnimation();const p=this.points[i],delta=e.shiftKey?.09:.025;if(this.free||(this.freeD&&i===3)){const q={...p};if(e.key==='ArrowLeft')q.x-=delta;if(e.key==='ArrowRight')q.x+=delta;if(e.key==='ArrowUp')q.y-=delta;if(e.key==='ArrowDown')q.y+=delta;this.move(p,q);}else{const t=Math.atan2(p.y,p.x)+(['ArrowRight','ArrowDown'].includes(e.key)?delta:-delta);this.move(p,onCircle(t));}});
+      s.append(g);return g;
+    });
+    this.resize=new ResizeObserver(()=>{const box=this.svg.getBoundingClientRect();const scale=Math.max(.01,Math.min(box.width/560,box.height/440));const r=Math.max(23,22/scale);this.vertices.forEach(g=>g.querySelector('.hit').setAttribute('r',r));});this.resize.observe(this.svg);
+  }
+  pointer(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());return{x:(p.x-280)/167,y:(p.y-220)/167};}
+  cancelAnimation(){if(this.animation)cancelAnimationFrame(this.animation);this.animation=null;}
+  move(p,q) {
+    let x=q.x,y=q.y;const index=this.points.indexOf(p);
+    if(this.free){x=Math.max(-1.4,Math.min(1.4,x));y=Math.max(-1.04,Math.min(1.04,y));}
+    else if(this.freeD&&index===3){let t=Math.atan2(y,x);const start=Math.atan2(this.points[2].y,this.points[2].x);let end=Math.atan2(this.points[0].y,this.points[0].x);while(end<start)end+=TAU;while(t<start)t+=TAU;t=Math.max(start+.05,Math.min(end-.05,t));const r=Math.max(.1,Math.min(1.03,Math.hypot(x,y)));x=r*Math.cos(t);y=r*Math.sin(t);}
+    else {const angle=Math.atan2(y,x);x=Math.cos(angle);y=Math.sin(angle);}
+    // Avoid coincident vertices: the proof needs positive side and diagonal lengths.
+    if(this.points.some(other=>other!==p&&Math.hypot(other.x-x,other.y-y)<.045))return;
+    p.x=x;p.y=y;
+    if(!this.freeD){const center=this.free?{x:this.points.reduce((s,p)=>s+p.x,0)/4,y:this.points.reduce((s,p)=>s+p.y,0)/4}:{x:0,y:0};this.points.sort((a,b)=>Math.atan2(a.y-center.y,a.x-center.x)-Math.atan2(b.y-center.y,b.x-center.x));}
+    this.queue();
+  }
+  queue(){if(!this.frame)this.frame=requestAnimationFrame(()=>{this.frame=0;this.render();});}
+  reset(){this.cancelAnimation();this.points=initialPoints();if(this.freeD){this.points[3].x*=.55;this.points[3].y*=.55;}this.render();}
+  setUnlocked(all,enabled){this.cancelAnimation();if(all)this.free=enabled;else this.freeD=enabled;if(!enabled){this.points=projectDistinctToCircle(this.points);}else if(!all){this.points[3].x*=.55;this.points[3].y*=.55;}this.render();}
+  preset(name,speed=1){this.cancelAnimation();const end=presetPoints(name),start=this.points.map(p=>({...p}));this.lastPreset=name;const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:900*speed;const began=performance.now();const tick=now=>{const t=duration?Math.min(1,(now-began)/duration):1,ease=t*t*(3-2*t);this.points=start.map((p,i)=>{let a=Math.atan2(p.y,p.x),b=Math.atan2(end[i].y,end[i].x);while(b-a>Math.PI)b-=TAU;while(b-a<-Math.PI)b+=TAU;return onCircle(a+(b-a)*ease);});this.render();if(t<1)this.animation=requestAnimationFrame(tick);else this.animation=null;};this.animation=requestAnimationFrame(tick);}
+  randomise(){this.cancelAnimation();const angles=[];for(let i=0;i<4;i++)angles.push(-Math.PI+i*Math.PI/2+.15+Math.random()*1.15);this.points=angles.map(onCircle);this.render();}
+  setStep(n,replay=false){this.step=n;this.render();if(replay){const layers=[this.proofLayer,this.highlightLayer];layers.forEach(l=>{l.classList.remove('highlight-pop');void l.getBoundingClientRect();l.classList.add('highlight-pop');});}}
+  render(){
+    const pts=this.points, m=products(pts);this.metrics=m;const names={A:0,B:1,C:2,D:3};this.fill.setAttribute('points',pts.map(coords).join(' '));
+    for(const [name,line]of Object.entries(this.lines)){const i=names[name[0]],j=names[name[1]],a=screen(pts[i]),b=screen(pts[j]);for(const [key,v]of Object.entries({x1:a.x,y1:a.y,x2:b.x,y2:b.y}))line.setAttribute(key,v);const diag=name==='AC'||name==='BD';line.style.display=diag?(this.visible.diagonals?'':'none'):((this.visible.sides||this.mode!=='playground')?'':'none');const label=this.labels[name];let x=(a.x+b.x)/2,y=(a.y+b.y)/2;if(diag){y+=(name==='AC'?15:-12);x+=(name==='AC'?12:-12);}else{const dx=x-280,dy=y-220,d=Math.hypot(dx,dy)||1;x+=dx/d*16;y+=dy/d*16;}label.setAttribute('x',x);label.setAttribute('y',y);label.textContent=`${name} ${m.lengths[name].toFixed(3)}`;label.style.display=(diag?this.visible.diagonals&&this.visible.sides:this.visible.sides)?'':'none';}
+    this.vertices.forEach((g,i)=>{const p=screen(pts[i]);g.setAttribute('transform',`translate(${p.x} ${p.y})`);const t=g.querySelector('text'),d=Math.hypot(pts[i].x,pts[i].y)||1;t.setAttribute('x',pts[i].x/d*24);t.setAttribute('y',pts[i].y/d*24+5);g.setAttribute('aria-label',`Move point ${letters[i]}. ${this.free||(this.freeD&&i===3)?'Free':'On circle'}. Use arrow keys.`);});
+    this.angles.replaceChildren();if(this.visible.angles)pts.forEach((b,i)=>{const a=pts[(i+3)%4],c=pts[(i+1)%4],t=angleAt(a,b,c);this.angles.append(element('path',{d:arc(a,b,c,26),class:'angle-arc'}));const p=screen(b);this.angles.append(element('text',{x:p.x-(b.x*42),y:p.y-(b.y*42),class:'angle-label','text-anchor':'middle'},`${(t*180/Math.PI).toFixed(1)}°`));});
+    this.renderProof();this.root.dispatchEvent(new CustomEvent('geometrychange'));
+    this.root.querySelector('[data-value=left]').textContent=m.left.toFixed(4);this.root.querySelector('[data-value=right]').textContent=m.right.toFixed(4);
+    const balanced=Math.abs(m.gap)<1e-9;this.root.querySelector('.equals').textContent=balanced?'=':'≤';this.root.classList.toggle('balanced',balanced);const error=this.root.querySelector('[data-value=error]');error.textContent=balanced?`Δ ${Math.abs(m.gap).toExponential(1)}`:`Gap ${Math.max(0,m.gap).toFixed(4)}`;
+    this.root.querySelector('.identity-status').textContent=balanced?'The products agree within 10⁻⁹.':'Off the circle. The diagonal product is smaller.';
+  }
+  renderProof(){
+    this.proofLayer.replaceChildren();this.highlightLayer.replaceChildren();if(!this.proof||this.step===0)return;
+    const [a,b,c,d]=this.points,p=construction(this.points),at=screen(p);this.proofLayer.append(element('path',{d:`M${coords(b)} L${coords(p)}`,class:'proof-line construction-draw'}),element('circle',{cx:at.x,cy:at.y,r:4,class:'proof-point'}),element('text',{x:at.x+9,y:at.y+18},'P'));
+    const addArc=(x,y,z,color,r=27)=>{const e=element('path',{d:arc(x,y,z,r),class:'angle-arc construction-draw'});e.style.stroke=`var(--${color})`;this.proofLayer.append(e);};
+    if(this.step<=3){addArc(a,b,p,'blue');addArc(d,b,c,'blue',36);if(this.step>=2){addArc(b,a,c,'green');addArc(b,d,c,'green');}}
+    if(this.step===4||this.step===5){addArc(a,b,d,'blue',38);addArc(p,b,c,'blue',28);addArc(b,d,a,'green');addArc(b,c,p,'green');}
+    if(this.step===3){this.highlightLayer.append(element('polygon',{points:[a,b,p].map(coords).join(' '),class:'proof-highlight first'}),element('polygon',{points:[d,b,c].map(coords).join(' '),class:'proof-highlight second'}));}
+    if(this.step===5){this.highlightLayer.append(element('polygon',{points:[a,b,d].map(coords).join(' '),class:'proof-highlight first'}),element('polygon',{points:[p,b,c].map(coords).join(' '),class:'proof-highlight second'}));}
+    if(this.step===6){this.highlightLayer.append(element('path',{d:`M${coords(a)}L${coords(p)}`,stroke:'var(--blue)','stroke-width':5}),element('path',{d:`M${coords(p)}L${coords(c)}`,stroke:'var(--green)','stroke-width':5}));}
+  }
+}

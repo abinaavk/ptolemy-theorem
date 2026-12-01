@@ -1,0 +1,17 @@
+{% macro figure(id, mode='cyclic', proof=false) -%}
+<div class="geometry" id="{{ id }}" data-mode="{{ mode }}" {% if proof %}data-proof="true"{% endif %}>
+<div class="figure-top"><span class="small-label">{% if proof %}FOLLOW THE CONSTRUCTION{% else %}A LITTLE EXPERIMENT{% endif %}</span><span class="live-badge"><i></i> Live geometry</span></div>
+<svg class="geometry-svg" viewBox="0 0 560 440" role="group" aria-label="Interactive quadrilateral ABCD. Tab to a vertex and use arrow keys to move it."></svg>
+<div class="figure-bottom"><span>↔ Drag a point. Follow the numbers.</span><button class="text-button reset" type="button">Reset ↺</button></div>
+<div class="equality" aria-label="Ptolemy products"><div><span class="small-label amber">AC × BD</span><strong data-value="left">—</strong></div><span class="equals" aria-hidden="true">=</span><div><span class="small-label"><span class="blue">AB × CD</span> + <span class="green">AD × BC</span></span><strong data-value="right">—</strong></div></div>
+<p class="precision"><span class="identity-status">Four points. One circle. Perfect balance.</span><span data-value="error"></span></p>
+</div>
+{%- endmacro %}
+{% macro formula() -%}<span class="formula"><span class="amber">AC · BD</span><span> = </span><span class="blue">AB · CD</span><span> + </span><span class="green">AD · BC</span></span>{%- endmacro %}
+{% macro proof_player(proof) -%}
+<div class="proof-player" data-step="0">
+<div class="proof-visual">{{ figure('proof-diagram', proof=true) }}<div class="compare-triangles" role="group" aria-label="Corresponding triangles"></div></div>
+<div class="proof-copy"><div class="step-meta"><span class="small-label">THE PROOF</span><span class="step-count">01 / 07</span></div><div class="step-track"><span></span></div>
+{% for step in proof %}<article class="proof-step" {% if not loop.first %}hidden{% endif %}><span class="eyebrow">STEP {{ loop.index }} · {% if loop.index in [4,6] %}AA SIMILARITY{% elif loop.index==7 %}PUT IT TOGETHER{% else %}THE CONSTRUCTION{% endif %}</span><h3>{{ step.title }}</h3><p>{{ step.text }}</p><div class="step-equation">{{ step.equation }}</div><details><summary>Why does this work?</summary><p>{{ step.reason }}</p></details></article>{% endfor %}
+<div class="proof-nav"><button class="button secondary prev" disabled>← Back</button><button class="button next">Next idea →</button></div><div class="animation-controls"><button class="text-button replay">↻ Replay this step</button><label>Speed <select class="speed"><option value="1.5">Slow</option><option value="1" selected>Normal</option><option value="0.6">Fast</option></select></label></div><p class="footnote">P always lies inside segment AC for a convex cyclic quadrilateral. The copied ray stays inside ∠ABC.</p></div></div>
+{%- endmacro %}
