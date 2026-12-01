@@ -1,0 +1,124 @@
+# Ptolemy — an explorable geometry story
+
+A mobile-first Flask website for Ramanujan Day 2026, **“Prove It!” — G12-4**. Drag four points, see Ptolemy’s theorem stay balanced, then understand and reproduce its similar-triangle proof.
+
+## Run locally
+
+Requires Python 3.10 or later. There is no database, build step, or JavaScript runtime requirement for serving the site.
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+# Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
+```
+
+Open <http://127.0.0.1:5000>. The minimum installation is also `pip install flask` followed by `python app.py`. `HOST` and `PORT` can override the local bind address and port. Debug mode is off.
+
+## Pages
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Guided story: discovery, words before symbols, off-circle inequality, familiar shapes, seven-step proof, sine addition, and memory hooks |
+| `/playground` | Draggable SVG sandbox, all-point unlock, lengths, angles, presets, randomise and reset |
+| `/proof` | Interactive proof and complete printable text |
+| `/quiz` | Six challenges, random numbers, instant feedback, hints, and a score |
+| `/cheatsheet` | A single A4 memory card with the statement, figure, proof and three memory hooks |
+
+Dark and light themes follow the system preference until a manual choice is saved. Touch and mouse use Pointer Events. Tab to a vertex, then use arrow keys; Shift makes larger moves. The 44 px targets adapt to the SVG’s actual displayed scale. A service worker caches all five pages and local assets after the first successful visit. Offline mode requires HTTPS or localhost; wait for the initial cache to finish before disconnecting. KaTeX is an optional CDN enhancement: readable Unicode mathematics remains if it cannot load. Core geometry and proof never depend on the CDN.
+
+## Deploy with Gunicorn
+
+```sh
+pip install -r requirements.txt
+gunicorn --bind 0.0.0.0:8000 --workers 2 app:app
+```
+
+Place Gunicorn behind your platform’s HTTPS reverse proxy. For platforms supplying a port:
+
+```sh
+gunicorn --bind "0.0.0.0:${PORT:-8000}" --workers 2 app:app
+```
+
+This is a Python application, so GitHub Pages cannot serve the Flask routes directly. The public repository contains the runnable application; choose a Python-capable host for a live deployment. Bump `VERSION` in `static/sw.js` when changing cached routes or assets.
+
+## Project tree
+
+```text
+app.py
+requirements.txt
+package.json
+playwright.config.mjs
+README.md
+SELF_REVIEW.md
+templates/
+  base.html
+  macros.html
+  home.html
+  playground.html
+  proof.html
+  quiz.html
+  cheatsheet.html
+static/
+  favicon.svg
+  sw.js
+  css/style.css
+  js/app.js
+  js/geometry.js
+tests/
+  geometry.test.mjs
+  test_app.py
+  browser.spec.mjs
+```
+
+`geometry.js` contains pure geometry functions and the SVG diagram controller. `app.js` connects controls, proof steps, quiz generation, theme and offline caching. All lengths and products come from actual coordinates at full precision. Lengths are displayed to three decimals; products to four to make the live equality clear. The residual uses scientific notation with a threshold of 10⁻⁹. Assets authored for this site are approximately 51 KB uncompressed, well below 200 KB; this excludes the optional third-party KaTeX CDN.
+
+## Mathematical care
+
+The vertices remain in circular order when constrained, relabelling when they cross. Near-coincident vertices are rejected. P is computed using AP/AC = AB·CD/(BD·AC), the value uniquely determined by the copied-angle construction; randomized tests independently check the copied and same-segment angles and both similarity products. The proof introduces P through the geometric ray construction, rather than assuming the desired identity.
+
+The second angle comparison **subtracts equal angles from ∠ABC**. That works regardless of the order of BP and BD, unlike assuming an interior angle can always be added. Similarity correspondences are exactly △ABP ∼ △DBC and △ABD ∼ △PBC. P lies strictly inside AC for every convex cyclic quadrilateral.
+
+The equality converse is stated for four distinct, noncollinear points in boundary order. Some collinear arrangements also satisfy equality, so the general inequality is not described as having only cyclic equality cases. The sine-addition construction proves the acute-angle case and explicitly names the usual extension to general angles.
+
+The equilateral-triangle quiz uses cyclic order **A, B, P, C**; the common side length cancels to give PA = PB + PC.
+
+## Verification
+
+The first two commands need no extra packages beyond Flask. The numerical test needs Node.js 18 or later.
+
+```sh
+python -m unittest discover -s tests -p 'test_*.py'
+node tests/geometry.test.mjs
+```
+
+The seeded JavaScript test checks 10,000 cyclic identities, 10,000 off-circle inequalities, both similarity products, the angle correspondences, P inside AC, and the three shape presets. It is deterministic.
+
+Optional browser and accessibility tests:
+
+```sh
+npm install
+npx playwright install --with-deps chromium
+npm run test:browser
+```
+
+Activate the Python environment first, or set `PYTHON` to its Python executable. Browser checks cover all routes at 360 px and desktop widths, both themes, keyboard and touch, live proof controls, hints, score, offline navigation, and axe WCAG A/AA rules. Automated accessibility checks are useful evidence; manual assistive-technology review is still worthwhile.
+
+## Six-minute presentation — two speakers
+
+Replace the two team-name placeholders in `templates/base.html` and `templates/cheatsheet.html` with your names before presenting. Those are the only intentional placeholders.
+
+| Time | Speaker | Say / do |
+| --- | --- | --- |
+| 0:00–0:40 | Speaker 1 | Open `/`. “Drag any corner. The shape changes, but these two products stay equal.” Drag A slowly, then invite a judge to drag B. Point to the four decimals. “We’ll explain why.” |
+| 0:40–1:15 | Speaker 2 | Scroll to the idea. Define a cyclic quadrilateral and a diagonal. Trace amber AC and BD, blue AB and CD, then green AD and BC. Say: “Diagonals together equal opposite sides, cross-paired.” |
+| 1:15–1:45 | Speaker 1 | Toggle “Let D leave the circle.” Drag D inward. “The gap opens. Ptolemy’s inequality holds for any four points; our equality needs the circle in a nondegenerate quadrilateral.” Toggle off to restore equality. |
+| 1:45–2:15 | Speaker 2 | Select square, then rectangle. “In a rectangle both diagonals are d. Opposite sides are a and b. We recover d² = a² + b². You already knew a special case.” |
+| 2:15–2:50 | Speaker 1 | Move to the proof; show steps 1–3. “Draw BP with ∠ABP = ∠DBC, meeting AC at P. The ray lies inside angle ABC, so P is inside AC. Angles BAP and BDC stand on the same arc BC.” Trace the highlighted angle arcs. |
+| 2:50–3:25 | Speaker 2 | Show step 4. “AA gives △ABP ∼ △DBC, with A to D, B to B, P to C. Thus AB/DB = AP/DC. Cross-multiply: AP·BD = AB·CD.” Point to the blue product. |
+| 3:25–4:05 | Speaker 1 | Show steps 5–6. “Subtract the equal angles from ABC: ABD equals PBC. BDA equals BCP by the same arc BA. Thus △ABD ∼ △PBC and BD/BC = AD/PC. So PC·BD = AD·BC.” Point to the green product. |
+| 4:05–4:35 | Speaker 2 | Show step 7. “Add both results: (AP + PC)·BD = AB·CD + AD·BC. P is inside AC, so AP + PC is AC. That proves the theorem.” Trace the two coloured pieces becoming AC. |
+| 4:35–5:10 | Speaker 1 | Open the trigonometry payoff. “Ptolemy used chords to build tables. A chord on a unit circle is 2 sin θ. With BD a diameter, substitute these four chord lengths into Ptolemy and divide by four.” Read the sine-addition result. |
+| 5:10–5:40 | Speaker 2 | Open `/quiz`, answer the rectangle question, and demonstrate a helpful hint on another question. “The goal is to rebuild the idea, not memorise a line.” |
+| 5:40–6:00 | Both | Open `/cheatsheet`. Speaker 1: “Remember the circle.” Speaker 2: “Pair opposite sides.” Both: “One clever cut, two similarities, one theorem.” Offer the printed one-page card. |
