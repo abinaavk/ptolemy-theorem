@@ -20,3 +20,14 @@ const relocked=projectDistinctToCircle([{x:0,y:0},{x:.4,y:0},{x:.8,y:0},{x:1.2,y
 for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)assert.ok(distance(relocked[i],relocked[j])>=.045);
 assert.ok(Math.abs(products(relocked).gap)<1e-9);
 console.log('PASS: relocking points on the same ray preserves four distinct cyclic vertices.');
+
+// A vertex must retain its identity and stay between its two neighbours.
+const {constrainedPoint}=await import('../static/js/geometry.js');
+for(let k=0;k<1000;k++){
+  const p=presetPoints('square');const i=k%4,target=onCircle(random()*Math.PI*2);
+  p[i]=constrainedPoint(p,i,target,k%2===0);
+  assert.ok(Math.abs(products(p).gap)<1e-9,'Dragging preserves boundary order and the identity');
+  assert.ok(distance(p[i],p[(i+1)%4])>=.0549,'Next neighbour has a safe gap');
+  assert.ok(distance(p[i],p[(i+3)%4])>=.0549,'Previous neighbour has a safe gap');
+}
+console.log('PASS: 1,000 constrained drags retain cyclic order, separation and equality.');

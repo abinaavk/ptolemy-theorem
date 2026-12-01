@@ -38,3 +38,35 @@ test('all routes work offline after the initial cache',async({page,context})=>{
   await page.goto('/');await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);await context.setOffline(true);
   try{for(const route of routes){await page.goto(route);await expect(page.locator('h1')).toBeVisible();if(route!=='/quiz')await expect(page.locator('[data-value=left]').first()).not.toHaveText('—');}}finally{await context.setOffline(false);}
 });
+
+test('precision inputs, label stability, history and free-mode presets',async({page})=>{
+  await page.goto('/playground');const value=page.locator('[data-value=left]');const start=await value.textContent();
+  await page.locator('[name=point]').selectOption('0');await page.locator('[name=angle]').fill('210');await page.locator('#precision-form button').click();
+  await expect(value).not.toHaveText(start);await expect(page.locator('[data-point=A]')).toHaveAttribute('aria-label',/point A/);
+  await page.locator('#undo').click();await expect(value).toHaveText(start);await page.locator('#redo').click();await expect(value).not.toHaveText(start);
+  // A request across B clamps A before B; it never swaps A and B.
+  await page.locator('[name=angle]').fill('359');await page.locator('#precision-form button').click();await expect(page.locator('.equals')).toHaveText('=');
+  await page.locator('.unlock-all').check();await expect(page.locator('[name=angle]')).toBeDisabled();await page.locator('[data-preset=square]').click();await expect(page.locator('.unlock-all')).not.toBeChecked();await expect(page.locator('[name=angle]')).toBeEnabled();
+  await page.locator('#snap-angle').check();await page.locator('[name=angle]').fill('230.12');await page.locator('#precision-form button').click();await expect(page.locator('[name=angle]')).toHaveValue('230.12');
+  await page.locator('[data-point=A]').focus();await page.keyboard.press('Alt+ArrowRight');await expect(page.locator('[name=angle]')).toHaveValue('230.22');
+  await page.locator('#precision-digits').selectOption('8');await expect(value).toHaveText(/^\d+\.\d{8}$/);
+});
+test('rectangle bridge, video playback, seeking and motion preference',async({page})=>{
+  await page.goto('/');await page.locator('[data-area-step="2"]').click();await expect(page.locator('.area-model')).toHaveAttribute('data-stage','2');await expect(page.locator('#area-explanation')).toContainText('AP + PC = AC');
+  const left=Number(await page.locator('[data-area=first]').textContent()),right=Number(await page.locator('[data-area=second]').textContent()),total=Number(await page.locator('[data-area=total]').textContent());expect(Math.abs(left+right-total)).toBeLessThan(.0002);
+  const video=page.locator('#explainer-video');await video.scrollIntoViewIfNeeded();
+  await expect.poll(()=>video.evaluate(v=>v.readyState)).toBeGreaterThanOrEqual(1);expect(await video.evaluate(v=>v.duration)).toBeCloseTo(48,1);
+  await page.locator('[data-video-time="24"]').click();await expect.poll(()=>video.evaluate(v=>v.currentTime)).toBeGreaterThan(24);await expect.poll(()=>video.evaluate(v=>v.paused)).toBe(false);
+  await page.locator('#video-speed').selectOption('1.5');expect(await video.evaluate(v=>v.playbackRate)).toBe(1.5);
+  await video.evaluate(v=>v.pause());await expect(page.locator('#motion-toggle')).toHaveAttribute('aria-pressed','true');await page.locator('#motion-toggle').click();await expect(page.locator('#motion-toggle')).toHaveAttribute('aria-pressed','false');
+});
+
+
+test('normal motion reveals content, morphs presets, and can be paused',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');
+  await expect(page.locator('#motion-toggle')).toHaveAttribute('aria-pressed','false');
+  await page.locator('#area-story').scrollIntoViewIfNeeded();await expect(page.locator('#area-story')).not.toHaveClass(/reveal-pending/);
+  await page.locator('[data-area-step="2"]').click();await expect(page.locator('.area-model')).toHaveAttribute('data-stage','2');
+  await page.locator('[data-target=preset-diagram] [data-preset=rectangle]').click();await page.waitForTimeout(1000);await expect(page.locator('#preset-diagram .equals')).toHaveText('=');
+  await page.locator('#motion-toggle').click();await expect(page.locator('html')).toHaveClass(/motion-paused/);await expect(page.locator('.reveal-pending')).toHaveCount(0);
+});

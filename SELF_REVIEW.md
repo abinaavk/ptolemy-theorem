@@ -15,3 +15,16 @@
 - [x] **Presentation.** README includes installation, Gunicorn deployment, keyboard/offline notes, mathematical clarifications and a timed six-minute script for two speakers.
 
 The two team-name placeholders requested in the brief remain in the footer and memory card. There are no unfinished code placeholders. The repository is the delivery target; live hosting is not configured.
+
+
+## December 2026 animation and precision upgrade
+
+- Added the Rectangle Bridge: two product areas reshape to common height BD, then widths AP and PC join as AC. Live rectangle sizes derive from the same full-precision coordinates as the diagram. This is labelled as an area interpretation; the seven-step similar-triangle construction supplies its proof.
+- Rendered and embedded an original 48-second H.264 MP4 at 1280×720, 24 fps (540,994 bytes), with a poster, English VTT captions, on-screen explanations, transcript, chapters, speed controls and download. No audio. Complete MP4 decode passed without errors.
+- Fixed vertex relabelling during cyclic drags by clamping each point between its neighbours. Added exact angle entry, coordinates, 5° drag snapping, 4/6/8 product decimals, fine keyboard movement, and undo/redo. Presets relock arbitrary free points. Exact inputs and keyboard movement remain independent of drag snapping.
+- Added eased entrances, viewport reveals, rectangle morphs and interaction feedback. Motion can be paused; system reduced-motion is respected. The video remains user-initiated.
+- Preserved the public repository's newer default application port, 9001, and updated setup instructions.
+- Offline pages include the poster and captions. Video streams separately or can be downloaded; service-worker caching deliberately excludes MP4 and byte-range requests to prevent partial-response cache failures.
+- Numerical verification: 10,000 cyclic identities, 10,000 off-circle inequalities, similarity products and angles, construction location, presets, relocking, plus 1,000 constrained drag samples. Maximum identity discrepancy: 2.23×10⁻¹⁵. Four Flask route/print/cache tests pass.
+- Browser verification covers all routes in both themes at 1440 px and 360 px, axe WCAG A/AA checks, keyboard/touch interaction, exact inputs and history, video decode/play/seek/speed, area totals, offline routes, and normal/reduced motion. Final result: all nine browser tests passed, including the full accessibility matrix, explicit normal-motion checks and real MP4 playback/seeking.
+- Remaining limits: live hosting is not configured; MP4 playback requires a browser with H.264 support. Fine angle entry is constrained by neighbouring vertices and uses JavaScript floating-point coordinates. Product rounding is configurable; calculations use full precision. Unlock mode can create crossing/collinear arrangements, where only the general inequality is asserted. Native mobile Safari was not available for device testing.

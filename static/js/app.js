@@ -58,3 +58,69 @@ function buildQuiz(){const container=document.querySelector('#questions');if(!co
 ];quizzes.forEach((q,i)=>{const card=document.createElement('article');card.className='question';const count=document.createElement('span');count.className='question-number';count.textContent=`QUESTION ${String(i+1).padStart(2,'0')} / 06`;const heading=document.createElement('h2');heading.textContent=q.title;card.append(count,heading);if(q.text){const p=document.createElement('p');p.textContent=q.text;card.append(p);}const form=document.createElement('form'),label=document.createElement('label');label.textContent='Your answer';const input=document.createElement(q.choices?'select':'input');input.id=`answer-${i}`;input.required=true;if(q.choices){const option=document.createElement('option');option.value='';option.textContent='Choose an answer';input.append(option);for(const [value,text]of q.choices){const o=document.createElement('option');o.value=value;o.textContent=text;input.append(o);}}else{input.type='number';input.step='any';input.inputMode='decimal';}label.append(input);const button=document.createElement('button');button.className='button secondary';button.textContent='Check answer →';const feedback=document.createElement('p');feedback.className='feedback';feedback.setAttribute('aria-live','polite');form.append(label,button);card.append(form,feedback);container.append(card);let done=false;form.addEventListener('submit',e=>{e.preventDefault();const correct=q.choices?input.value===q.answer:Math.abs(Number(input.value)-q.answer)<.010001;if(correct){if(!done)score++;done=true;card.classList.add('correct');feedback.textContent=`✓ ${q.explanation}`;document.querySelector('#score').textContent=`${score} / 6`;input.disabled=true;button.disabled=true;button.textContent='Understood ✓';}else{feedback.textContent=`Try again. ${q.hint}`;input.setAttribute('aria-describedby',`feedback-${i}`);feedback.id=`feedback-${i}`;}});});}
 if(document.querySelector('#questions')){buildQuiz();document.querySelector('#new-quiz').addEventListener('click',buildQuiz);}
 if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+
+// Precise controls share the exact coordinate model used by the SVG.
+const sandbox=diagrams.get('sandbox');
+if(sandbox){
+  sandbox.digits=6;sandbox.render();
+  const form=document.querySelector('#precision-form'),point=form.elements.point,angle=form.elements.angle;
+  const status=document.querySelector('#control-status');
+  function sync(){
+    const i=Number(point.value),p=sandbox.points[i];
+    if(document.activeElement!==angle)angle.value=((Math.atan2(p.y,p.x)*180/Math.PI+360)%360).toFixed(2);
+    angle.disabled=sandbox.free;
+    document.querySelector('.unlock-all').checked=sandbox.free;
+    document.querySelector('#undo').disabled=!sandbox.history.length;
+    document.querySelector('#redo').disabled=!sandbox.future.length;
+    document.querySelector('#coordinates').textContent=`${'ABCD'[i]}: x = ${p.x.toFixed(6)}, y = ${p.y.toFixed(6)}`;
+  }
+  sandbox.root.addEventListener('geometrychange',sync);point.addEventListener('change',sync);
+  form.addEventListener('submit',e=>{e.preventDefault();if(sandbox.free)return;sandbox.cancelAnimation();sandbox.remember();const requested=Number(angle.value)*Math.PI/180;sandbox.move(sandbox.points[Number(point.value)],onCircle(requested));sandbox.render();status.textContent='Angle applied. Neighbouring vertices stay in order.';angle.blur();sync();});
+  document.querySelector('#snap-angle').addEventListener('change',e=>sandbox.snap=e.target.checked);
+  document.querySelector('#precision-digits').addEventListener('change',e=>{sandbox.digits=Number(e.target.value);sandbox.render();});
+  document.querySelector('#undo').addEventListener('click',()=>sandbox.undo());document.querySelector('#redo').addEventListener('click',()=>sandbox.redo());sync();
+}
+
+// The rectangle model is an area interpretation of the similarity construction.
+const areaDiagram=diagrams.get('area-diagram');
+if(areaDiagram){
+  const model=document.querySelector('.area-model');let stage=0;
+  function updateArea(){const m=areaDiagram.metrics,p=construction(areaDiagram.points),split=p.t*100;
+    model.style.setProperty('--split',`${split}%`);
+    const lengths=m.lengths,denominator=Math.max(lengths.AB+lengths.AD,lengths.AC)+.25;
+    model.style.setProperty('--width-one',`${lengths.AB/denominator*100}%`);
+    model.style.setProperty('--width-two',`${lengths.AD/denominator*100}%`);
+    model.style.setProperty('--width-ap',`${p.t*lengths.AC/denominator*100}%`);
+    model.style.setProperty('--width-pc',`${(1-p.t)*lengths.AC/denominator*100}%`);
+    model.style.setProperty('--joined-width',`${lengths.AC/denominator*100}%`);
+    model.style.setProperty('--height-one',`${lengths.CD*70}px`);
+    model.style.setProperty('--height-two',`${lengths.BC*70}px`);
+    model.style.setProperty('--height-bd',`${lengths.BD*70}px`);
+    model.querySelector('[data-area=first]').textContent=m.first.toFixed(4);
+    model.querySelector('[data-area=second]').textContent=m.second.toFixed(4);
+    model.querySelector('[data-area=total]').textContent=m.left.toFixed(4);
+    model.querySelector('[data-area=ap]').textContent=(p.t*m.lengths.AC).toFixed(4);
+    model.querySelector('[data-area=pc]').textContent=((1-p.t)*m.lengths.AC).toFixed(4);
+    model.querySelector('[data-area=bd]').textContent=m.lengths.BD.toFixed(4);
+  }
+  const explanations=[
+    ['01 / TWO PRODUCTS','Picture each opposite-side product as the area of a rectangle. Blue is AB × CD; green is AD × BC.'],
+    ['02 / ONE SHARED HEIGHT','Reshape each rectangle without changing its area. Make both heights BD. Their widths become AB·CD / BD and AD·BC / BD.'],
+    ['03 / THE WIDTHS JOIN','The similar-triangle proof identifies these widths as AP and PC. Since AP + PC = AC, the joined rectangle has area AC × BD.']
+  ];
+  function showStage(){model.dataset.stage=stage;const copy=explanations[stage];document.querySelector('#area-step-label').textContent=copy[0];document.querySelector('#area-explanation').textContent=copy[1];document.querySelectorAll('[data-area-step]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===stage)));areaDiagram.setStep(stage===2?6:stage===1?1:0,true);}
+  document.querySelectorAll('[data-area-step]').forEach(b=>b.addEventListener('click',()=>{stage=Number(b.dataset.areaStep);showStage();}));
+  areaDiagram.root.addEventListener('geometrychange',updateArea);updateArea();showStage();
+}
+
+const video=document.querySelector('#explainer-video');
+if(video){
+  document.querySelectorAll('[data-video-time]').forEach(button=>button.addEventListener('click',()=>{video.currentTime=Number(button.dataset.videoTime);video.play().catch(()=>{});}));
+  document.querySelector('#video-speed').addEventListener('change',e=>video.playbackRate=Number(e.target.value));
+}
+// Motion is optional. Section reveals only run once and never hide content from AT.
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const motionButton=document.querySelector('#motion-toggle');let motionPaused=motionPreference.matches;
+function setMotion(){document.documentElement.classList.toggle('motion-paused',motionPaused);motionButton.setAttribute('aria-pressed',String(motionPaused));motionButton.textContent=motionPaused?'Motion: off':'Motion: on';if(motionPaused)diagrams.forEach(d=>d.cancelAnimation());if(motionPaused)document.querySelectorAll('.reveal-pending').forEach(e=>e.classList.remove('reveal-pending'));}
+motionButton.addEventListener('click',()=>{motionPaused=!motionPaused;setMotion();});motionPreference.addEventListener('change',e=>{motionPaused=e.matches;setMotion();});setMotion();
+if(!motionPaused&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('reveal-pending');observer.unobserve(entry.target);}}),{threshold:.06});document.querySelectorAll('.story-section,.wide-heading,.cinema-heading,.finish-cards a').forEach(e=>{e.classList.add('reveal-pending');observer.observe(e);});}

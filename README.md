@@ -14,7 +14,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Open <http://127.0.0.1:5000>. The minimum installation is also `pip install flask` followed by `python app.py`. `HOST` and `PORT` can override the local bind address and port. Debug mode is off.
+Open <http://127.0.0.1:9001>. The minimum installation is also `pip install flask` followed by `python app.py`. `HOST` and `PORT` can override the local bind address and port. Debug mode is off.
 
 ## Pages
 
@@ -122,3 +122,24 @@ Replace the two team-name placeholders in `templates/base.html` and `templates/c
 | 4:35–5:10 | Speaker 1 | Open the trigonometry payoff. “Ptolemy used chords to build tables. A chord on a unit circle is 2 sin θ. With BD a diameter, substitute these four chord lengths into Ptolemy and divide by four.” Read the sine-addition result. |
 | 5:10–5:40 | Speaker 2 | Open `/quiz`, answer the rectangle question, and demonstrate a helpful hint on another question. “The goal is to rebuild the idea, not memorise a line.” |
 | 5:40–6:00 | Both | Open `/cheatsheet`. Speaker 1: “Remember the circle.” Speaker 2: “Pair opposite sides.” Both: “One clever cut, two similarities, one theorem.” Offer the printed one-page card. |
+
+## Animation and precision upgrade
+
+The home page now includes **The Rectangle Bridge**, a three-step area model. Blue and green rectangles represent AB·CD and AD·BC. They reshape without changing area to share height BD; the similar-triangle proof identifies the widths as AP and PC. Joining those widths gives AC and makes the full area AC·BD. The model follows every drag and explicitly distinguishes this interpretation from a dissection of the original quadrilateral.
+
+An original **48-second, 1280 × 720, 24 fps H.264 MP4** is embedded below the model. It is silent, with on-screen explanations, English captions, a transcript, four chapter buttons, playback speed and a download link. Native controls provide pause, seek, fullscreen and captions. Video plays only when requested. The pages, poster and captions are cached offline; the MP4 streams separately and can be downloaded for offline viewing. The service worker leaves byte-range video requests to the browser.
+
+The playground adds exact angle entry (0.01°), coordinates, optional 5° snapping, 4/6/8 product decimals, Alt + arrow fine movement (0.1° on the circle), and undo/redo. Cyclic dragging clamps a vertex between its neighbours instead of changing vertex labels. Unlocking permits arbitrary labelled arrangements; relocking restores boundary order. Selecting a preset also relocks the points.
+
+Entrance sequences, scroll reveals, button feedback, shape morphs and the live rectangle transformation use eased transitions. The Motion control pauses decorative motion and in-progress shape morphs. System reduced-motion preferences disable these animations automatically; the video remains under explicit playback control.
+
+### Regenerate the film
+
+The checked-in MP4 requires no rendering dependencies to serve. To recreate it:
+
+```sh
+pip install -r requirements-render.txt
+python scripts/render_explainer.py
+```
+
+The renderer uses DejaVu Sans and Serif from `/usr/share/fonts/truetype/dejavu`. Set `PTOLEMY_FONT_DIR` to another directory containing those fonts when needed. Rendering outputs the MP4 and poster in `static/media/`. All frames and diagrams are drawn from the exact coordinates and products; no external imagery or music is used.

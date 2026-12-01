@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00.000 --> 00:06.000
+Four points lie in order on a circle.
+Multiply the diagonals AC and BD.
+
+00:06.000 --> 00:12.000
+Compare AB × CD + AD × BC.
+The totals stay equal as the points move.
+
+00:12.000 --> 00:18.000
+Picture AB × CD and AD × BC
+as the areas of two rectangles.
+
+00:18.000 --> 00:24.000
+Blue and green match the two pairs
+of opposite sides.
+
+00:24.000 --> 00:30.000
+Reshape both rectangles to height BD.
+Their areas stay unchanged.
+
+00:30.000 --> 00:36.000
+The similar-triangle proof gives widths
+AP = AB·CD / BD and PC = AD·BC / BD.
+
+00:36.000 --> 00:42.000
+P lies on AC, so AP + PC = AC.
+The two widths join exactly.
+
+00:42.000 --> 00:48.000
+The joined area is AC × BD.
+AC × BD = AB × CD + AD × BC.
