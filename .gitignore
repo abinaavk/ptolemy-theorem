@@ -5,3 +5,7 @@ __pycache__/
 .paperclip/
 node_modules/
 test-results/
+scripts/audio/soundtrack.wav
+scripts/audio/_fit_*.wav
+static/media/*.tmp.mp4
+static/media/preview-*.png

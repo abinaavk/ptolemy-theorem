@@ -140,7 +140,7 @@ Replace the two team-name placeholders in `templates/base.html` and `templates/c
 
 The home page now includes **The Rectangle Bridge**, a three-step area model. Blue and green rectangles represent AB·CD and AD·BC. They reshape without changing area to share height BD; the similar-triangle proof identifies the widths as AK and KC. Joining those widths gives AC and makes the full area AC·BD. The model follows every drag and explicitly distinguishes this interpretation from a dissection of the original quadrilateral.
 
-An original **one-minute, 1920 × 1080, 30 fps H.264 MP4** sits below the model. It is silent, with on-screen explanations, English captions, a transcript, five chapter buttons (Balance · The cut · Similar triangles · Rectangle Bridge · Q.E.D.), playback speed and a download link. It walks through the full argument: the live balance, copying ∠DBC to find K, both AA similarities and their products, the Rectangle Bridge, the final addition and the Pythagoras special case. Native controls provide pause, seek, fullscreen and captions. Video plays only when requested. The pages, poster and captions are cached offline; the MP4 streams separately and can be downloaded for offline viewing. The service worker leaves byte-range video requests to the browser.
+An original **one-minute, 1920 × 1080, 30 fps H.264 MP4** sits below the model. It is narrated (ElevenLabs voice) over an original score, with on-screen explanations, English captions, a transcript, five chapter buttons (Balance · The cut · Similar triangles · Rectangle Bridge · Q.E.D.), playback speed and a download link. It walks through the full argument: the live balance, copying ∠DBC to find K, both AA similarities and their products, the Rectangle Bridge, the final addition and the Pythagoras special case. Native controls provide pause, seek, fullscreen and captions. Video plays only when requested. The pages, poster and captions are cached offline; the MP4 streams separately and can be downloaded for offline viewing. The service worker leaves byte-range video requests to the browser.
 
 The playground adds exact angle entry (0.01°), coordinates, optional 5° snapping, 4/6/8 product decimals, Alt + arrow fine movement (0.1° on the circle), and undo/redo. Cyclic dragging clamps a vertex between its neighbours instead of changing vertex labels. Unlocking permits arbitrary labelled arrangements; relocking restores boundary order. Selecting a preset also relocks the points.
 
@@ -155,6 +155,16 @@ pip install pillow            # plus imageio-ffmpeg, or any ffmpeg on PATH
 python scripts/render_explainer.py            # ~2 minutes with 4 workers
 python scripts/render_explainer.py --preview 16 27 46.5   # PNG stills only
 ```
+
+Add the soundtrack afterwards:
+
+```sh
+export ELEVENLABS_API_KEY=…        # or put the key in ~/.elevenlabs_key
+python scripts/render_audio.py      # narration (cached in scripts/audio/narration/), score, mix, mux
+python scripts/render_audio.py --music-only
+```
+
+Narration clips are cached by their text, so re-renders spend no credits unless a line in `SPOKEN` changes; the whole script is about 650 characters. The score is synthesised with numpy (no samples), ducks under the voice, and the mix is normalised to −16 LUFS. The video stream is copied, never re-encoded. Keep `ptolemy-en.vtt` in step with `SPOKEN`.
 
 The renderer bundles its own fonts in `scripts/fonts/` (`PTOLEMY_FONT_DIR` overrides). Each frame is drawn at 2× and downsampled for anti-aliasing; every length, product and K comes from exact coordinates. It writes the MP4 and poster to `static/media/`. Keep `static/media/ptolemy-en.vtt` in step with `CAPTIONS` in the script (ten six-second cues). No external imagery or music is used.
 

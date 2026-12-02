@@ -4,28 +4,28 @@ WEBVTT
 Four points on one circle, in the order A, B, C, D.
 
 00:06.000 --> 00:12.000
-Multiply the diagonals. Add the products of opposite sides.
+Multiply the diagonals. Then add the products of the opposite sides.
 
 00:12.000 --> 00:18.000
-Copy the angle DBC at B. The copied ray meets AC at K.
+Copy the angle DBC at B. The copied ray meets AC at a point, K.
 
 00:18.000 --> 00:24.000
-Angles BAC and BDC stand on the same arc BC, so they are equal.
+Angles BAC and BDC stand on the same arc, so they are equal.
 
 00:24.000 --> 00:30.000
 Two equal angles: triangles ABK and DBC are similar.
 
 00:30.000 --> 00:36.000
-Subtract equal angles at B: triangles ABD and KBC are similar too.
+Subtract equal angles at B, and triangles ABD and KBC are similar too.
 
 00:36.000 --> 00:42.000
-Lift AK and KC off the diagonal. Give both the height BD.
+Lift AK and KC off the diagonal, and give both the height BD.
 
 00:42.000 --> 00:48.000
-Their areas are AB · CD and AD · BC. Together they make AC · BD.
+Their areas are AB × CD, and AD × BC.
 
 00:48.000 --> 00:54.000
-AK + KC = AC, so the two products add up to the diagonal product.
+AK + KC = AC. So the two products add up to the diagonal product.
 
 00:54.000 --> 01:00.000
-For a rectangle the diagonals are equal: d² = a² + b².
+And for a rectangle? d² = a² + b². Hello, Pythagoras.
