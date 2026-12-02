@@ -6,17 +6,21 @@ app = Flask(__name__)
 
 PROOF = [
     dict(title='Start with the circle.', text='A, B, C and D lie on a circle, in that order. Join the diagonals AC and BD. We want to split AC into two pieces, one for each side product.', reason='A cyclic quadrilateral has four distinct vertices on one circle. Their circular order makes it convex.', equation='AC · BD = AB · CD + AD · BC'),
-    dict(title='Make one clever cut.', text='Inside angle ABC, draw the ray BP so that ∠ABP = ∠DBC. Let P be its intersection with AC.', reason='BD lies inside ∠ABC, so 0 < ∠DBC < ∠ABC. The copied ray lies inside triangle ABC and meets the interior of AC.', equation='∠ABP = ∠DBC'),
-    dict(title='Find the matching angles.', text='Because P lies on AC, ∠BAP = ∠BAC. And ∠BAC = ∠BDC: both angles stand on the same arc BC.', reason='Angles at the circumference standing on the same arc are equal. Together with the copied angle, this gives two matching angle pairs.', equation='∠BAP = ∠BDC'),
-    dict(title='The first product appears.', text='Triangles ABP and DBC are similar by AA. The matching vertices are A ↔ D, B ↔ B, P ↔ C. Match their corresponding sides and cross-multiply.', reason='AA means two equal angle pairs. AB corresponds to DB, and AP corresponds to DC, so AB / DB = AP / DC.', equation='AP · BD = AB · CD'),
-    dict(title='Now match the other pair.', text='Subtract ∠ABP = ∠DBC from ∠ABC to get ∠PBC = ∠ABD. Also ∠BDA = ∠BCA = ∠BCP, since both stand on arc BA and P lies on AC.', reason='Subtracting equal angles from the same angle leaves equal angles. Using subtraction works even when the rays BP and BD change order.', equation='∠ABD = ∠PBC;  ∠BDA = ∠BCP'),
-    dict(title='The second product follows.', text='Triangles ABD and PBC are similar by AA. The matching vertices are A ↔ P, B ↔ B, D ↔ C. Their corresponding sides give BD / BC = AD / PC.', reason='BD corresponds to BC; AD corresponds to PC. Cross-multiplying this proportion gives the second product.', equation='PC · BD = AD · BC'),
-    dict(title='Two pieces. One theorem.', text='Add the two product equations. Factor out BD. Since P is inside AC, AP + PC = AC. The two pieces join to give the whole diagonal.', reason='AP · BD + PC · BD = (AP + PC) · BD = AC · BD. Every term now has its place. Q.E.D.', equation='AC · BD = AB · CD + AD · BC'),
+    dict(title='Make one clever cut.', text='Inside angle ABC, draw the ray BK so that ∠ABK = ∠DBC. Let K be its intersection with AC.', reason='BD lies inside ∠ABC, so 0 < ∠DBC < ∠ABC. The copied ray lies inside triangle ABC and meets the interior of AC.', equation='∠ABK = ∠DBC'),
+    dict(title='Find the matching angles.', text='Because K lies on AC, ∠BAK = ∠BAC. And ∠BAC = ∠BDC: both angles stand on the same arc BC.', reason='Angles at the circumference standing on the same arc are equal. Together with the copied angle, this gives two matching angle pairs.', equation='∠BAK = ∠BDC'),
+    dict(title='The first product appears.', text='Triangles ABK and DBC are similar by AA. The matching vertices are A ↔ D, B ↔ B, K ↔ C. Match their corresponding sides and cross-multiply.', reason='AA means two equal angle pairs. AB corresponds to DB, and AK corresponds to DC, so AB / DB = AK / DC.', equation='AK · BD = AB · CD'),
+    dict(title='Now match the other pair.', text='Subtract ∠ABK = ∠DBC from ∠ABC to get ∠KBC = ∠ABD. Also ∠BDA = ∠BCA = ∠BCK, since both stand on arc BA and K lies on AC.', reason='Subtracting equal angles from the same angle leaves equal angles. Using subtraction works even when the rays BK and BD change order.', equation='∠ABD = ∠KBC;  ∠BDA = ∠BCK'),
+    dict(title='The second product follows.', text='Triangles ABD and KBC are similar by AA. The matching vertices are A ↔ K, B ↔ B, D ↔ C. Their corresponding sides give BD / BC = AD / KC.', reason='BD corresponds to BC; AD corresponds to KC. Cross-multiplying this proportion gives the second product.', equation='KC · BD = AD · BC'),
+    dict(title='Two pieces. One theorem.', text='Add the two product equations. Factor out BD. Since K is inside AC, AK + KC = AC. The two pieces join to give the whole diagonal.', reason='AK · BD + KC · BD = (AK + KC) · BD = AC · BD. Every term now has its place. Q.E.D.', equation='AC · BD = AB · CD + AD · BC'),
 ]
 
 @app.get('/')
 def home():
-    return render_template('home.html', page='story', title='A circle. Four points. One beautiful truth.', proof=PROOF)
+    return render_template('museum.html', page='museum', title='A circle. Four points. One beautiful truth.', proof=PROOF)
+
+@app.get('/story')
+def story():
+    return render_template('home.html', page='story', title='The animated story', proof=PROOF)
 
 @app.get('/playground')
 def playground():

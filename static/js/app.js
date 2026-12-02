@@ -1,5 +1,5 @@
-import {Diagram, products, onCircle, construction, distance} from './geometry.js';
-const diagrams=new Map();document.querySelectorAll('.geometry').forEach(root=>diagrams.set(root.id,new Diagram(root)));
+import {Diagram, products, onCircle, construction, distance,isStrictConvex} from './geometry.js';
+export const diagrams=new Map();document.querySelectorAll('.geometry').forEach(root=>diagrams.set(root.id,new Diagram(root)));
 const themeButton=document.querySelector('#theme-toggle');function themeLabel(){const dark=document.documentElement.dataset.theme==='dark';themeButton.setAttribute('aria-label',`Switch to ${dark?'light':'dark'} theme`);themeButton.textContent=dark?'☼':'☾';}themeLabel();themeButton.addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('ptolemy-theme',theme);}catch(e){}themeLabel();});
 let scrollFrame=0;function readingProgress(){const max=document.documentElement.scrollHeight-innerHeight;const percent=max>0?Math.min(100,scrollY/max*100):100;const p=document.querySelector('#reading-progress');p.style.width=`${percent}%`;p.setAttribute('aria-valuenow',Math.round(percent));scrollFrame=0;}addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(readingProgress);},{passive:true});addEventListener('resize',readingProgress);readingProgress();
 document.querySelectorAll('.unlock-d,.unlock-all').forEach(input=>input.addEventListener('change',()=>diagrams.get(input.dataset.target).setUnlocked(input.classList.contains('unlock-all'),input.checked)));
@@ -9,7 +9,7 @@ const captions={square:['The square connection','All four sides are s. Both diag
 document.querySelectorAll('.preset-buttons').forEach(group=>{const d=diagrams.get(group.dataset.target);group.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{group.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});const speed=Number(document.querySelector('.preset-speed')?.value||1);if(d.freeD){d.setUnlocked(false,false);const toggle=document.querySelector('.unlock-d');if(toggle)toggle.checked=false;}d.preset(button.dataset.preset,speed);if(group.dataset.target==='preset-diagram'){const cap=document.querySelector('.preset-caption'),v=captions[button.dataset.preset];cap.querySelector('h3').textContent=v[0];cap.querySelector('p').textContent=v[1];cap.querySelector('.step-equation').textContent=v[2];}}));});
 if(diagrams.has('preset-diagram')){diagrams.get('preset-diagram').preset('square',0);document.querySelector('.preset-replay').addEventListener('click',()=>{const d=diagrams.get('preset-diagram');d.reset();d.preset(d.lastPreset||'square',Number(document.querySelector('.preset-speed').value));});}
 // A fixed correspondence makes the smaller triangles directly comparable.
-function triangleComparison(step){if(step===3)return [['A','B','P'],['D','B','C']];if(step===5)return [['A','B','D'],['P','B','C']];return null;}
+function triangleComparison(step){if(step===3)return [['A','B','K'],['D','B','C']];if(step===5)return [['A','B','D'],['K','B','C']];return null;}
 document.querySelectorAll('.proof-player').forEach(player=>{
   const diagram=diagrams.get('proof-diagram'),steps=[...player.querySelectorAll('.proof-step')];
   const prev=player.querySelector('.prev'),next=player.querySelector('.next'),comp=player.querySelector('.compare-triangles');
@@ -18,7 +18,7 @@ document.querySelectorAll('.proof-player').forEach(player=>{
     const pair=triangleComparison(n);comp.replaceChildren();
     if(replay)comp.classList.remove('active');
     if(!pair)return;
-    const vertices={A:diagram.points[0],B:diagram.points[1],C:diagram.points[2],D:diagram.points[3],P:construction(diagram.points)};
+    const vertices={A:diagram.points[0],B:diagram.points[1],C:diagram.points[2],D:diagram.points[3],K:construction(diagram.points)};
     pair.forEach((names,i)=>{
       if(i){const equal=document.createElement('span');equal.textContent='∼';comp.append(equal);}
       const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 140 80');
@@ -46,8 +46,6 @@ document.querySelectorAll('.proof-player').forEach(player=>{
   show();
 });
 document.querySelectorAll('.print-button').forEach(b=>b.addEventListener('click',()=>window.print()));
-// KaTeX is optional: meaningful Unicode mathematics remains when the CDN is offline.
-function typeset(){if(window.katex)document.querySelectorAll('[data-tex]').forEach(e=>{try{window.katex.render(e.dataset.tex,e,{throwOnError:false,output:'htmlAndMathml'});}catch(error){}});}if(document.readyState==='complete')typeset();else addEventListener('load',typeset,{once:true});
 function buildQuiz(){const container=document.querySelector('#questions');if(!container)return;container.replaceChildren();let score=0;document.querySelector('#score').textContent='0 / 6';const integer=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const a=integer(3,9),b=integer(10,16),s=integer(3,10);const m=products([-.9,.1,1.5,3.1].map(onCircle));const scale=integer(2,7),known={};for(const [k,v]of Object.entries(m.lengths))known[k]=v*scale;const randomAngles=[-2.6,-.7,.7,2.3].map(t=>t+(Math.random()-.5)*.1),other=products(randomAngles.map(onCircle)),sideSum=other.right;const yes=Math.random()>.5,diagonalProduct=yes?sideSum:sideSum*.85;const n=integer(2,8),pb=integer(2,8);const quizzes=[
 {title:`A cyclic rectangle has side lengths ${a} and ${b}. What is the product AC × BD?`,answer:a*a+b*b,hint:`Opposite sides have equal lengths. Try ${a} × ${a} + ${b} × ${b}.`,explanation:`Both diagonals have length d, so d² = ${a*a} + ${b*b} = ${a*a+b*b}. Pythagoras is inside Ptolemy!`},
 {title:`A square has side length ${s}. How long is one diagonal?`,answer:s*Math.sqrt(2),hint:`First find d² = 2 × ${s}². Then take a square root.`,explanation:`d = ${s}√2 = ${(s*Math.sqrt(2)).toFixed(4)}.`},
@@ -104,9 +102,9 @@ if(areaDiagram){
     model.querySelector('[data-area=bd]').textContent=m.lengths.BD.toFixed(4);
   }
   const explanations=[
-    ['01 / TWO PRODUCTS','Picture each opposite-side product as the area of a rectangle. Blue is AB × CD; green is AD × BC.'],
+    ['01 / TWO PRODUCTS','Picture each opposite-side product as the area of a rectangle. Teal is AB × CD; amber is AD × BC.'],
     ['02 / ONE SHARED HEIGHT','Reshape each rectangle without changing its area. Make both heights BD. Their widths become AB·CD / BD and AD·BC / BD.'],
-    ['03 / THE WIDTHS JOIN','The similar-triangle proof identifies these widths as AP and PC. Since AP + PC = AC, the joined rectangle has area AC × BD.']
+    ['03 / THE WIDTHS JOIN','The similar-triangle proof identifies these widths as AK and KC. Since AK + KC = AC, the joined rectangle has area AC × BD.']
   ];
   function showStage(){model.dataset.stage=stage;const copy=explanations[stage];document.querySelector('#area-step-label').textContent=copy[0];document.querySelector('#area-explanation').textContent=copy[1];document.querySelectorAll('[data-area-step]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===stage)));areaDiagram.setStep(stage===2?6:stage===1?1:0,true);}
   document.querySelectorAll('[data-area-step]').forEach(b=>b.addEventListener('click',()=>{stage=Number(b.dataset.areaStep);showStage();}));
@@ -124,3 +122,9 @@ const motionButton=document.querySelector('#motion-toggle');let motionPaused=mot
 function setMotion(){document.documentElement.classList.toggle('motion-paused',motionPaused);motionButton.setAttribute('aria-pressed',String(motionPaused));motionButton.textContent=motionPaused?'Motion: off':'Motion: on';if(motionPaused)diagrams.forEach(d=>d.cancelAnimation());if(motionPaused)document.querySelectorAll('.reveal-pending').forEach(e=>e.classList.remove('reveal-pending'));}
 motionButton.addEventListener('click',()=>{motionPaused=!motionPaused;setMotion();});motionPreference.addEventListener('change',e=>{motionPaused=e.matches;setMotion();});setMotion();
 if(!motionPaused&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('reveal-pending');observer.unobserve(entry.target);}}),{threshold:.06});document.querySelectorAll('.story-section,.wide-heading,.cinema-heading,.finish-cards a').forEach(e=>{e.classList.add('reveal-pending');observer.observe(e);});}
+
+// A single saved planar model follows the learner between laboratory and proof.
+const shared=[...diagrams.values()].filter(d=>d.root.dataset.shared==='true'||['sandbox','proof-diagram'].includes(d.root.id));
+let sharing=false;
+try{const saved=JSON.parse(sessionStorage.getItem('ptolemy-shape'));if(saved&&saved.points?.length===4&&saved.points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y))&&isStrictConvex(saved.points))shared.forEach(d=>{if(d.root.id!=='proof-diagram'||(!saved.free&&!saved.freeD))d.restore(saved)});}catch(e){}
+shared.forEach(d=>d.root.addEventListener('geometrychange',()=>{if(sharing)return;sharing=true;const state=d.snapshot();try{sessionStorage.setItem('ptolemy-shape',JSON.stringify(state));}catch(e){}shared.forEach(peer=>{if(peer!==d)peer.restore(state);});sharing=false;}));

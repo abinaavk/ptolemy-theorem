@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-const routes=['/','/playground','/proof','/quiz','/cheatsheet'];
+test.beforeEach(async({page})=>{await page.route('https://cdn.jsdelivr.net/**',r=>r.abort());});
+const routes=['/','/story','/playground','/proof','/quiz','/cheatsheet'];
 for(const theme of ['dark','light']){
   test(`${theme}: every page is accessible and fits desktop and 360px`,async({page})=>{
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
@@ -17,7 +18,7 @@ for(const theme of ['dark','light']){
   });
 }
 test('keyboard, off-circle condition, presets, and seven proof steps',async({page})=>{
-  await page.goto('/');const value=page.locator('#hero-diagram [data-value=left]');const before=await value.textContent();await page.locator('#hero-diagram [data-point=A]').focus();await page.keyboard.press('ArrowRight');await expect(value).not.toHaveText(before);
+  await page.goto('/story');const value=page.locator('#hero-diagram [data-value=left]');const before=await value.textContent();await page.locator('#hero-diagram [data-point=A]').focus();await page.keyboard.press('ArrowRight');await expect(value).not.toHaveText(before);
   await page.locator('.unlock-d').check();await expect(page.locator('#condition-diagram .equals')).toHaveText('≤');await page.locator('.unlock-d').uncheck();await expect(page.locator('#condition-diagram .equals')).toHaveText('=');
   await page.locator('[data-target=preset-diagram] [data-preset=rectangle]').click();await expect(page.locator('.preset-caption')).toContainText('Pythagoras');
   for(let i=0;i<6;i++)await page.locator('.next').click();await expect(page.locator('.proof-step:visible h3')).toHaveText('Two pieces. One theorem.');await expect(page.locator('.next')).toBeDisabled();await page.locator('.prev').click();await expect(page.locator('.step-count')).toHaveText('06 / 07');
@@ -52,7 +53,7 @@ test('precision inputs, label stability, history and free-mode presets',async({p
   await page.locator('#precision-digits').selectOption('8');await expect(value).toHaveText(/^\d+\.\d{8}$/);
 });
 test('rectangle bridge, video playback, seeking and motion preference',async({page})=>{
-  await page.goto('/');await page.locator('[data-area-step="2"]').click();await expect(page.locator('.area-model')).toHaveAttribute('data-stage','2');await expect(page.locator('#area-explanation')).toContainText('AP + PC = AC');
+  await page.goto('/story');await page.locator('[data-area-step="2"]').click();await expect(page.locator('.area-model')).toHaveAttribute('data-stage','2');await expect(page.locator('#area-explanation')).toContainText('AK + KC = AC');
   const left=Number(await page.locator('[data-area=first]').textContent()),right=Number(await page.locator('[data-area=second]').textContent()),total=Number(await page.locator('[data-area=total]').textContent());expect(Math.abs(left+right-total)).toBeLessThan(.0002);
   const video=page.locator('#explainer-video');await video.scrollIntoViewIfNeeded();
   await expect.poll(()=>video.evaluate(v=>v.readyState)).toBeGreaterThanOrEqual(1);expect(await video.evaluate(v=>v.duration)).toBeCloseTo(48,1);
@@ -63,10 +64,44 @@ test('rectangle bridge, video playback, seeking and motion preference',async({pa
 
 
 test('normal motion reveals content, morphs presets, and can be paused',async({page})=>{
-  await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/story');
   await expect(page.locator('#motion-toggle')).toHaveAttribute('aria-pressed','false');
   await page.locator('#area-story').scrollIntoViewIfNeeded();await expect(page.locator('#area-story')).not.toHaveClass(/reveal-pending/);
   await page.locator('[data-area-step="2"]').click();await expect(page.locator('.area-model')).toHaveAttribute('data-stage','2');
   await page.locator('[data-target=preset-diagram] [data-preset=rectangle]').click();await page.waitForTimeout(1000);await expect(page.locator('#preset-diagram .equals')).toHaveText('=');
   await page.locator('#motion-toggle').click();await expect(page.locator('html')).toHaveClass(/motion-paused/);await expect(page.locator('.reveal-pending')).toHaveCount(0);
+});
+
+test('museum prediction, shared views, gallery, depth and exact examples',async({page})=>{
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');
+  await expect(page.locator('#product-reveal')).toBeHidden();await expect(page.locator('#lengths-panel')).toBeHidden();
+  await page.locator('#reveal-products').click();await expect(page.locator('#prediction-feedback')).toContainText('Choose a prediction');
+  await page.locator('[data-connect=A]').click();await page.locator('[data-connect=C]').click();await expect(page.locator('#connect-feedback')).toContainText('diagonal');
+  await page.locator('#prediction-choice').selectOption('products');await page.locator('#reveal-products').click();await expect(page.locator('#product-reveal')).toBeVisible();
+  await page.locator('[data-lab-preset=template25]').click();await expect(page.locator('#diagonal-total')).toHaveText('500.000000 cm²');await expect(page.locator('[data-segment=BD]')).toContainText('20.0000 cm');
+  const total=await page.locator('#diagonal-total').textContent();await page.locator('#view-3d').click();await page.locator('#camera-yaw').fill('50');await page.locator('#camera-tilt').fill('65');await expect(page.locator('#diagonal-total')).toHaveText(total);
+  await page.locator('[data-space-point=A]').focus();await page.keyboard.press('ArrowRight');await expect(page.locator('#diagonal-total')).not.toHaveText(total);
+  const changed=await page.locator('#diagonal-total').textContent();await page.locator('#learning-mode').selectOption('mathematician');await expect(page.locator('#diagonal-total')).toHaveText(changed);
+  for(const b of await page.locator('.object-card').all()){await b.click();await expect(page.locator('#diagonal-total')).toHaveText(changed);}
+  await page.locator('#view-2d').click();await page.locator('#dissolve').click();await expect(page.locator('.lab-scene')).toHaveClass(/dissolved/);
+  await page.locator('[data-lab-preset=rectangle]').click();await expect(page.locator('#diagonal-total')).toHaveText('25.000000 cm²');await expect(page.locator('#side-total')).toHaveText('25.000000 cm²');expect(errors).toEqual([]);
+});
+
+test('museum off-circle, undo, notebook persistence and five experiments',async({page})=>{
+  await page.goto('/');await page.locator('#condition-unlock').check();await expect(page.locator('#condition-feedback')).toContainText('off the circle');await expect(page.locator('.proof-player')).toBeHidden();
+  await page.getByText('Precise point controls',{exact:true}).click();await page.locator('#lab-undo').click();await expect(page.locator('#condition-unlock')).not.toBeChecked();await page.locator('#lab-redo').click();await expect(page.locator('#condition-unlock')).toBeChecked();
+  await page.locator('#experiment-prediction').fill('The off-circle totals differ.');await page.locator('#record-shape').click();await expect(page.locator('#notebook-body tr')).toHaveCount(1);await page.reload();await expect(page.locator('#notebook-body')).toContainText('The off-circle totals differ.');
+  for(let i=0;i<5;i++){await page.locator('#experiment-stage').selectOption(String(i));await expect(page.locator('#experiment-prompt')).not.toBeEmpty();await page.locator('#experiment-replay').click();}
+  await expect(page.locator('#condition-unlock')).toBeChecked();await page.locator('#condition-unlock').uncheck();await expect(page.locator('#condition-feedback')).toContainText('agree');await expect(page.locator('.proof-player')).toBeVisible();
+  await page.locator('#clear-notebook').click();await expect(page.locator('#notebook-body tr')).toHaveCount(0);
+});
+
+test('angle lens, similarity, applications, eight skills and formula-hidden final',async({page})=>{
+  await page.goto('/');await expect(page.locator('#angle-result')).toContainText('70.0°');await page.locator('#angle-cross').check();await expect(page.locator('#angle-result')).toContainText('110.0°');
+  await page.locator('#similarity-match').click();await expect(page.locator('#similarity-result')).toContainText('Matched');
+  await page.locator('#application-form [name=answer]').fill('20');await page.locator('#application-form [name=unit]').selectOption('cm2');await page.locator('#application-form button').click();await expect(page.locator('#application-feedback')).toContainText('Choose cm');await page.locator('#application-form [name=unit]').selectOption('cm');await page.locator('#application-form button').click();await expect(page.locator('#application-feedback')).toContainText('Correct');
+  await expect(page.locator('.skill-card')).toHaveCount(8);const answers=['rectangle','AC BD','equal','BAC BDC','ABK DBC','pieces','20 cm','off'];for(let i=0;i<8;i++){const input=page.locator(`#skill-${i}`);if(i===6)await input.fill(answers[i]);else await input.selectOption(answers[i]);await page.locator('.skill-card').nth(i).locator('button').first().click();await expect(page.locator('.skill-card').nth(i)).toHaveClass(/correct/);}
+  await page.locator('#final-start').click();await expect(page.locator('.museum')).toHaveClass(/formula-hidden/);await page.locator('#final-construct').click();await expect(page.locator('#museum-diagram svg text').filter({hasText:/^K$/})).toBeVisible();
+  for(const [name,value]of Object.entries({condition:'Four distinct points on a circle in order.',triangles:'ABK matches DBC, KBC matches ABD.',products:'AB × CD and AD × BC',addition:'Add AK and KC to get the whole AC.'}))await page.locator(`#final-form [name=${name}]`).fill(value);
+  await page.locator('#final-form button').click();await expect(page.locator('#final-feedback')).toContainText('All four key ideas');
 });

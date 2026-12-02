@@ -9,7 +9,7 @@ import imageio_ffmpeg
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'static/media';OUT.mkdir(parents=True,exist_ok=True)
 W,H,FPS,DURATION=1280,720,24,48
-BG='#0d141f'; PANEL='#131f2d'; LINE='#2c3b50'; INK='#edf1f7'; MUTED='#a8b7ca'; BLUE='#80baff'; GREEN='#7cdbbc'; GOLD='#f0c58a'
+BG='#0d141f'; PANEL='#131f2d'; LINE='#2c3b50'; INK='#edf1f7'; MUTED='#a8b7ca'; BLUE='#79d7bd'; GREEN='#f0b66b'; GOLD='#85baff'; PURPLE='#c5a3ff'
 FONT=Path(os.environ.get('PTOLEMY_FONT_DIR','/usr/share/fonts/truetype/dejavu'))
 def font(n,serif=False): return ImageFont.truetype(str(FONT/('DejaVuSerif.ttf' if serif else 'DejaVuSans.ttf')),n)
 F={n:font(n) for n in [13,14,16,18,20,22,26,30]};TITLE=font(52,True)
@@ -37,11 +37,11 @@ def frame(t):
     split=first/total;p=(mix(a[0],c[0],split),mix(a[1],c[1],split))
     d.ellipse((136,192,494,550),outline=LINE,width=2)
     d.polygon([screen(v) for v in pts],fill='#14263a')
-    for i,j,color in [(0,1,BLUE),(2,3,BLUE),(0,3,GREEN),(1,2,GREEN),(0,2,GOLD),(1,3,GOLD)]: line(d,screen(pts[i]),screen(pts[j]),color,3)
+    for i,j,color in [(0,1,BLUE),(2,3,BLUE),(0,3,GREEN),(1,2,GREEN),(0,2,GOLD),(1,3,PURPLE)]: line(d,screen(pts[i]),screen(pts[j]),color,3)
     if stage>=2:
         line(d,screen(b),screen(p),MUTED,2)
         line(d,screen(a),screen(p),BLUE,7);line(d,screen(p),screen(c),GREEN,7)
-        px,py=screen(p);d.ellipse((px-5,py-5,px+5,py+5),fill=INK);text(d,(px+12,py+12),'P',20)
+        px,py=screen(p);d.ellipse((px-5,py-5,px+5,py+5),fill=INK);text(d,(px+12,py+12),'K',20)
     for name,v in zip('ABCD',pts):
         x,y=screen(v);d.ellipse((x-6,y-6,x+6,y+6),fill=BG,outline=INK,width=2)
         text(d,(x+v[0]*24,y+v[1]*24-3),name,20,INK,'mm')
@@ -67,19 +67,19 @@ def frame(t):
             text(d,(x+w/2,top+h*scale/2+17),f'{value:.4f}',20,INK,'mm')
         if stage==1:
             text(d,(680,220),'MULTIPLICATION MAKES AN AREA',14,MUTED)
-            text(d,(680,565),'Blue + green = the diagonal product.',18,MUTED)
+            text(d,(680,565),'Teal + amber = the diagonal product.',18,MUTED)
         else:
             text(d,(680,220),'RESHAPE WITHOUT CHANGING AREA',14,MUTED)
             text(d,(680,257),f'Shared height BD = {target_height:.4f}',18,GOLD)
             bottom=top+target_height*scale+24
-            text(d,(left+w1/2,bottom),'AP',18,BLUE,'mm');text(d,(left+w1+gap+w2/2,bottom),'PC',18,GREEN,'mm')
+            text(d,(left+w1/2,bottom),'AK',18,BLUE,'mm');text(d,(left+w1+gap+w2/2,bottom),'KC',18,GREEN,'mm')
             if stage==2:
-                text(d,(680,565),'AP = AB·CD / BD     PC = AD·BC / BD',16,MUTED)
+                text(d,(680,565),'AK = AB·CD / BD     KC = AD·BC / BD',16,MUTED)
             else:
                 line(d,(left,bottom+24),(left+w1+w2,bottom+24),GOLD,2)
-                text(d,(680,578),'AP + PC = AC',22,GOLD)
+                text(d,(680,578),'AK + KC = AC',22,GOLD)
                 text(d,(680,617),'AC × BD = AB × CD + AD × BC',22)
-    captions=[['Multiply the diagonals. Now compare the opposite-side products.','As the shape changes, the two totals stay equal.'],['Picture AB × CD and AD × BC as the areas of two rectangles.','Their colours match the opposite sides of the quadrilateral.'],['Give both rectangles height BD. Their areas stay unchanged.','Similar triangles identify the new widths as AP and PC.'],['P lies on AC, so AP + PC = AC. The widths fit exactly.','The joined rectangle has width AC and height BD.']]
+    captions=[['Multiply the diagonals. Now compare the opposite-side products.','As the shape changes, the two totals stay equal.'],['Picture AB × CD and AD × BC as the areas of two rectangles.','Their colours match the opposite sides of the quadrilateral.'],['Give both rectangles height BD. Their areas stay unchanged.','Similar triangles identify the new widths as AK and KC.'],['K lies on AC, so AK + KC = AC. The widths fit exactly.','The joined rectangle has width AC and height BD.']]
     # Caption strip carries the full explanation for silent playback.
     d.rectangle((0,656,W,H),fill='#172331')
     text(d,(640,685),captions[stage][0 if local<6 else 1],18,INK,'mm')

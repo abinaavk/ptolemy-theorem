@@ -7,7 +7,7 @@ class SiteTest(unittest.TestCase):
         self.client = app.test_client()
 
     def test_story_and_supporting_pages(self):
-        expected = {'/': b'Four points.', '/playground': b'sandbox',
+        expected = {'/': b'Four points.', '/story': b'hero-diagram', '/playground': b'sandbox',
                     '/proof': b'The complete proof', '/quiz': b'id="questions"',
                     '/cheatsheet': b'The proof in seven moves'}
         for path, content in expected.items():

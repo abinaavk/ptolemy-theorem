@@ -5,7 +5,7 @@ let maxError=0,maxProofError=0;
 for(let i=0;i<10000;i++){
   const angles=Array.from({length:4},()=>random()*Math.PI*2).sort((a,b)=>a-b),p=angles.map(onCircle),m=products(p);
   maxError=Math.max(maxError,Math.abs(m.gap));assert.ok(Math.abs(m.gap)<1e-9,`Ptolemy identity sample ${i}`);
-  const cut=construction(p),[a,b,c,d]=p;assert.ok(cut.t>0&&cut.t<1,`P inside AC sample ${i}`);
+  const cut=construction(p),[a,b,c,d]=p;assert.ok(cut.t>0&&cut.t<1,`K inside AC sample ${i}`);
   const check=(x,y)=>{const error=Math.abs(x-y);maxProofError=Math.max(maxProofError,error);assert.ok(error<1e-7,`Proof sample ${i}: ${error}`);};
   check(distance(a,cut)*m.lengths.BD,m.lengths.AB*m.lengths.CD);check(distance(c,cut)*m.lengths.BD,m.lengths.AD*m.lengths.BC);
   // Avoid unstable acos derivatives in near-degenerate triangles.
@@ -14,7 +14,7 @@ for(let i=0;i<10000;i++){
 }
 for(const name of ['square','rectangle','trapezoid'])assert.ok(Math.abs(products(presetPoints(name)).gap)<1e-9);
 const square=products(presetPoints('square'));assert.ok(Math.abs(square.left-4)<1e-9);
-console.log(`PASS: 10,000 cyclic identities, 10,000 off-circle inequalities, both similarity products, angle correspondences, P inside AC, and all presets. Max identity error ${maxError}; max proof error ${maxProofError}.`);
+console.log(`PASS: 10,000 cyclic identities, 10,000 off-circle inequalities, both similarity products, angle correspondences, K inside AC, and all presets. Max identity error ${maxError}; max proof error ${maxProofError}.`);
 
 const relocked=projectDistinctToCircle([{x:0,y:0},{x:.4,y:0},{x:.8,y:0},{x:1.2,y:0}]);
 for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)assert.ok(distance(relocked[i],relocked[j])>=.045);
@@ -31,3 +31,13 @@ for(let k=0;k<1000;k++){
   assert.ok(distance(p[i],p[(i+3)%4])>=.0549,'Previous neighbour has a safe gap');
 }
 console.log('PASS: 1,000 constrained drags retain cyclic order, separation and equality.');
+
+// Specification examples and constrained off-circle geometry.
+const {isStrictConvex,convexMove}=await import('../static/js/geometry.js');
+const template=products(presetPoints('template25'),12.5);
+for(const [key,value]of Object.entries({AB:7,BC:24,CD:20,AD:15,AC:25,BD:20}))assert.ok(Math.abs(template.lengths[key]-value)<1e-10,key);
+const rect=products(presetPoints('rectangle'),2.5);assert.ok(Math.abs(rect.left-25)<1e-10);assert.ok(Math.abs(rect.first-9)<1e-10);assert.ok(Math.abs(rect.second-16)<1e-10);
+for(let i=0;i<2000;i++){const p=presetPoints('template25');p[3]=convexMove(p,3,{x:(random()-.5)*6,y:(random()-.5)*6});assert.ok(isStrictConvex(p));assert.ok(products(p).gap>=-1e-9);}
+console.log('PASS: exact 25 cm example, 3×4 area tiles, and 2,000 convex off-circle moves.');
+
+const templatePoints=presetPoints('template25');templatePoints[3].x*=.6;templatePoints[3].y*=.6;const restored=projectDistinctToCircle(templatePoints);for(let i=0;i<3;i++)assert.ok(distance(restored[i],templatePoints[i])<1e-12,'Restoring D preserves A, B and C identities');assert.ok(isStrictConvex(restored));

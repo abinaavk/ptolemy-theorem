@@ -23,3 +23,10 @@
 @media(prefers-reduced-motion:reduce){.reveal-pending{opacity:1;transform:none}}
 @media print{.cinema,.motion-toggle{display:none}.reveal-pending{opacity:1;transform:none}}
 .area-rectangles{display:flex;align-items:flex-end;min-height:160px;padding-right:0}.area-piece{flex-shrink:0;width:var(--width-one);height:var(--height-one);transition:width .9s var(--ease-out),height .9s var(--ease-out),transform .9s var(--ease-out),border-radius .9s;overflow:hidden}.area-piece.second{width:var(--width-two);height:var(--height-two)}.area-model[data-stage="1"] .area-piece,.area-model[data-stage="2"] .area-piece{width:var(--width-ap);height:var(--height-bd)}.area-model[data-stage="1"] .area-piece.second,.area-model[data-stage="2"] .area-piece.second{width:var(--width-pc)}.area-widths{width:var(--joined-width)}.area-model[data-stage="0"] .shared-height{visibility:hidden}.area-piece>span,.area-piece>strong{white-space:nowrap}
+
+/* Consistent segment roles in every view. */
+:root{--teal:#79d7bd;--purple:#c5a3ff}:root[data-theme=light]{--teal:#08705c;--purple:#7442ab}
+[hidden]{display:none!important}.teal{color:var(--teal)}.purple{color:var(--purple)}
+.geometry-svg .teal{stroke:var(--teal);fill:var(--teal)}.geometry-svg .amber{stroke:var(--amber)}.geometry-svg .blue{stroke:var(--blue)}.geometry-svg .purple{stroke:var(--purple);fill:var(--purple)}.geometry-svg .length-label{stroke:none}.geometry-svg .proof-line{stroke:var(--muted);stroke-dasharray:5 5}.geometry-svg .side{stroke-width:2.6}.geometry-svg .diagonal{stroke-dasharray:7 6}.teal-line{stroke:var(--teal)}.amber-line{stroke:var(--amber)}.blue-line{stroke:var(--blue);stroke-dasharray:7 5}.purple-line{stroke:var(--purple);stroke-dasharray:7 5}
+
+.area-piece.first{color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent)}.area-piece.second{color:var(--amber);background:color-mix(in srgb,var(--amber) 12%,transparent)}

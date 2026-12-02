@@ -1,30 +1,39 @@
-# Final self-review — 1 December 2026
+# Verification — Geometry Observatory, 2 December 2026
 
-- [x] **Complete Flask project.** All five routes return HTTP 200. The project runs with Flask alone; requirements also include Gunicorn for deployment. Four Python route/content/cache tests pass.
-- [x] **Responsive layout.** Every route checked at 1440 px and 360 px, in dark and light themes, with no horizontal overflow after responsive measurements settle. Desktop, mobile, and light-theme screenshots inspected.
-- [x] **Touch dragging.** Chromium touch events move vertices and update the products. Hit areas remain at least 44 CSS pixels wide as SVG scale changes. Pointer capture handles dragging outside the original target.
-- [x] **Keyboard and accessibility.** Tab reaches vertices; arrow keys move them. Semantic headings, labels, skip navigation, visible focus, quiz live feedback and theme naming are present. Axe WCAG 2 A/AA and 2.1 AA scans report zero violations across all five routes, both themes and both viewport widths. Reduced-motion settings disable animated transitions. Manual screen-reader testing was not performed.
-- [x] **Proof correctness.** All seven steps name their reasons. The copied ray intersects the interior of AC. Similarities use the correct vertex correspondence. Step 5 subtracts from ABC, avoiding an assumption about ray order. The construction and both angle/product correspondences were independently checked across 10,000 random cyclic quadrilaterals.
-- [x] **Identity and inequality.** 10,000 cyclic samples and 10,000 off-circle samples pass. Maximum absolute cyclic residual: 2.220446049250313e-15. Maximum proof angle/product check error: 1.8687273950490635e-12. Relocking points that share a ray keeps four distinct cyclic vertices.
-- [x] **Real geometry.** Full-precision coordinates produce all lengths and products. Lengths display three decimals; main products display four. The residual is shown separately. The small proof-comparison triangles use the actual corresponding triangle geometry and update during dragging.
-- [x] **Playground.** Randomise, reset, square/rectangle/trapezoid presets, free movement, side/diagonal/angle visibility, cyclic relabelling and snap-back work.
-- [x] **Practice.** Six questions work, including randomized rectangles, squares, a missing diagonal, the cyclic converse and the equilateral arc result. All six correct-answer paths, hints for wrong answers, scoring and regeneration pass browser checks.
-- [x] **Offline and fallback.** After first-load caching, all five routes and interactive code work without network access on localhost/HTTPS. KaTeX is optional; its absence leaves readable mathematical text. A service-worker cache version is documented for future updates.
-- [x] **Print styles.** Chromium exported the memory card as one A4 page and the full proof as two A4 pages. Navigation and interactive controls are removed for printing. The full proof is readable without JavaScript. Printer-specific margins may vary.
-- [x] **Small assets and motion controls.** Own static assets total 50,823 bytes uncompressed, excluding the optional KaTeX CDN. Pointer updates are batched with requestAnimationFrame; animated presets and proof steps have replay and speed controls. Sustained frame rate on physical phones was not profiled.
-- [x] **Presentation.** README includes installation, Gunicorn deployment, keyboard/offline notes, mathematical clarifications and a timed six-minute script for two speakers.
+The website now implements the supplied interactive educational specification. The original film, Rectangle Bridge, playground, written proof, practice quiz and printable memory card remain available alongside the new museum journey.
 
-The two team-name placeholders requested in the brief remain in the footer and memory card. There are no unfinished code placeholders. The repository is the delivery target; live hosting is not configured.
+| Requirement | Implementation and evidence |
+| --- | --- |
+| Discovery before equation | Opening pins, endpoint connections and a prediction checkpoint; product panel remains hidden until a prediction. |
+| Seven familiar objects | Clock, table, plate, stationary wheel, hoop, window and string frame share the same geometry; dissolve restores a neutral circle. |
+| 2D and 3D | One planar coordinate model, projected into a rotatable/tiltable observatory. Pointer/keyboard vertex movement, zoom, pan, top view and reset. Camera changes leave measurements unchanged. |
+| Three learning depths | Explorer, Understanding and Mathematician descriptions and additional detail; changing depth keeps the experiment. |
+| Angle and similarity stations | Independent draggable chord viewers show 70° equality in one segment and the 110° supplementary case across it. Triangle cutouts rotate, reflect and scale from 3–4–5 to 6–8–10. |
+| Proof and area model | Seven steps introduce the chosen K, same-chord angles, both AA correspondences, two product equations and addition. Single/double angle arcs and matching triangles accompany the text. Rectangle Bridge and film connect products to areas. |
+| Exact examples | 3×4 rectangle: 25 = 9 + 16 cm². Non-rectangular 25 cm diameter example: AB=7, BC=24, CD=20, DA=15, AC=25, BD=20 cm. |
+| Precision and condition test | Exact angle inputs, 5° drag snapping, keyboard refinement, undo/redo and six labelled distances. D can leave the circle while strict convexity and separation are retained. Restoration preserves point identities. |
+| Discovery notebook | Five experiments, predictions, replay/reset, up to 50 locally saved trials, clear and JSON download. |
+| Applied reasoning | Seven constructed measurement scenarios with units, hints, worked calculations and a link to load their actual model. |
+| Assessment | Eight skills, progressive feedback and a final formula-hidden explanation covering condition, both triangle correspondences, products and addition. |
+| Science and reflection | Historical chord application, conceptual physics links and visual space analogy are labelled separately. Closing reflection can be saved locally. |
+| Access and motion | Pointer/keyboard controls, visible focus, labelled inputs, reading progress, theme switch, optional animation, replay and system reduced-motion support. No external JavaScript or stylesheet dependency. |
 
+## Automated verification
 
-## December 2026 animation and precision upgrade
+- Four Flask tests cover six routes, readable written proof, service-worker policy and a real 404 response.
+- Seeded numerical tests pass for 10,000 cyclic identities, 10,000 inequalities, both similarity products and angle correspondences, K inside AC, 1,000 constrained cyclic drags and 2,000 strictly convex off-circle moves. Both exact worked examples and stable identities on restoration pass.
+- Maximum cyclic residual is 2.220446049250313e-15; maximum checked proof discrepancy is 1.8687273950490635e-12.
+- Twelve browser tests cover all six pages in dark/light themes at 1440 px and 360 px; axe WCAG 2 A/AA and 2.1 AA scans; no horizontal document overflow; keyboard and touch; precision/history; seven proof steps; quiz answers; offline page navigation; normal/reduced motion; actual MP4 playback, seeking and speed; museum views/gallery/depth; notebook persistence; condition restoration; angle/similarity stations; units; eight skills; and the final explanation.
+- The 48-second 1280×720, 24 fps silent H.264 film was regenerated using K and the specified segment colours. Captions, transcript, poster, chapters and download accompany it. Full-file decoding was checked.
+- Desktop and mobile museum screenshots were inspected. The 3D panel uses a fixed high-contrast palette even in light theme. Nearby vertex labels spread apart. Offline caching includes page code, poster and captions; the MP4 is streamed or downloaded separately, and byte-range requests bypass the service worker.
 
-- Added the Rectangle Bridge: two product areas reshape to common height BD, then widths AP and PC join as AC. Live rectangle sizes derive from the same full-precision coordinates as the diagram. This is labelled as an area interpretation; the seven-step similar-triangle construction supplies its proof.
-- Rendered and embedded an original 48-second H.264 MP4 at 1280×720, 24 fps (540,994 bytes), with a poster, English VTT captions, on-screen explanations, transcript, chapters, speed controls and download. No audio. Complete MP4 decode passed without errors.
-- Fixed vertex relabelling during cyclic drags by clamping each point between its neighbours. Added exact angle entry, coordinates, 5° drag snapping, 4/6/8 product decimals, fine keyboard movement, and undo/redo. Presets relock arbitrary free points. Exact inputs and keyboard movement remain independent of drag snapping.
-- Added eased entrances, viewport reveals, rectangle morphs and interaction feedback. Motion can be paused; system reduced-motion is respected. The video remains user-initiated.
-- Preserved the public repository's newer default application port, 9001, and updated setup instructions.
-- Offline pages include the poster and captions. Video streams separately or can be downloaded; service-worker caching deliberately excludes MP4 and byte-range requests to prevent partial-response cache failures.
-- Numerical verification: 10,000 cyclic identities, 10,000 off-circle inequalities, similarity products and angles, construction location, presets, relocking, plus 1,000 constrained drag samples. Maximum identity discrepancy: 2.23×10⁻¹⁵. Four Flask route/print/cache tests pass.
-- Browser verification covers all routes in both themes at 1440 px and 360 px, axe WCAG A/AA checks, keyboard/touch interaction, exact inputs and history, video decode/play/seek/speed, area totals, offline routes, and normal/reduced motion. Final result: all nine browser tests passed, including the full accessibility matrix, explicit normal-motion checks and real MP4 playback/seeking.
-- Remaining limits: live hosting is not configured; MP4 playback requires a browser with H.264 support. Fine angle entry is constrained by neighbouring vertices and uses JavaScript floating-point coordinates. Product rounding is configurable; calculations use full precision. Unlock mode can create crossing/collinear arrangements, where only the general inequality is asserted. Native mobile Safari was not available for device testing.
+## Limits
+
+- No live host is configured. The public repository and source archive contain the full runnable Flask application and media.
+- Automated access scans do not establish complete accessibility. Manual screen-reader testing, native iOS/Safari testing and sustained performance profiling on physical phones were not performed.
+- The 3D display is an orthographic view of a flat circle, not a physical planetary model. Screen projection lengths are never used in calculations.
+- Coordinates use JavaScript floating-point arithmetic. Products compare unrounded values; displayed values and ruler readings need separate tolerances.
+- The final explanation checker recognises key terms and cannot judge every valid answer or detect every incorrect pairing. Progressive worked reasoning is available for comparison; teacher review is appropriate for alternative wording.
+- The general all-point playground can create degenerate or crossing arrangements; it asserts the general inequality there. The museum's one-point condition test retains strict convexity. The cyclic proof is withheld during the museum's off-circle test.
+- The proof/memory-card print styles are retained from the previous release. Physical printer output can vary. Two presenter-name placeholders remain as requested.
+- No learner study was performed; the learning outcomes are design goals, not measured results.
