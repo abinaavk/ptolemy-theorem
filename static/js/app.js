@@ -34,7 +34,7 @@ document.querySelectorAll('.proof-player').forEach(player=>{
   function show(replay=false){
     steps.forEach((s,i)=>s.hidden=i!==n);player.dataset.step=n;
     player.querySelector('.step-count').textContent=`${String(n+1).padStart(2,'0')} / 07`;
-    player.querySelector('.step-track span').style.width=`${(n+1)/7*100}%`;
+    player.querySelector('.step-track span').style.width=`${(n+1)/7*100}%`;player.querySelectorAll('.step-dots li').forEach((dot,i)=>{dot.classList.toggle('done',i<n);dot.classList.toggle('current',i===n);});
     prev.disabled=n===0;next.disabled=n===6;next.textContent=n===6?'Proof complete ✓':'Next idea →';
     diagram.setStep(n,replay);compare(replay);
   }
@@ -128,3 +128,42 @@ const shared=[...diagrams.values()].filter(d=>d.root.dataset.shared==='true'||['
 let sharing=false;
 try{const saved=JSON.parse(sessionStorage.getItem('ptolemy-shape'));if(saved&&saved.points?.length===4&&saved.points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y))&&isStrictConvex(saved.points))shared.forEach(d=>{if(d.root.id!=='proof-diagram'||(!saved.free&&!saved.freeD))d.restore(saved)});}catch(e){}
 shared.forEach(d=>d.root.addEventListener('geometrychange',()=>{if(sharing)return;sharing=true;const state=d.snapshot();try{sessionStorage.setItem('ptolemy-shape',JSON.stringify(state));}catch(e){}shared.forEach(peer=>{if(peer!==d)peer.restore(state);});sharing=false;}));
+
+
+// Quiz progress bar mirrors the score text.
+const scoreText=document.querySelector('#score'),scoreBar=document.querySelector('#score-bar');
+if(scoreText&&scoreBar){const sync=()=>{const [got,total]=scoreText.textContent.split('/').map(Number);scoreBar.style.width=`${total?got/total*100:0}%`;};new MutationObserver(sync).observe(scoreText,{childList:true,characterData:true,subtree:true});sync();}
+
+// Journey bar: mark the checkpoint whose section is currently in view.
+const journeyLinks=[...document.querySelectorAll('.journey a')];
+if(journeyLinks.length&&'IntersectionObserver'in window){
+  const targets=journeyLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const visible=new Map();
+  const mark=()=>{let best=null,top=Infinity;visible.forEach((r,el)=>{if(r<top){top=r;best=el;}});journeyLinks.forEach(a=>{const on=best&&a.getAttribute('href')==='#'+best.id;if(on){a.setAttribute('aria-current','true');const bar=a.parentElement;bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2});}else a.removeAttribute('aria-current');});};
+  const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)visible.set(e.target,Math.abs(e.boundingClientRect.top));else visible.delete(e.target);});mark();},{rootMargin:'-30% 0px -55% 0px'});
+  targets.forEach(t=>io.observe(t));
+}
+
+// Astrolabe: four points drift on the circle; the two products are recomputed every frame.
+const astro=document.querySelector('#astro-figure');
+if(astro){
+  const NS='http://www.w3.org/2000/svg',R=200,make=(n,a={})=>{const e=document.createElementNS(NS,n);for(const [k,v] of Object.entries(a))e.setAttribute(k,v);return e;};
+  const fill=make('polygon',{class:'a-fill'});astro.append(fill);
+  const segs={AB:'teal',BC:'amber',CD:'teal',AD:'amber',AC:'blue',BD:'purple'},lines={};
+  for(const [name,colour] of Object.entries(segs)){const l=make('line',{class:name==='AC'||name==='BD'?'a-diag':'a-side',stroke:`var(--${colour})`});astro.append(l);lines[name]=l;}
+  const dots='ABCD'.split('').map(letter=>{const g=make('g');g.append(make('circle',{r:7,class:'a-pt'}));const t=make('text',{'text-anchor':'middle','dominant-baseline':'middle'});t.textContent=letter;g.append(t);astro.append(g);return g;});
+  const left=document.querySelector('#astro-left'),right=document.querySelector('#astro-right');
+  const base=[-2.25,-.5,.85,2.55],amp=[.32,.28,.3,.26],speed=[.21,.17,.23,.19],phase=[0,1.7,3.1,4.4];
+  let last=0;
+  function draw(t){
+    const angles=base.map((b,i)=>b+amp[i]*Math.sin(t*speed[i]+phase[i]));
+    const pts=angles.map(onCircle),m=products(pts),xy=pts.map(p=>({x:p.x*R,y:p.y*R}));
+    fill.setAttribute('points',xy.map(p=>`${p.x},${p.y}`).join(' '));
+    const idx={A:0,B:1,C:2,D:3};
+    for(const [name,l] of Object.entries(lines)){const a=xy[idx[name[0]]],b=xy[idx[name[1]]];l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);l.setAttribute('x2',b.x);l.setAttribute('y2',b.y);}
+    dots.forEach((g,i)=>{const p=xy[i],u=pts[i];g.setAttribute('transform',`translate(${p.x} ${p.y})`);const text=g.querySelector('text');text.setAttribute('x',u.x*30);text.setAttribute('y',u.y*30);});
+    left.textContent=m.left.toFixed(4);right.textContent=m.right.toFixed(4);
+  }
+  const tick=now=>{if(!document.documentElement.classList.contains('motion-paused')&&now-last>33){last=now;draw(now/1000);}requestAnimationFrame(tick);};
+  draw(0);requestAnimationFrame(tick);
+}

@@ -2,7 +2,9 @@
 
 A Flask science-museum journey through Ptolemy’s theorem, for Ramanujan Day 2026, **“Prove It!” — G12-4**. Connect four pins, predict a relationship, test it in linked 2D and 3D views, then explain it through angles, similarity and the Rectangle Bridge.
 
-The December 2 upgrade implements the supplied educational specification: seven familiar circular objects; Explorer, Understanding and Mathematician depth settings; an independent chord-angle lens and triangle cutouts; five notebook experiments; seven applied scenarios; the exact 25 cm template; eight reasoning checks and a formula-hidden final explanation. The original 48-second silent film is regenerated with K and the consistent segment colours.
+The December 2 upgrade implements the supplied educational specification: seven familiar circular objects; Explorer, Understanding and Mathematician depth settings; an independent chord-angle lens and triangle cutouts; five notebook experiments; seven applied scenarios; the exact 25 cm template; eight reasoning checks and a formula-hidden final explanation.
+
+**Observatory redesign.** One stylesheet now serves every page: a night-sky observatory theme (dark) and an astronomer’s-notebook theme (light), self-hosted Fraunces / Inter / JetBrains Mono, an animated astrolabe hero whose live products never separate, a sticky journey bar that tracks your section, and one colour meaning everywhere — **AB & CD teal, AD & BC amber, AC blue dashed, BD purple dashed**, equal angles as brass single arcs and rose double arcs. The film is a new one-minute, 1080p cut of the whole proof.
 
 ## Run locally
 
@@ -23,13 +25,13 @@ Open <http://127.0.0.1:9001>. The minimum installation is also `pip install flas
 | Route | Purpose |
 | --- | --- |
 | `/` | Discovery museum: object gallery, connected 2D/3D lab, predictions, experiments, angle/similarity stations, proof, applications, skill checks and reflection |
-| `/story` | Animated story, Rectangle Bridge, original 48-second film, written transcript and optional sine addition |
+| `/story` | Animated story, Rectangle Bridge, one-minute 1080p film, written transcript and optional sine addition |
 | `/playground` | Draggable SVG sandbox, all-point unlock, lengths, angles, presets, randomise and reset |
 | `/proof` | Interactive proof and complete printable text |
 | `/quiz` | Six challenges, random numbers, instant feedback, hints, and a score |
 | `/cheatsheet` | A single A4 memory card with the statement, figure, proof and three memory hooks |
 
-Dark and light themes follow the system preference until a manual choice is saved. Touch and mouse use Pointer Events. Tab to a vertex, then use arrow keys; Shift makes larger moves. The 44 px targets adapt to the SVG’s actual displayed scale. A service worker caches all six pages and local assets after the first successful visit. Offline mode requires HTTPS or localhost; wait for the initial cache to finish before disconnecting. All mathematics uses readable Unicode. The site has no CDN or external script dependency.
+Dark and light themes follow the system preference until a manual choice is saved. Touch and mouse use Pointer Events. Tab to a vertex, then use arrow keys; Shift makes larger moves. The 44 px targets adapt to the SVG’s actual displayed scale. A service worker caches all six pages and local assets after the first successful visit. Offline mode requires HTTPS or localhost; wait for the initial cache to finish before disconnecting. All mathematics uses readable Unicode. The site has no CDN or external script dependency; fonts are self-hosted WOFF2 subsets in `static/fonts/` (SIL Open Font License).
 
 ## Deploy with Gunicorn
 
@@ -70,7 +72,7 @@ static/
   favicon.svg
   sw.js
   css/style.css
-  css/museum.css
+  fonts/  (Fraunces, Inter, JetBrains Mono · woff2)
   js/app.js
   js/geometry.js
   js/museum.js
@@ -138,7 +140,7 @@ Replace the two team-name placeholders in `templates/base.html` and `templates/c
 
 The home page now includes **The Rectangle Bridge**, a three-step area model. Blue and green rectangles represent AB·CD and AD·BC. They reshape without changing area to share height BD; the similar-triangle proof identifies the widths as AK and KC. Joining those widths gives AC and makes the full area AC·BD. The model follows every drag and explicitly distinguishes this interpretation from a dissection of the original quadrilateral.
 
-An original **48-second, 1280 × 720, 24 fps H.264 MP4** is embedded below the model. It is silent, with on-screen explanations, English captions, a transcript, four chapter buttons, playback speed and a download link. Native controls provide pause, seek, fullscreen and captions. Video plays only when requested. The pages, poster and captions are cached offline; the MP4 streams separately and can be downloaded for offline viewing. The service worker leaves byte-range video requests to the browser.
+An original **one-minute, 1920 × 1080, 30 fps H.264 MP4** sits below the model. It is silent, with on-screen explanations, English captions, a transcript, five chapter buttons (Balance · The cut · Similar triangles · Rectangle Bridge · Q.E.D.), playback speed and a download link. It walks through the full argument: the live balance, copying ∠DBC to find K, both AA similarities and their products, the Rectangle Bridge, the final addition and the Pythagoras special case. Native controls provide pause, seek, fullscreen and captions. Video plays only when requested. The pages, poster and captions are cached offline; the MP4 streams separately and can be downloaded for offline viewing. The service worker leaves byte-range video requests to the browser.
 
 The playground adds exact angle entry (0.01°), coordinates, optional 5° snapping, 4/6/8 product decimals, Alt + arrow fine movement (0.1° on the circle), and undo/redo. Cyclic dragging clamps a vertex between its neighbours instead of changing vertex labels. Unlocking permits arbitrary labelled arrangements; relocking restores boundary order. Selecting a preset also relocks the points.
 
@@ -149,11 +151,12 @@ Entrance sequences, scroll reveals, button feedback, shape morphs and the live r
 The checked-in MP4 requires no rendering dependencies to serve. To recreate it:
 
 ```sh
-pip install -r requirements-render.txt
-python scripts/render_explainer.py
+pip install pillow            # plus imageio-ffmpeg, or any ffmpeg on PATH
+python scripts/render_explainer.py            # ~2 minutes with 4 workers
+python scripts/render_explainer.py --preview 16 27 46.5   # PNG stills only
 ```
 
-The renderer uses DejaVu Sans and Serif from `/usr/share/fonts/truetype/dejavu`. Set `PTOLEMY_FONT_DIR` to another directory containing those fonts when needed. Rendering outputs the MP4 and poster in `static/media/`. All frames and diagrams are drawn from the exact coordinates and products; no external imagery or music is used.
+The renderer bundles its own fonts in `scripts/fonts/` (`PTOLEMY_FONT_DIR` overrides). Each frame is drawn at 2× and downsampled for anti-aliasing; every length, product and K comes from exact coordinates. It writes the MP4 and poster to `static/media/`. Keep `static/media/ptolemy-en.vtt` in step with `CAPTIONS` in the script (ten six-second cues). No external imagery or music is used.
 
 
 ## Specification upgrade: mathematical and interaction details

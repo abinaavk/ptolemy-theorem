@@ -1,33 +1,31 @@
 WEBVTT
 
 00:00.000 --> 00:06.000
-Four points lie in order on a circle.
-Multiply the diagonals AC and BD.
+Four points move around one circle, always in the order A, B, C, D.
 
 00:06.000 --> 00:12.000
-Compare AB × CD + AD × BC.
-The totals stay equal as the points move.
+Multiply the diagonals. Add the opposite-side products. The totals stay equal.
 
 00:12.000 --> 00:18.000
-Picture AB × CD and AD × BC
-as the areas of two rectangles.
+Copy angle DBC at B. The new ray meets the diagonal AC at a point K.
 
 00:18.000 --> 00:24.000
-Teal and amber match the two pairs
-of opposite sides.
+Angles BAC and BDC stand on the same arc BC, so they are equal.
 
 00:24.000 --> 00:30.000
-Reshape both rectangles to height BD.
-Their areas stay unchanged.
+Triangles ABK and DBC are similar, so AK · BD = AB · CD.
 
 00:30.000 --> 00:36.000
-The similar-triangle proof gives widths
-AK = AB·CD / BD and KC = AD·BC / BD.
+Subtract equal angles at B: triangles KBC and ABD are similar, so KC · BD = AD · BC.
 
 00:36.000 --> 00:42.000
-K lies on AC, so AP + KC = AC.
-The two widths join exactly.
+Picture each opposite-side product as a rectangle’s area.
 
 00:42.000 --> 00:48.000
-The joined area is AC × BD.
-AC × BD = AB × CD + AD × BC.
+Reshape both to height BD. Their widths become AK and KC, and they fit along AC.
+
+00:48.000 --> 00:54.000
+Add the two pieces: AK + KC = AC, so AC · BD = AB · CD + AD · BC.
+
+00:54.000 --> 01:00.000
+For a rectangle the diagonals are equal: d² = a² + b². Hello again, Pythagoras.

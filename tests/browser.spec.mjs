@@ -56,7 +56,7 @@ test('rectangle bridge, video playback, seeking and motion preference',async({pa
   await page.goto('/story');await page.locator('[data-area-step="2"]').click();await expect(page.locator('.area-model')).toHaveAttribute('data-stage','2');await expect(page.locator('#area-explanation')).toContainText('AK + KC = AC');
   const left=Number(await page.locator('[data-area=first]').textContent()),right=Number(await page.locator('[data-area=second]').textContent()),total=Number(await page.locator('[data-area=total]').textContent());expect(Math.abs(left+right-total)).toBeLessThan(.0002);
   const video=page.locator('#explainer-video');await video.scrollIntoViewIfNeeded();
-  await expect.poll(()=>video.evaluate(v=>v.readyState)).toBeGreaterThanOrEqual(1);expect(await video.evaluate(v=>v.duration)).toBeCloseTo(48,1);
+  await expect.poll(()=>video.evaluate(v=>v.readyState)).toBeGreaterThanOrEqual(1);expect(await video.evaluate(v=>v.duration)).toBeCloseTo(60,1);
   await page.locator('[data-video-time="24"]').click();await expect.poll(()=>video.evaluate(v=>v.currentTime)).toBeGreaterThan(24);await expect.poll(()=>video.evaluate(v=>v.paused)).toBe(false);
   await page.locator('#video-speed').selectOption('1.5');expect(await video.evaluate(v=>v.playbackRate)).toBe(1.5);
   await video.evaluate(v=>v.pause());await expect(page.locator('#motion-toggle')).toHaveAttribute('aria-pressed','true');await page.locator('#motion-toggle').click();await expect(page.locator('#motion-toggle')).toHaveAttribute('aria-pressed','false');
