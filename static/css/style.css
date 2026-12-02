@@ -820,3 +820,19 @@ details.tool-block{padding-block:4px}
 .arrival-copy,.astrolabe{min-width:0}
 .film-card{max-width:min(460px,100%)}
 .film-text{flex:1 1 auto}
+/* Proof printout: compact, no blank trailing page, no toggle icons. */
+@media print{
+  html,body{min-height:0!important;height:auto}
+  main{padding:0}
+  .page-heading{padding:0 0 8px}
+  .proof-route{padding:0!important}
+  .proof-route .section-head{margin:6px 0}
+  .proof-route .proof-intro{margin:0 0 10px}
+  .proof-copy{padding-top:0}
+  summary{min-height:0;padding:4px 0}
+  summary:before{display:none!important}
+  details{border-top:0}
+  .proof-step h3{font-size:19px;margin-bottom:6px}
+  .proof-step p{font-size:12.5px;margin-bottom:6px}
+  .proof-copy>.footnote{margin-top:8px}
+}

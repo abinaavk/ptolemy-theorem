@@ -2,7 +2,7 @@
 
 A Flask science-museum journey through Ptolemy’s theorem, for Ramanujan Day 2026, **“Prove It!” — G12-4**. Connect four pins, predict a relationship, test it in linked 2D and 3D views, then explain it through angles, similarity and the Rectangle Bridge.
 
-The December 2 upgrade implements the supplied educational specification: seven familiar circular objects; Explorer, Understanding and Mathematician depth settings; an independent chord-angle lens and triangle cutouts; five notebook experiments; seven applied scenarios; the exact 25 cm template; eight reasoning checks and a formula-hidden final explanation.
+It includes Explorer, Understanding and Mathematician depth settings, a linked 2D/3D laboratory, five notebook experiments, an angle lens and triangle cutouts, the seven-step proof, the exact 25 cm template, six quick problems, eight reasoning checks, a formula-hidden final explanation and a narrated one-minute film. Each topic lives on exactly one page. Made by **Abinaav K** ([abinaavk.com](https://abinaavk.com)) and **Annamalai M** ([annamalai.techorigin.online](https://annamalai.techorigin.online)).
 
 **Observatory redesign.** One stylesheet now serves every page: a night-sky observatory theme (dark) and an astronomer’s-notebook theme (light), self-hosted Fraunces / Inter / JetBrains Mono, an animated astrolabe hero whose live products never separate, a sticky journey bar that tracks your section, and one colour meaning everywhere — **AB & CD teal, AD & BC amber, AC blue dashed, BD purple dashed**, equal angles as brass single arcs and rose double arcs. The film is a new one-minute, 1080p cut of the whole proof.
 
@@ -75,17 +75,24 @@ static/
   fonts/  (Fraunces, Inter, JetBrains Mono · woff2)
   js/app.js
   js/geometry.js
-  js/museum.js
+  js/museum.js     (Discover: lab, 3D view, notebook, off-circle challenge)
+  js/stations.js   (angle lens, cutouts, chord and wave stations)
+  js/practice.js   (reasoning checks and the final challenge)
   media/ptolemy-explainer.mp4
   media/ptolemy-en.vtt
   media/ptolemy-poster.jpg
+scripts/
+  render_explainer.py   (the film)
+  render_audio.py       (narration, score, mix)
+  fonts/                (static fonts for the renderer)
+  audio/narration/      (cached ElevenLabs clips)
 tests/
   geometry.test.mjs
   test_app.py
   browser.spec.mjs
 ```
 
-`geometry.js` contains pure geometry functions and the SVG diagram controller. `app.js` connects controls, proof steps, quiz generation, theme and offline caching. All lengths and products come from actual coordinates at full precision. Lengths are displayed to three decimals; products to four to make the live equality clear. The residual uses scientific notation with a threshold of 10⁻⁹. The MP4 and poster are included locally. The site uses SVG and CSS for its interactive geometry and object illustrations.
+`geometry.js` contains pure geometry functions and the SVG diagram controller. `app.js` connects controls, proof steps, quiz generation, theme and offline caching. All lengths and products come from actual coordinates at full precision. Lengths are displayed to three decimals; products to four to make the live equality clear. The residual uses scientific notation with a threshold of 10⁻⁹. The MP4 and poster are included locally. The site uses SVG and CSS for all of its interactive geometry.
 
 ## Mathematical care
 
@@ -138,13 +145,13 @@ Presented by **Abinaav K** and **Annamalai M**.
 
 ## Animation and precision upgrade
 
-The home page now includes **The Rectangle Bridge**, a three-step area model. Blue and green rectangles represent AB·CD and AD·BC. They reshape without changing area to share height BD; the similar-triangle proof identifies the widths as AK and KC. Joining those widths gives AC and makes the full area AC·BD. The model follows every drag and explicitly distinguishes this interpretation from a dissection of the original quadrilateral.
+The story page (`/story`) includes **The Rectangle Bridge**, a three-step area model. Teal and amber rectangles represent AB·CD and AD·BC. They reshape without changing area to share height BD; the similar-triangle proof identifies the widths as AK and KC. Joining those widths gives AC and makes the full area AC·BD. The model follows every drag and explicitly distinguishes this interpretation from a dissection of the original quadrilateral.
 
 An original **one-minute, 1920 × 1080, 30 fps H.264 MP4** sits below the model. It is narrated (ElevenLabs voice) over an original score, with on-screen explanations, English captions, a transcript, five chapter buttons (Balance · The cut · Similar triangles · Rectangle Bridge · Q.E.D.), playback speed and a download link. It walks through the full argument: the live balance, copying ∠DBC to find K, both AA similarities and their products, the Rectangle Bridge, the final addition and the Pythagoras special case. Native controls provide pause, seek, fullscreen and captions. Video plays only when requested. The pages, poster and captions are cached offline; the MP4 streams separately and can be downloaded for offline viewing. The service worker leaves byte-range video requests to the browser.
 
 The playground adds exact angle entry (0.01°), coordinates, optional 5° snapping, 4/6/8 product decimals, Alt + arrow fine movement (0.1° on the circle), and undo/redo. Cyclic dragging clamps a vertex between its neighbours instead of changing vertex labels. Unlocking permits arbitrary labelled arrangements; relocking restores boundary order. Selecting a preset also relocks the points.
 
-Entrance sequences, scroll reveals, button feedback, shape morphs and the live rectangle transformation use eased transitions. The Motion control pauses decorative motion and in-progress shape morphs. System reduced-motion preferences disable these animations automatically; the video remains under explicit playback control.
+Entrance sequences, scroll reveals, button feedback, shape morphs and the live rectangle transformation use eased transitions. Motion is always on; only a system-wide “reduce motion” setting turns decorative animation off. The video remains under explicit playback control.
 
 ### Regenerate the film
 
@@ -166,18 +173,18 @@ python scripts/render_audio.py --music-only
 
 Narration clips are cached by their text, so re-renders spend no credits unless a line in `SPOKEN` changes; the whole script is about 650 characters. The score is synthesised with numpy (no samples), ducks under the voice, and the mix is normalised to −16 LUFS. The video stream is copied, never re-encoded. Keep `ptolemy-en.vtt` in step with `SPOKEN`.
 
-The renderer bundles its own fonts in `scripts/fonts/` (`PTOLEMY_FONT_DIR` overrides). Each frame is drawn at 2× and downsampled for anti-aliasing; every length, product and K comes from exact coordinates. It writes the MP4 and poster to `static/media/`. Keep `static/media/ptolemy-en.vtt` in step with `CAPTIONS` in the script (ten six-second cues). No external imagery or music is used.
+The renderer bundles its own fonts in `scripts/fonts/` (`PTOLEMY_FONT_DIR` overrides). Each frame is drawn at 2× and downsampled for anti-aliasing; every length, product and K comes from exact coordinates. It writes the MP4 and poster to `static/media/`. No external imagery or music is used.
 
 
 ## Specification upgrade: mathematical and interaction details
 
 - The 3D observatory uses an orthographic projection of one flat circle. Rotate, tilt, zoom and pan affect the view only; all lengths come from the original planar coordinates. Vertices can be moved in either view by pointer or arrow keys. Top view and camera reset are available.
-- The shared shape follows visitors between the museum, playground and proof through session storage. Depth settings, object changes and camera controls retain it. A non-cyclic shape does not display the cyclic proof as valid; restore the circle before continuing that proof.
-- The opening withholds the product panel until a prediction. Notebook trials, predictions and reflection stay in local browser storage; no account or server database is involved. Download trials as JSON. Records can be cleared.
+- The shared shape follows visitors between Discover, the playground and the proof through session storage. Depth settings and camera controls retain it. Only cyclic shapes are carried into the proof.
+- The laboratory withholds the product totals until a prediction. Notebook trials, predictions and reflection stay in local browser storage; no account or server database is involved. Download trials as JSON. Records can be cleared.
 - The condition test unlocks D while retaining strict convexity, distinct points and boundary order. Restoring the circle preserves point identities. The general all-point playground remains available for broader inequality experiments.
 - Exact examples: the 3×4 cm rectangle has products 25 = 9 + 16 cm². The non-rectangular template has AB=7, BC=24, CD=20, DA=15, AC=25 and BD=20 cm.
 - AB/CD are teal; AD/BC amber; AC blue dashed; BD purple dashed. BK is neutral and K is the chosen point on AC. Equal-angle pairs use single/double arcs as well as written correspondences.
 - The final challenge hides equations, introduces K on request, offers four progressive hints and reviews four explanation elements. Its text checks are deliberately described as limited: they cannot recognise every valid wording. Compare the worked reasoning to assess an alternative explanation.
-- Measurements on physical drawings require tolerance. Constructed everyday scenarios are educational models. Historical chord geometry, conceptual physics connections and the space analogy are labelled separately.
+- Measurements on physical drawings require tolerance. The chord and wave stations on `/story` are labelled as history and analogy, not as consequences of the theorem.
 
 Verification and limits are recorded in [SELF_REVIEW.md](SELF_REVIEW.md). No live host has been configured. The public repository and source archive contain the full runnable site, including the film.
