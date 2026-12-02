@@ -118,9 +118,10 @@ if(video){
 }
 // Motion is optional. Section reveals only run once and never hide content from AT.
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
-const motionButton=document.querySelector('#motion-toggle');let motionPaused=motionPreference.matches;
-function setMotion(){document.documentElement.classList.toggle('motion-paused',motionPaused);motionButton.setAttribute('aria-pressed',String(motionPaused));motionButton.textContent=motionPaused?'Motion: off':'Motion: on';if(motionPaused)diagrams.forEach(d=>d.cancelAnimation());if(motionPaused)document.querySelectorAll('.reveal-pending').forEach(e=>e.classList.remove('reveal-pending'));}
-motionButton.addEventListener('click',()=>{motionPaused=!motionPaused;setMotion();});motionPreference.addEventListener('change',e=>{motionPaused=e.matches;setMotion();});setMotion();
+// Motion is always on. Only a system-wide “reduce motion” setting turns decorative animation off.
+let motionPaused=motionPreference.matches;
+function setMotion(){document.documentElement.classList.toggle('motion-paused',motionPaused);if(motionPaused){diagrams.forEach(d=>d.cancelAnimation());document.querySelectorAll('.reveal-pending').forEach(e=>e.classList.remove('reveal-pending'));}}
+motionPreference.addEventListener('change',e=>{motionPaused=e.matches;setMotion();});setMotion();
 if(!motionPaused&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('reveal-pending');observer.unobserve(entry.target);}}),{threshold:.06});document.querySelectorAll('.story-section,.wide-heading,.cinema-heading,.finish-cards a').forEach(e=>{e.classList.add('reveal-pending');observer.observe(e);});}
 
 // A single saved planar model follows the learner between laboratory and proof.
@@ -137,7 +138,7 @@ if(scoreText&&scoreBar){const sync=()=>{const [got,total]=scoreText.textContent.
 // Journey bar: mark the checkpoint whose section is currently in view.
 const journeyLinks=[...document.querySelectorAll('.journey a')];
 if(journeyLinks.length&&'IntersectionObserver'in window){
-  const targets=journeyLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const targets=journeyLinks.filter(a=>a.getAttribute('href').startsWith('#')).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const visible=new Map();
   const mark=()=>{let best=null,top=Infinity;visible.forEach((r,el)=>{if(r<top){top=r;best=el;}});journeyLinks.forEach(a=>{const on=best&&a.getAttribute('href')==='#'+best.id;if(on){a.setAttribute('aria-current','true');const bar=a.parentElement;if(a.offsetLeft<bar.scrollLeft||a.offsetLeft+a.offsetWidth>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2;}else a.removeAttribute('aria-current');});};
   const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)visible.set(e.target,Math.abs(e.boundingClientRect.top));else visible.delete(e.target);});mark();},{rootMargin:'-30% 0px -55% 0px'});
@@ -189,9 +190,6 @@ export function showFigure(el){
 }
 if(sandbox){const fig=sandbox.root.querySelector('svg');document.querySelectorAll('.tool-panel button:not(#undo):not(#redo), .tool-panel input[type=checkbox]').forEach(n=>n.addEventListener(n.tagName==='INPUT'?'change':'click',()=>showFigure(fig)));document.querySelector('#precision-form').addEventListener('submit',()=>showFigure(fig));}
 
-// Small phones: the Motion switch lives in the menu so the header stays uncluttered.
-{const motion=document.querySelector('#motion-toggle'),tools=document.querySelector('.topbar-tools'),nav=document.querySelector('.main-nav'),small=matchMedia('(max-width:600px)');
- const place=()=>{if(small.matches){if(motion.parentElement!==nav)nav.append(motion);}else if(motion.parentElement!==tools)tools.prepend(motion);};small.addEventListener('change',place);place();}
 
-// The written proof is folded on screen; always print it in full.
-addEventListener('beforeprint',()=>document.querySelectorAll('.written-details').forEach(d=>d.open=true));
+// Printing shows every proof step with its reason.
+addEventListener('beforeprint',()=>document.querySelectorAll('.proof-step details').forEach(d=>d.open=true));

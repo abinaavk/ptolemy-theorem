@@ -1,4 +1,5 @@
 {% extends 'base.html' %}{% from 'macros.html' import figure, formula, section_head %}
+{% block extra_head %}<script type="module" src="/static/js/stations.js"></script>{% endblock %}
 {% block content %}
 <section class="hero section-wrap" id="discover">
   <div class="hero-copy">
@@ -18,7 +19,6 @@
   <div class="section-body">
     <p class="lead">Diagonal times diagonal equals the two products of opposite sides, added.</p>
     <div class="formula-panel">{{ formula() }}<div class="formula-key"><span class="blue"><i class="dash"></i>Diagonal AC</span><span class="purple"><i class="dash"></i>Diagonal BD</span><span class="teal"><i></i>First opposite pair</span><span class="amber"><i></i>Second opposite pair</span></div></div>
-    <p>A <strong>diagonal</strong> joins opposite corners. A <strong>cyclic quadrilateral</strong> is a four-sided shape whose corners all lie on one circle.</p>
     <blockquote>“Diagonals together equal<br>opposite sides, cross-paired.”</blockquote>
     <div class="products-picture" aria-label="Two opposite-side products join to make the diagonal product"><span class="teal">AB × CD</span><span>+</span><span class="amber">AD × BC</span><span>→</span><span class="blue">AC × BD</span></div>
   </div>
@@ -40,14 +40,19 @@
 </section>
 <section class="story-section section-wrap" id="beyond">
   <div>
-    {{ section_head('04', 'A bigger picture', 'From one circle', 'to trigonometry.', 'Claudius Ptolemy used this geometry in the 2nd century to help build tables of chords, the ancestors of today’s sine tables.') }}
+    {{ section_head('04', 'A bigger picture', 'From one circle', 'to trigonometry.', 'Around 150 CE, Claudius Ptolemy used this theorem to build his table of chords — the ancestor of today’s sine tables.') }}
     <details class="ratio-view"><summary>See the equal-ratio picture</summary><p>The construction splits AC in the ratio of the opposite-side products:</p><div class="step-equation">AK : KC = AB·CD : AD·BC</div><p>The same multiplier BD turns each piece into its matching side product.</p></details>
   </div>
   <div class="sine-card"><span class="small-label">The Grade 12 payoff</span><h3>The sine addition formula, <em>in four lines.</em></h3><p>Take acute angles α, β with α + β &lt; 180°. On a unit circle choose consecutive arcs AB = 2α, BC = 2β, CD = 180° − 2β, DA = 180° − 2α. Thus BD is a diameter.</p><ol class="math-lines"><li>A chord for central angle 2θ has length 2 sin θ.</li><li>AB = 2 sin α; BC = 2 sin β;<br>CD = 2 cos β; AD = 2 cos α;<br>AC = 2 sin(α + β); BD = 2.</li><li>Ptolemy gives 4 sin(α + β) =<br>4 sin α cos β + 4 cos α sin β.</li><li class="math-result">sin(α + β) = sin α cos β + cos α sin β.</li></ol><p class="footnote">This construction proves the acute-angle case. Standard angle identities and periodicity extend it to all real angles.</p></div>
 </section>
+<section class="section-wrap bigger-stations">
+  <div class="station-grid">
+    <article class="station-card"><span class="small-label">Historical scientific application</span><h3>Before sine tables, <em>chords.</em></h3><p>A chord’s length depends only on its angle. Ptolemy tabulated these lengths in the <cite>Almagest</cite>.</p><div class="station-figure"><svg id="chord-svg" viewBox="0 0 420 260" role="img" aria-label="Fixed-radius circle with an adjustable central angle and its chord"></svg></div><label>Central angle <input id="chord-angle" type="range" min="10" max="170" value="60"></label><p id="chord-result" class="readout-line"></p><p class="footnote">Sources: <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Trigonometric_functions/">MacTutor: trigonometric functions</a> · <a href="https://nrich.maths.org/articles/history-trigonometry-part-2">Cambridge NRICH: history of trigonometry</a>.</p></article>
+    <article class="station-card"><span class="small-label">Conceptual · optics &amp; waves</span><h3>From a circle <em>to a wave.</em></h3><p>Angles and trigonometry appear in ray diagrams and periodic motion. Move a rotating point and follow its vertical projection on the wave.</p><div class="station-figure"><svg id="wave-svg" viewBox="0 0 420 260" role="img" aria-label="A rotating circle point, its projection, and a sine wave"></svg></div><label>Rotation <input id="wave-phase" type="range" min="0" max="360" value="45"></label><p id="wave-result" class="readout-line"></p><p class="footnote">An analogy, not a physical law: the theorem itself is pure geometry.</p><details><summary>Chord and sine</summary><p>Sine is the opposite-side / hypotenuse ratio in a right triangle. Bisect the central angle θ: half the chord is R sin(θ/2), so the full chord is 2R sin(θ/2). Historical chord geometry connects to modern trigonometric identities.</p></details></article>
+  </div>
+</section>
 <section class="finish section-wrap" id="remember">
   <span class="eyebrow"><b>05</b>Make it stick</span><h2>Don’t just see it.<br><em>Make it yours.</em></h2>
   <div class="finish-cards"><a href="/playground"><span class="card-number">01</span><h3>Keep exploring <span>↗</span></h3><p>Make a strange shape. Watch the balance hold.</p></a><a href="/quiz"><span class="card-number">02</span><h3>Test the idea <span>↗</span></h3><p>Six small challenges. Helpful hints at every step.</p></a><a href="/cheatsheet"><span class="card-number">03</span><h3>Take a memory card <span>↗</span></h3><p>The statement, the proof, and a little reminder.</p></a></div>
-  <aside class="mistakes"><h3>Three easy traps</h3><ul><li><strong>Check the circle.</strong> Equality needs the cyclic condition for a nondegenerate quadrilateral.</li><li><strong>Pair opposites.</strong> AB goes with CD; AD with BC.</li><li><strong>Find the diagonals.</strong> They join opposite corners, AC and BD.</li></ul></aside>
 </section>
 {% endblock %}

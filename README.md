@@ -24,14 +24,14 @@ Open <http://127.0.0.1:9001>. The minimum installation is also `pip install flas
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Discovery museum: object gallery, connected 2D/3D lab, predictions, experiments, angle/similarity stations, proof, applications, skill checks and reflection |
-| `/story` | Presenting route: live hero figure, the statement, Rectangle Bridge, the narrated film, familiar shapes and the sine-addition payoff (links to `/proof` and `/#condition` rather than repeating them) |
+| `/` | Discover: animated astrolabe, film card, the laboratory (connect → predict → reveal, 2D/3D), discovery notebook and the off-circle challenge |
+| `/story` | Presenting route: live hero figure, the statement, Rectangle Bridge, the narrated film, familiar shapes, and chords → sine addition (links to `/proof` and `/#condition` rather than repeating them) |
 | `/playground` | Draggable SVG sandbox, all-point unlock, lengths, angles, presets, randomise and reset |
-| `/proof` | Interactive seven-step proof; the full written proof folds out below and always prints in full |
-| `/quiz` | Six numerical/reasoning challenges with fresh numbers, hints and a score (none repeat the skill checks on `/`) |
+| `/proof` | Two stations (angle lens, similar-triangle cutouts), then the seven-step proof; every step is in the HTML, so it reads without JavaScript and prints in full |
+| `/quiz` | Practice: six quick problems with fresh numbers, eight reasoning checks, and the formula-hidden final challenge with its own figure |
 | `/cheatsheet` | A single A4 memory card with the statement, figure, proof and three memory hooks |
 
-Dark and light themes follow the system preference until a manual choice is saved. Touch and mouse use Pointer Events. Tab to a vertex, then use arrow keys; Shift makes larger moves. The 44 px targets adapt to the SVG’s actual displayed scale. A service worker caches all six pages and local assets after the first successful visit. Offline mode requires HTTPS or localhost; wait for the initial cache to finish before disconnecting. All mathematics uses readable Unicode. The site has no CDN or external script dependency; fonts are self-hosted WOFF2 subsets in `static/fonts/` (SIL Open Font License).
+Each topic lives on exactly one page. Motion is always on (a system-wide “reduce motion” setting is still respected). Dark and light themes follow the system preference until a manual choice is saved. Touch and mouse use Pointer Events. Tab to a vertex, then use arrow keys; Shift makes larger moves. The 44 px targets adapt to the SVG’s actual displayed scale. A service worker caches all six pages and local assets after the first successful visit. Offline mode requires HTTPS or localhost; wait for the initial cache to finish before disconnecting. All mathematics uses readable Unicode. The site has no CDN or external script dependency; fonts are self-hosted WOFF2 subsets in `static/fonts/` (SIL Open Font License).
 
 ## Deploy with Gunicorn
 

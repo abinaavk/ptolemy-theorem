@@ -8,7 +8,7 @@ class SiteTest(unittest.TestCase):
 
     def test_story_and_supporting_pages(self):
         expected = {'/': b'Four points.', '/story': b'hero-diagram', '/playground': b'sandbox',
-                    '/proof': b'The complete proof', '/quiz': b'id="questions"',
+                    '/proof': b'A proof you can', '/quiz': b'id="questions"',
                     '/cheatsheet': b'The proof in seven moves'}
         for path, content in expected.items():
             with self.subTest(path=path):
@@ -32,7 +32,8 @@ class SiteTest(unittest.TestCase):
         for step in PROOF:
             self.assertIn(step['title'].encode(), response.data)
             self.assertIn(step['equation'].encode(), response.data)
-        self.assertIn(b'written-proof', response.data)
+        self.assertIn(b'class="proof-step"', response.data)
+        self.assertNotIn(b'class="proof-step" hidden', response.data)
         self.assertIn(b'Subtract', response.data)
 
     def test_unknown_page_is_not_silently_home(self):

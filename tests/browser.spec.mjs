@@ -59,20 +59,20 @@ test('rectangle bridge, video playback, seeking and motion preference',async({pa
   await expect.poll(()=>video.evaluate(v=>v.readyState)).toBeGreaterThanOrEqual(1);expect(await video.evaluate(v=>v.duration)).toBeCloseTo(60,1);
   await page.locator('[data-video-time="24"]').click();await expect.poll(()=>video.evaluate(v=>v.currentTime)).toBeGreaterThan(24);await expect.poll(()=>video.evaluate(v=>v.paused)).toBe(false);
   await page.locator('#video-speed').selectOption('1.5');expect(await video.evaluate(v=>v.playbackRate)).toBe(1.5);
-  await video.evaluate(v=>v.pause());await expect(page.locator('#motion-toggle')).toHaveAttribute('aria-pressed','true');await page.locator('#motion-toggle').click();await expect(page.locator('#motion-toggle')).toHaveAttribute('aria-pressed','false');
+  await video.evaluate(v=>v.pause());await expect(page.locator('#motion-toggle')).toHaveCount(0);await expect(page.locator('html')).toHaveClass(/motion-paused/);
 });
 
 
-test('normal motion reveals content, morphs presets, and can be paused',async({page})=>{
+test('motion stays on: reveals content and morphs presets',async({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/story');
-  await expect(page.locator('#motion-toggle')).toHaveAttribute('aria-pressed','false');
+  await expect(page.locator('html')).not.toHaveClass(/motion-paused/);
   await page.locator('#area-story').scrollIntoViewIfNeeded();await expect(page.locator('#area-story')).not.toHaveClass(/reveal-pending/);
   await page.locator('[data-area-step="2"]').click();await expect(page.locator('.area-model')).toHaveAttribute('data-stage','2');
   await page.locator('[data-target=preset-diagram] [data-preset=rectangle]').click();await page.waitForTimeout(1000);await expect(page.locator('#preset-diagram .equals')).toHaveText('=');
-  await page.locator('#motion-toggle').click();await expect(page.locator('html')).toHaveClass(/motion-paused/);await expect(page.locator('.reveal-pending')).toHaveCount(0);
+  await expect(page.locator('#motion-toggle')).toHaveCount(0);
 });
 
-test('museum prediction, shared views, gallery, depth and exact examples',async({page})=>{
+test('discover prediction, shared views, depth and exact examples',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');
   await expect(page.locator('#product-reveal')).toBeHidden();await expect(page.locator('#lengths-panel')).toBeHidden();
   await page.locator('#reveal-products').click();await expect(page.locator('#prediction-feedback')).toContainText('Choose a prediction');
@@ -82,26 +82,25 @@ test('museum prediction, shared views, gallery, depth and exact examples',async(
   const total=await page.locator('#diagonal-total').textContent();await page.locator('#view-3d').click();await page.locator('#camera-yaw').fill('50');await page.locator('#camera-tilt').fill('65');await expect(page.locator('#diagonal-total')).toHaveText(total);
   await page.locator('[data-space-point=A]').focus();await page.keyboard.press('ArrowRight');await expect(page.locator('#diagonal-total')).not.toHaveText(total);
   const changed=await page.locator('#diagonal-total').textContent();await page.locator('#learning-mode').selectOption('mathematician');await expect(page.locator('#diagonal-total')).toHaveText(changed);
-  for(const b of await page.locator('.object-card').all()){await b.click();await expect(page.locator('#diagonal-total')).toHaveText(changed);}
-  await page.locator('#view-2d').click();await page.locator('#dissolve').click();await expect(page.locator('.lab-scene')).toHaveClass(/dissolved/);
+  await expect(page.locator('.object-card')).toHaveCount(0);
+  await page.locator('#view-2d').click();
   await page.locator('[data-lab-preset=rectangle]').click();await expect(page.locator('#diagonal-total')).toHaveText('25.000000 cm²');await expect(page.locator('#side-total')).toHaveText('25.000000 cm²');expect(errors).toEqual([]);
 });
 
 test('museum off-circle, undo, notebook persistence and five experiments',async({page})=>{
-  await page.goto('/');await page.locator('#condition-unlock').check();await expect(page.locator('#condition-feedback')).toContainText('off the circle');await expect(page.locator('.proof-player')).toBeHidden();
-  await page.getByText('Precise point controls',{exact:true}).click();await page.locator('#lab-undo').click();await expect(page.locator('#condition-unlock')).not.toBeChecked();await page.locator('#lab-redo').click();await expect(page.locator('#condition-unlock')).toBeChecked();
+  await page.goto('/');await page.locator('#condition-unlock').check();await expect(page.locator('#condition-feedback')).toContainText('off the circle');await expect(page.locator('.proof-player')).toHaveCount(0);
   await page.locator('#experiment-prediction').fill('The off-circle totals differ.');await page.locator('#record-shape').click();await expect(page.locator('#notebook-body tr')).toHaveCount(1);await page.reload();await expect(page.locator('#notebook-body')).toContainText('The off-circle totals differ.');
   for(let i=0;i<5;i++){await page.locator('#experiment-stage').selectOption(String(i));await expect(page.locator('#experiment-prompt')).not.toBeEmpty();await page.locator('#experiment-replay').click();}
-  await expect(page.locator('#condition-unlock')).toBeChecked();await page.locator('#condition-unlock').uncheck();await expect(page.locator('#condition-feedback')).toContainText('agree');await expect(page.locator('.proof-player')).toBeVisible();
+  await expect(page.locator('#condition-unlock')).toBeChecked();await page.locator('#condition-unlock').uncheck();await expect(page.locator('#condition-feedback')).toContainText('agree');
   await page.locator('#clear-notebook').click();await expect(page.locator('#notebook-body tr')).toHaveCount(0);
 });
 
-test('angle lens, similarity, applications, eight skills and formula-hidden final',async({page})=>{
-  await page.goto('/');await expect(page.locator('#angle-result')).toContainText('70.0°');await page.locator('#angle-cross').check();await expect(page.locator('#angle-result')).toContainText('110.0°');
+test('proof stations, practice skills and the formula-hidden final',async({page})=>{
+  await page.goto('/proof');await expect(page.locator('#angle-result')).toContainText('70.0°');await page.locator('#angle-cross').check();await expect(page.locator('#angle-result')).toContainText('110.0°');
   await page.locator('#similarity-match').click();await expect(page.locator('#similarity-result')).toContainText('Matched');
-  await page.locator('#application-form [name=answer]').fill('20');await page.locator('#application-form [name=unit]').selectOption('cm2');await page.locator('#application-form button').click();await expect(page.locator('#application-feedback')).toContainText('Choose cm');await page.locator('#application-form [name=unit]').selectOption('cm');await page.locator('#application-form button').click();await expect(page.locator('#application-feedback')).toContainText('Correct');
+  await page.goto('/quiz');
   await expect(page.locator('.skill-card')).toHaveCount(8);const answers=['rectangle','AC BD','equal','BAC BDC','ABK DBC','pieces','20 cm','off'];for(let i=0;i<8;i++){const input=page.locator(`#skill-${i}`);if(i===6)await input.fill(answers[i]);else await input.selectOption(answers[i]);await page.locator('.skill-card').nth(i).locator('button').first().click();await expect(page.locator('.skill-card').nth(i)).toHaveClass(/correct/);}
-  await page.locator('#final-start').click();await expect(page.locator('.museum')).toHaveClass(/formula-hidden/);await page.locator('#final-construct').click();await expect(page.locator('#museum-diagram svg text').filter({hasText:/^K$/})).toBeVisible();
+  await page.locator('#final-start').click();await expect(page.locator('.practice')).toHaveClass(/formula-hidden/);await page.locator('#final-construct').click();await expect(page.locator('#practice-diagram svg text').filter({hasText:/^K$/})).toBeVisible();
   for(const [name,value]of Object.entries({condition:'Four distinct points on a circle in order.',triangles:'ABK matches DBC, KBC matches ABD.',products:'AB × CD and AD × BC',addition:'Add AK and KC to get the whole AC.'}))await page.locator(`#final-form [name=${name}]`).fill(value);
   await page.locator('#final-form button').click();await expect(page.locator('#final-feedback')).toContainText('All four key ideas');
 });
