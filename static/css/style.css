@@ -798,19 +798,19 @@ details.tool-block{padding-block:4px}
   body[data-page=cheatsheet] main{padding:0}
   .credits-bar,.memory-toolbar{display:none!important}
   .memory-sheet{width:auto;padding:0}
-  .mcard{max-width:none;padding:28px 30px;border-radius:18px;font-size:13px;break-inside:avoid}
+  .mcard{max-width:none;padding:24px 28px;border-radius:18px;font-size:13px;break-inside:avoid}
   .mcard:before{inset:6px;border-radius:13px}
   .mcard-hero{grid-template-columns:1.5fr 1fr;padding:14px 0 12px;gap:18px}
   .mcard-figure{order:0}
   .mcard-check{grid-column:auto}
   .mcard-key{grid-template-columns:repeat(2,auto);font-size:10.5px}
-  .mcard-statement h1{font-size:48px;margin:8px 0 10px}
+  .mcard-statement h1{font-size:44px;margin:6px 0 8px}
   .mcard-formula{padding:12px 14px}
   .mcard-formula .formula{font-size:21px;white-space:nowrap}
-  .mcard-figure svg{max-width:270px}
+  .mcard-figure svg{max-width:250px}
   .mcard-proof{padding:16px 0}.mcard-proof h2{font-size:22px;margin-bottom:10px}
   .mcard-proof ol{grid-template-columns:1fr 1fr;gap:6px 12px}
-  .mcard-proof li{font-size:13.5px;padding:10px 12px 10px 40px}.mcard-proof li:before{top:6px;left:9px;width:20px;height:20px;font-size:10.5px}
+  .mcard-proof li{font-size:13px;padding:8px 12px 8px 40px}.mcard-proof li:before{top:6px;left:9px;width:20px;height:20px;font-size:10.5px}
   .mcard-proof li span{font-size:15px}
   .mcard-bottom{grid-template-columns:repeat(3,1fr) 1.3fr;gap:8px;padding-top:12px}
   .mcard-hook,.mcard-check{padding:12px 13px}.mcard-hook p{font-size:15px}.mcard-check li{font-size:12.5px}
@@ -836,3 +836,16 @@ details.tool-block{padding-block:4px}
   .proof-step p{font-size:12.5px;margin-bottom:6px}
   .proof-copy>.footnote{margin-top:8px}
 }
+
+/* Memory card: QR code to the live site (always dark-on-light so phones can scan it). */
+.mcard-foot{align-items:center}
+.mcard-foot-text{display:flex;flex-direction:column;gap:4px}
+.mcard-qr{display:flex;align-items:center;gap:12px;padding:6px 14px 6px 6px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2);letter-spacing:0;text-transform:none;transition:border-color .2s}
+.mcard-qr:hover{border-color:var(--brass)}
+.mcard-qr-code{width:84px;height:84px;border-radius:8px;flex:none}
+.mcard-qr-text{display:flex;flex-direction:column;gap:1px}
+.mcard-qr-text .small-label{color:var(--brass);font-size:10.5px}
+.mcard-qr-text strong{font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--ink)}
+.mcard-qr-text>span:last-child{font-family:var(--font-body);font-size:12px;color:var(--muted);letter-spacing:0}
+@media (max-width:600px){.mcard-foot{flex-direction:column;align-items:flex-start}}
+@media print{.mcard-qr{padding:3px 10px 3px 3px}.mcard-qr-code{width:66px;height:66px}.mcard-foot{margin-top:8px;padding-top:6px}}
