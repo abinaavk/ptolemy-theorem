@@ -301,7 +301,7 @@ def panel_balance(cv, t, m):
     cv.text((PX + 382, y0 + 70), '=', font('Fraunces-Display', 70), fade(TEAL, a), 'ms')
     cv.rich((PX + 450, y0), [('AB × CD', TEAL), (' + ', MUTED), ('AD × BC', AMBER)], lab, alpha=a)
     cv.text((PX + 450, y0 + 76), f'{first + second:.4f}', num, fade(INK, a))
-    u = 176; by = 600; g = span(t, 5.2, 6.6, ease_out)
+    u = 150; by = 600; g = span(t, 5.2, 6.6, ease_out)   # longest bar (≈4.0) keeps its label inside the frame
     cv.rect(PX, by, PX + total * u * g, by + 46, fill=fade(mixc(BG, BLUE, .28), a), outline=fade(BLUE, a), r=8)
     cv.rect(PX, by + 70, PX + first * u * g, by + 116, fill=fade(mixc(BG, TEAL, .28), a), outline=fade(TEAL, a), r=8)
     cv.rect(PX + first * u * g, by + 70, PX + (first + second) * u * g, by + 116, fill=fade(mixc(BG, AMBER, .28), a), outline=fade(AMBER, a), r=8)
