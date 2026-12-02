@@ -16,7 +16,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="brand" href="/" aria-label="Ptolemy home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="b-ring" cx="16" cy="16" r="13"/><path class="b-quad" d="M8.4 5.9 27.6 12.6 21.2 27.6 4.2 19.7Z"/><path class="b-diag" d="M8.4 5.9 21.2 27.6 M27.6 12.6 4.2 19.7"/></svg><span>ptolemy<span class="brand-dot">.</span></span></a>
-  <nav class="main-nav" aria-label="Main navigation">
+  <nav class="main-nav" id="main-nav" aria-label="Main navigation">
     <a href="/" {% if page=='museum' %}aria-current="page"{% endif %}>Discover</a>
     <a href="/story" {% if page=='story' %}aria-current="page"{% endif %}>Film &amp; story</a>
     <a href="/playground" {% if page=='playground' %}aria-current="page"{% endif %}>Playground</a>
@@ -27,6 +27,7 @@
   <div class="topbar-tools">
     <button class="motion-toggle" id="motion-toggle" aria-pressed="false" title="Pause decorative motion">Motion: on</button>
     <button class="icon-button" id="theme-toggle" aria-label="Switch to light theme" title="Change colour theme">☼</button>
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
   <div id="reading-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 </header>

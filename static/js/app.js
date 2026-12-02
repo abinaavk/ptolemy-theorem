@@ -139,7 +139,7 @@ const journeyLinks=[...document.querySelectorAll('.journey a')];
 if(journeyLinks.length&&'IntersectionObserver'in window){
   const targets=journeyLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const visible=new Map();
-  const mark=()=>{let best=null,top=Infinity;visible.forEach((r,el)=>{if(r<top){top=r;best=el;}});journeyLinks.forEach(a=>{const on=best&&a.getAttribute('href')==='#'+best.id;if(on){a.setAttribute('aria-current','true');const bar=a.parentElement;bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2});}else a.removeAttribute('aria-current');});};
+  const mark=()=>{let best=null,top=Infinity;visible.forEach((r,el)=>{if(r<top){top=r;best=el;}});journeyLinks.forEach(a=>{const on=best&&a.getAttribute('href')==='#'+best.id;if(on){a.setAttribute('aria-current','true');const bar=a.parentElement;if(a.offsetLeft<bar.scrollLeft||a.offsetLeft+a.offsetWidth>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2;}else a.removeAttribute('aria-current');});};
   const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)visible.set(e.target,Math.abs(e.boundingClientRect.top));else visible.delete(e.target);});mark();},{rootMargin:'-30% 0px -55% 0px'});
   targets.forEach(t=>io.observe(t));
 }
@@ -167,3 +167,28 @@ if(astro){
   const tick=now=>{if(!document.documentElement.classList.contains('motion-paused')&&now-last>33){last=now;draw(now/1000);}requestAnimationFrame(tick);};
   draw(0);requestAnimationFrame(tick);
 }
+
+
+// Mobile menu.
+const menuButton=document.querySelector('#menu-toggle'),topbar=document.querySelector('.topbar');
+if(menuButton){
+  const setMenu=open=>{topbar.classList.toggle('nav-open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close menu':'Open menu');};
+  menuButton.addEventListener('click',()=>setMenu(!topbar.classList.contains('nav-open')));
+  document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&topbar.classList.contains('nav-open')){setMenu(false);menuButton.focus();}});
+  document.addEventListener('click',e=>{if(topbar.classList.contains('nav-open')&&!topbar.contains(e.target))setMenu(false);});
+  matchMedia('(min-width:961px)').addEventListener('change',e=>{if(e.matches)setMenu(false);});
+}
+
+// On phones the controls sit below the figure: bring it back into view when a control changes it.
+export function showFigure(el){
+  if(!el||!matchMedia('(max-width:960px)').matches)return;
+  const r=el.getBoundingClientRect(),top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h'))||64;
+  const visible=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,top));
+  if(visible<Math.min(r.height,innerHeight-top)*.6)scrollTo({top:scrollY+r.top-top-10,behavior:document.documentElement.classList.contains('motion-paused')?'auto':'smooth'});
+}
+if(sandbox){const fig=sandbox.root.querySelector('svg');document.querySelectorAll('.tool-panel button:not(#undo):not(#redo), .tool-panel input[type=checkbox]').forEach(n=>n.addEventListener(n.tagName==='INPUT'?'change':'click',()=>showFigure(fig)));document.querySelector('#precision-form').addEventListener('submit',()=>showFigure(fig));}
+
+// Small phones: the Motion switch lives in the menu so the header stays uncluttered.
+{const motion=document.querySelector('#motion-toggle'),tools=document.querySelector('.topbar-tools'),nav=document.querySelector('.main-nav'),small=matchMedia('(max-width:600px)');
+ const place=()=>{if(small.matches){if(motion.parentElement!==nav)nav.append(motion);}else if(motion.parentElement!==tools)tools.prepend(motion);};small.addEventListener('change',place);place();}

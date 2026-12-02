@@ -645,12 +645,15 @@ details.tool-block{padding-block:4px}
   .footer-meta{grid-column:1/-1}
 }
 @media (max-width:960px){
-  :root{--header-h:112px}
+  :root{--header-h:64px}
   .section-wrap{width:calc(100% - 48px)}
-  .topbar{display:grid;grid-template-columns:1fr auto;grid-template-rows:60px 52px;gap:0 12px;padding:0 20px}
-  .main-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 16px 8px;mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 24px),transparent)}
-  .main-nav::-webkit-scrollbar{display:none}
-  .main-nav a{flex:none;white-space:nowrap}
+  .topbar{gap:12px;padding:0 16px 0 20px}
+  .brand{margin-right:auto}
+  .menu-toggle{display:inline-flex}
+  .main-nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px 14px 16px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .25s var(--ease-out),visibility .25s}
+  .topbar.nav-open .main-nav{opacity:1;transform:none;visibility:visible}
+  .main-nav a{min-height:50px;padding:0 16px;font-size:16px;border-radius:14px}
+  .main-nav .card-link{margin-left:0}
   .arrival,.hero,.story-section,.proof-player,.lab-layout,.condition-grid,.memory-grid,.playground-layout,.quiz-layout,.final-challenge,.mission-card{grid-template-columns:minmax(0,1fr)}
   .hero{min-height:0;max-height:none}
   .astrolabe{order:-1;max-width:420px;margin-inline:auto}
@@ -661,6 +664,8 @@ details.tool-block{padding-block:4px}
   .finish-cards,.memory-hooks,.mistakes ul{grid-template-columns:minmax(0,1fr)}
   .proof-step{min-height:0}
   .journey{position:static;margin-top:8px}
+  .lab-hint{top:auto;bottom:10px;transform:translateX(-50%);max-width:92%;padding:8px 12px;font-size:13px}
+  .figure-bottom .reset{white-space:nowrap}
   .museum{--journey-h:0px}
   .museum-section{scroll-margin-top:calc(var(--header-h) + 12px)}
 }
@@ -668,14 +673,14 @@ details.tool-block{padding-block:4px}
   :root{font-size:15.5px}
   .section-wrap{width:calc(100% - 32px)}
   .topbar{padding:0 16px}
-  .main-nav{margin:0 -16px;padding:0 12px 8px}
-  .motion-toggle{padding:0 10px;font-size:10.5px}
+  .motion-toggle{padding:0 10px;font-size:11.5px;letter-spacing:.02em}
+  .topbar{padding:0 12px 0 16px;gap:8px}
   h1{font-size:clamp(2.7rem,12vw,3.6rem)}
   h2{font-size:clamp(2rem,9vw,2.6rem)}
   .arrival-facts{gap:16px}
   .arrival-facts dt{font-size:34px}
   .astro-readout{gap:8px;padding:10px 14px;border-radius:var(--radius-sm)}
-  .astro-term .small-label{font-size:9.5px}
+  .astro-term .small-label{font-size:11px}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .object-card{min-height:104px;gap:10px}
   .object-card:last-child{grid-column:1/-1}
@@ -687,6 +692,8 @@ details.tool-block{padding-block:4px}
   .station-card,.tool-block,.tool-group{padding:18px}
   .station-figure{margin-inline:-4px}
   .equality{margin:0 10px;padding:12px 8px}
+  .equality .small-label{white-space:nowrap;letter-spacing:0;font-size:10.5px}
+  .segmented{border-radius:22px}
   .equals{width:32px;height:32px;font-size:20px}
   .figure-top,.figure-bottom{padding:12px 14px}
   .figure-bottom{padding-top:0}
@@ -725,3 +732,29 @@ details.tool-block{padding-block:4px}
 .lab-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:240px;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px dashed var(--line-2);font-size:14px;line-height:1.5;color:var(--ink-2);text-align:center;pointer-events:none;transition:opacity .4s}
 .lab-hint b{color:var(--brass);font-weight:600}
 #flat-view{position:relative}
+
+/* Mobile menu button (three bars that become an X). */
+.menu-toggle{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;width:44px;height:44px;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--ink);padding:0}
+.menu-toggle span{display:block;width:16px;height:1.6px;border-radius:2px;background:currentColor;transition:transform .25s var(--ease-out),opacity .2s}
+.nav-open .menu-toggle span:nth-child(1){transform:translateY(5.6px) rotate(45deg)}
+.nav-open .menu-toggle span:nth-child(2){opacity:0}
+.nav-open .menu-toggle span:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
+.figure-bottom .reset{white-space:nowrap}
+@media (min-width:961px){.menu-toggle{display:none}}
+
+/* Phones & tablets: keep the proof figure on screen while the steps scroll beneath it. */
+@media (max-width:960px) and (min-height:560px){
+  .proof-visual{position:sticky;top:var(--header-h);z-index:6;margin-inline:-24px;padding:8px 24px 10px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 24px -18px rgba(0,0,0,.55)}
+  .proof-visual .geometry{border-radius:var(--radius-sm)}
+  .proof-visual .geometry-svg{max-height:36vh}
+  .proof-visual .figure-top,.proof-visual .figure-bottom,.proof-visual .equality,.proof-visual .precision{display:none}
+  .proof-visual .compare-triangles{min-height:0;margin-top:6px;font-size:20px;gap:10px}
+  .proof-visual .compare-triangles svg{width:96px;height:54px}
+  .proof-step h3{font-size:1.7rem}
+}
+@media (max-width:600px) and (min-height:560px){
+  .proof-visual{margin-inline:-16px;padding-inline:16px}
+}
+
+/* Motion switch shown as a menu row on small phones. */
+.main-nav .motion-toggle{height:50px;margin-top:6px;border-radius:14px;font-size:13px;text-align:left;padding:0 16px}

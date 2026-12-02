@@ -1,4 +1,4 @@
-import {diagrams} from './app.js';
+import {diagrams,showFigure} from './app.js';
 import {products,onCircle,angleAt,construction,isStrictConvex,spreadLabels,TAU} from './geometry.js';
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const lab=diagrams.get('museum-diagram');
@@ -111,3 +111,9 @@ $('#final-form').onsubmit=e=>{e.preventDefault();const f=e.target,clean=v=>v.toU
 $('#reflection').value=safeRead('ptolemy-reflection','');$('#save-reflection').onclick=()=>$('#reflection-feedback').textContent=save('ptolemy-reflection',$('#reflection').value)?'Reflection saved in this browser.':'Storage is unavailable. Copy your reflection to keep it.';
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('motion-paused')){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('reveal-pending');observer.unobserve(e.target);}}),{threshold:.02});all('.museum-section').forEach(n=>{n.classList.add('reveal-pending');observer.observe(n);});}
 hideFormula(true);update();
+
+// Phones: lab controls sit under the figure, so show the result of each tap.
+const labFigure=$('.lab-scene');
+['#build-sides','#build-diagonals','#clear-paths','#reveal-products','#experiment-replay','#lab-undo','#lab-redo'].forEach(id=>$(id).addEventListener('click',()=>showFigure(labFigure)));
+all('[data-lab-preset],[data-product],[data-connect]').forEach(b=>b.addEventListener('click',()=>showFigure(labFigure)));
+$('#lab-angle-form').addEventListener('submit',()=>showFigure(labFigure));
