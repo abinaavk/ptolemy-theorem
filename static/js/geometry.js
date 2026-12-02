@@ -147,8 +147,8 @@ export class Diagram {
     const addArc=(x,y,z,color,r=27)=>{const e=element('path',{d:arc(x,y,z,r),class:'angle-arc'});e.style.stroke=`var(--${color})`;this.proofLayer.append(e);if(color==='arc2'){const twin=element('path',{d:arc(x,y,z,r+5),class:'angle-arc'});twin.style.stroke='var(--arc2)';this.proofLayer.append(twin);}};
     if(this.step<=3){addArc(a,b,p,'arc1');addArc(d,b,c,'arc1',36);if(this.step>=2){addArc(b,a,c,'arc2');addArc(b,d,c,'arc2');}}
     if(this.step===4||this.step===5){addArc(a,b,d,'arc1',38);addArc(p,b,c,'arc1',28);addArc(b,d,a,'arc2');addArc(b,c,p,'arc2');}
-    if(this.step===3){this.highlightLayer.append(element('polygon',{points:[a,b,p].map(coords).join(' '),class:'proof-highlight first'}),element('polygon',{points:[d,b,c].map(coords).join(' '),class:'proof-highlight second'}));}
-    if(this.step===5){this.highlightLayer.append(element('polygon',{points:[a,b,d].map(coords).join(' '),class:'proof-highlight first'}),element('polygon',{points:[p,b,c].map(coords).join(' '),class:'proof-highlight second'}));}
+    if(this.step===3){this.highlightLayer.append(element('polygon',{points:[a,b,p].map(coords).join(' '),class:'proof-highlight pair1'}),element('polygon',{points:[d,b,c].map(coords).join(' '),class:'proof-highlight pair1 ghost'}));}
+    if(this.step===5){this.highlightLayer.append(element('polygon',{points:[a,b,d].map(coords).join(' '),class:'proof-highlight pair2 ghost'}),element('polygon',{points:[p,b,c].map(coords).join(' '),class:'proof-highlight pair2'}));}
     if(this.step===6){this.highlightLayer.append(element('path',{d:`M${coords(a)}L${coords(p)}`,stroke:'var(--teal)','stroke-width':6,'stroke-linecap':'round'}),element('path',{d:`M${coords(p)}L${coords(c)}`,stroke:'var(--amber)','stroke-width':6,'stroke-linecap':'round'}));}
   }
 }

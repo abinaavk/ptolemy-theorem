@@ -15,7 +15,7 @@ document.querySelectorAll('.proof-player').forEach(player=>{
   const prev=player.querySelector('.prev'),next=player.querySelector('.next'),comp=player.querySelector('.compare-triangles');
   let n=0;
   function compare(replay=false){
-    const pair=triangleComparison(n);comp.replaceChildren();
+    const pair=triangleComparison(n);comp.replaceChildren();comp.classList.toggle('pair2',n===5);
     if(replay)comp.classList.remove('active');
     if(!pair)return;
     const vertices={A:diagram.points[0],B:diagram.points[1],C:diagram.points[2],D:diagram.points[3],K:construction(diagram.points)};

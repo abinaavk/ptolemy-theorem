@@ -75,7 +75,7 @@ cite{font-style:italic;color:var(--ink-2)}
 .teal{color:var(--teal)}.amber{color:var(--amber)}.blue{color:var(--blue)}.purple{color:var(--purple)}.green{color:var(--teal)}
 .section-wrap{width:min(1240px,calc(100% - 96px));margin-inline:auto}
 .skip{position:fixed;top:-100px;left:12px;z-index:100;background:var(--brass);color:var(--on-brass);padding:10px 16px;border-radius:999px;font-weight:600}
-.skip:focus{top:12px}
+.skip:focus-visible{top:12px}
 .noscript{padding:20px;text-align:center}.noscript a{text-decoration:underline}
 
 /* ---------- Labels ---------- */
@@ -213,8 +213,9 @@ details[open]{padding-bottom:10px}
 .geometry-svg .proof-line{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:4 5;opacity:.85}
 .geometry-svg .proof-point{fill:var(--brass);stroke:var(--surface);stroke-width:2}
 .geometry-svg .proof-highlight{stroke-width:2;stroke-linejoin:round;fill-opacity:.16}
-.geometry-svg .proof-highlight.first{fill:var(--teal);stroke:var(--teal)}
-.geometry-svg .proof-highlight.second{fill:var(--amber);stroke:var(--amber)}
+.geometry-svg .proof-highlight.pair1{fill:var(--teal);stroke:var(--teal)}
+.geometry-svg .proof-highlight.pair2{fill:var(--amber);stroke:var(--amber)}
+.geometry-svg .proof-highlight.ghost{fill-opacity:.07;stroke-dasharray:6 5}
 .geometry-svg .construction-draw{stroke-dasharray:400;stroke-dashoffset:400;animation:draw var(--motion) var(--ease-out) forwards}
 .geometry-svg .highlight-pop{animation:appear var(--motion) var(--ease-out) both}
 .equality{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:0 16px;padding:16px 12px;border-radius:var(--radius-sm);background:var(--bg-2);border:1px solid var(--line);text-align:center}
@@ -228,10 +229,10 @@ details[open]{padding-bottom:10px}
 .compare-triangles{display:flex;justify-content:center;align-items:center;gap:16px;min-height:96px;margin-top:14px;font-family:var(--font-display);font-size:26px;font-style:italic;color:var(--muted)}
 .compare-triangles svg{width:150px;height:84px;overflow:visible}
 .compare-triangles polygon{fill:var(--teal);fill-opacity:.14;stroke:var(--teal);stroke-width:1.8;stroke-linejoin:round}
-.compare-triangles svg:last-child polygon{fill:var(--amber);stroke:var(--amber)}
+.compare-triangles.pair2 polygon{fill:var(--amber);stroke:var(--amber)}
 .compare-triangles text{fill:var(--ink);font:italic 13px var(--font-display)}
 .compare-triangles.active svg{animation:slide-match var(--motion) var(--ease-out) both}
-.compare-triangles.active svg:last-child{animation-direction:reverse}
+.compare-triangles.active svg:last-child{animation-name:slide-match-r}
 
 /* ---------- Shared content pieces ---------- */
 .formula-panel{margin:28px 0;padding:24px 26px;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
@@ -439,7 +440,10 @@ details.tool-block{padding-block:4px}
 .reflection{max-width:820px;text-align:left;border-bottom:0}
 .reflection-lead{font-family:var(--font-display);font-size:clamp(1.2rem,1.9vw,1.55rem);line-height:1.5;color:var(--ink-2)}
 .formula-hidden .equation-readable{visibility:hidden}
-.formula-hidden .geometry .equality,.formula-hidden .geometry .precision{visibility:hidden}
+.formula-hidden .geometry .precision{visibility:hidden}
+.formula-hidden .geometry .equality{position:relative}
+.formula-hidden .geometry .equality>*{visibility:hidden}
+.formula-hidden .geometry .equality:after{content:'Totals hidden — make your prediction in the laboratory to reveal them.';position:absolute;inset:0;display:grid;place-items:center;padding:0 16px;font-size:13.5px;color:var(--subtle);text-align:center}
 .final-mode .proof-player .step-equation,.final-mode .proof-intro,.final-mode .template-example details{visibility:hidden}
 .lab-scene[data-object=clock] .orbit{stroke-dasharray:1 10;stroke-width:4;stroke-opacity:.5}
 .lab-scene[data-object=plate] .orbit{stroke-width:12;stroke-opacity:.12;stroke-dasharray:none}
@@ -621,6 +625,7 @@ details.tool-block{padding-block:4px}
 @keyframes balance{40%{transform:scale(1.15);box-shadow:0 0 0 8px color-mix(in srgb,var(--teal) 15%,transparent)}}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes slide-match{from{transform:translateX(-22px);opacity:.25}to{transform:none;opacity:1}}
+@keyframes slide-match-r{from{transform:translateX(22px);opacity:.25}to{transform:none;opacity:1}}
 @keyframes draw{to{stroke-dashoffset:0}}
 .motion-paused *,.motion-paused *:before,.motion-paused *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .motion-paused .reveal-pending{opacity:1;transform:none}
@@ -655,7 +660,9 @@ details.tool-block{padding-block:4px}
   .wide-heading,.cinema-heading{flex-direction:column;align-items:flex-start;gap:14px}
   .finish-cards,.memory-hooks,.mistakes ul{grid-template-columns:minmax(0,1fr)}
   .proof-step{min-height:0}
-  .journey{top:var(--header-h)}
+  .journey{position:static;margin-top:8px}
+  .museum{--journey-h:0px}
+  .museum-section{scroll-margin-top:calc(var(--header-h) + 12px)}
 }
 @media (max-width:600px){
   :root{font-size:15.5px}
@@ -714,3 +721,7 @@ details.tool-block{padding-block:4px}
   .step-equation{font-size:14px;padding:8px 12px;margin:8px 0}
   h1{font-size:34px}
 }
+
+.lab-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:240px;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px dashed var(--line-2);font-size:14px;line-height:1.5;color:var(--ink-2);text-align:center;pointer-events:none;transition:opacity .4s}
+.lab-hint b{color:var(--brass);font-weight:600}
+#flat-view{position:relative}
