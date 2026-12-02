@@ -25,10 +25,10 @@ Open <http://127.0.0.1:9001>. The minimum installation is also `pip install flas
 | Route | Purpose |
 | --- | --- |
 | `/` | Discovery museum: object gallery, connected 2D/3D lab, predictions, experiments, angle/similarity stations, proof, applications, skill checks and reflection |
-| `/story` | Animated story, Rectangle Bridge, one-minute 1080p film, written transcript and optional sine addition |
+| `/story` | Presenting route: live hero figure, the statement, Rectangle Bridge, the narrated film, familiar shapes and the sine-addition payoff (links to `/proof` and `/#condition` rather than repeating them) |
 | `/playground` | Draggable SVG sandbox, all-point unlock, lengths, angles, presets, randomise and reset |
-| `/proof` | Interactive proof and complete printable text |
-| `/quiz` | Six challenges, random numbers, instant feedback, hints, and a score |
+| `/proof` | Interactive seven-step proof; the full written proof folds out below and always prints in full |
+| `/quiz` | Six numerical/reasoning challenges with fresh numbers, hints and a score (none repeat the skill checks on `/`) |
 | `/cheatsheet` | A single A4 memory card with the statement, figure, proof and three memory hooks |
 
 Dark and light themes follow the system preference until a manual choice is saved. Touch and mouse use Pointer Events. Tab to a vertex, then use arrow keys; Shift makes larger moves. The 44 px targets adapt to the SVG’s actual displayed scale. A service worker caches all six pages and local assets after the first successful visit. Offline mode requires HTTPS or localhost; wait for the initial cache to finish before disconnecting. All mathematics uses readable Unicode. The site has no CDN or external script dependency; fonts are self-hosted WOFF2 subsets in `static/fonts/` (SIL Open Font License).
@@ -124,17 +124,17 @@ Replace the two team-name placeholders in `templates/base.html` and `templates/c
 
 | Time | Speaker | Say / do |
 | --- | --- | --- |
-| 0:00–0:40 | Speaker 1 | Open `/`. “Drag any corner. The shape changes, but these two products stay equal.” Drag A slowly, then invite a judge to drag B. Point to the four decimals. “We’ll explain why.” |
-| 0:40–1:15 | Speaker 2 | Scroll to the idea. Define a cyclic quadrilateral and a diagonal. Trace amber AC and BD, blue AB and CD, then green AD and BC. Say: “Diagonals together equal opposite sides, cross-paired.” |
-| 1:15–1:45 | Speaker 1 | Toggle “Let D leave the circle.” Drag D inward. “The gap opens. Ptolemy’s inequality holds for any four points; our equality needs the circle in a nondegenerate quadrilateral.” Toggle off to restore equality. |
-| 1:45–2:15 | Speaker 2 | Select square, then rectangle. “In a rectangle both diagonals are d. Opposite sides are a and b. We recover d² = a² + b². You already knew a special case.” |
-| 2:15–2:50 | Speaker 1 | Move to the proof; show steps 1–3. “Draw BK with ∠ABK = ∠DBC, meeting AC at K. The ray lies inside angle ABC, so K is inside AC. Angles BAK and BDC stand on the same arc BC.” Trace the highlighted angle arcs. |
-| 2:50–3:25 | Speaker 2 | Show step 4. “AA gives △ABK ∼ △DBC, with A to D, B to B, K to C. Thus AB/DB = AK/DC. Cross-multiply: AK·BD = AB·CD.” Point to the teal product. |
-| 3:25–4:05 | Speaker 1 | Show steps 5–6. “Subtract the equal angles from ABC: ABD equals KBC. BDA equals BCK by the same arc BA. Thus △ABD ∼ △KBC and BD/BC = AD/KC. So KC·BD = AD·BC.” Point to the amber product. |
-| 4:05–4:35 | Speaker 2 | Show step 7. “Add both results: (AK + KC)·BD = AB·CD + AD·BC. P is inside AC, so AK + KC is AC. That proves the theorem.” Trace the two coloured pieces becoming AC. |
-| 4:35–5:10 | Speaker 1 | Open the trigonometry payoff. “Ptolemy used chords to build tables. A chord on a unit circle is 2 sin θ. With BD a diameter, substitute these four chord lengths into Ptolemy and divide by four.” Read the sine-addition result. |
-| 5:10–5:40 | Speaker 2 | Open `/quiz`, answer the rectangle question, and demonstrate a helpful hint on another question. “The goal is to rebuild the idea, not memorise a line.” |
-| 5:40–6:00 | Both | Open `/cheatsheet`. Speaker 1: “Remember the circle.” Speaker 2: “Pair opposite sides.” Both: “One clever cut, two similarities, one theorem.” Offer the printed one-page card. |
+| 0:00–0:40 | Speaker 1 | Open `/story`. “Drag any corner. The shape changes, but these two products stay equal.” Drag A slowly, then invite a judge to drag B. |
+| 0:40–1:15 | Speaker 2 | Scroll to **The idea**. Define a cyclic quadrilateral and a diagonal. Point to the colours: blue AC and purple BD, teal AB & CD, amber AD & BC. “Diagonals together equal opposite sides, cross-paired.” |
+| 1:15–1:45 | Speaker 1 | Open `/#condition`, switch on “Unlock D”, tap “Move D and compare”, drag D inward. “The gap opens: equality needs the circle.” Switch it off to restore equality. |
+| 1:45–2:15 | Speaker 2 | Back on `/story`, **Something familiar**: square, then rectangle. “Both diagonals are d, so d² = a² + b². You already knew a special case.” |
+| 2:15–2:50 | Speaker 1 | Open `/proof`, steps 1–3. “Copy ∠DBC at B; the ray meets AC at K. ∠BAK = ∠BDC: same arc BC.” |
+| 2:50–3:25 | Speaker 2 | Step 4. “AA gives △ABK ∼ △DBC, so AK·BD = AB·CD.” |
+| 3:25–4:05 | Speaker 1 | Steps 5–6. “Subtract equal angles at B: △ABD ∼ △KBC, so KC·BD = AD·BC.” |
+| 4:05–4:35 | Speaker 2 | Step 7. “Add: (AK + KC)·BD = AB·CD + AD·BC, and AK + KC = AC. Q.E.D.” |
+| 4:35–5:10 | Speaker 1 | `/story`, **A bigger picture**: the sine addition formula from four chords. |
+| 5:10–5:40 | Speaker 2 | Open `/quiz`, answer the rectangle question, then show a hint on another. |
+| 5:40–6:00 | Both | Open `/cheatsheet`. “Remember the circle.” “Pair opposite sides.” “One clever cut, two similarities, one theorem.” |
 
 ## Animation and precision upgrade
 

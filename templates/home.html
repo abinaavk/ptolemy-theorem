@@ -1,4 +1,4 @@
-{% extends 'base.html' %}{% from 'macros.html' import figure, formula, proof_player, section_head %}
+{% extends 'base.html' %}{% from 'macros.html' import figure, formula, section_head %}
 {% block content %}
 <section class="hero section-wrap" id="discover">
   <div class="hero-copy">
@@ -16,7 +16,7 @@
 <section class="story-section section-wrap" id="the-idea">
   {{ section_head('02', 'The idea', 'Opposite sides.', 'A perfect partnership.') }}
   <div class="section-body">
-    <p class="lead">Multiply the diagonals. That equals one pair of opposite sides multiplied, plus the other pair multiplied.</p>
+    <p class="lead">Diagonal times diagonal equals the two products of opposite sides, added.</p>
     <div class="formula-panel">{{ formula() }}<div class="formula-key"><span class="blue"><i class="dash"></i>Diagonal AC</span><span class="purple"><i class="dash"></i>Diagonal BD</span><span class="teal"><i></i>First opposite pair</span><span class="amber"><i></i>Second opposite pair</span></div></div>
     <p>A <strong>diagonal</strong> joins opposite corners. A <strong>cyclic quadrilateral</strong> is a four-sided shape whose corners all lie on one circle.</p>
     <blockquote>“Diagonals together equal<br>opposite sides, cross-paired.”</blockquote>
@@ -25,40 +25,28 @@
 </section>
 {% include 'area_story.html' %}
 {% include 'video_story.html' %}
-<section class="story-section section-wrap" id="the-circle">
-  <div class="sticky-copy">
-    {{ section_head('03', 'The condition', 'The circle', 'is the secret.') }}
-    <p class="lead">What happens when one point leaves?</p>
-    <p>Unlock D and pull it inside the circle. The balance breaks: the diagonal product becomes smaller.</p>
-    <label class="toggle-row switch"><input class="unlock-d" type="checkbox" data-target="condition-diagram"><span>Let D leave the circle</span></label>
-    <p class="inequality">For any four points:<br><span class="blue">AC</span> · <span class="purple">BD</span> ≤ <span class="teal">AB · CD</span> + <span class="amber">AD · BC</span></p>
-    <p class="footnote">This is Ptolemy’s inequality. For four distinct, noncollinear points in boundary order, equality holds exactly when they are cyclic. Collinear arrangements can also give equality.</p>
-  </div>
-  <div>{{ figure('condition-diagram', 'condition') }}<p class="figure-explainer">Toggle off to snap D back onto the circle.</p></div>
-</section>
 <section class="story-section section-wrap" id="familiar">
   <div>
-    {{ section_head('04', 'Something familiar', 'You already', 'know a little of this.', 'Start with a shape you recognise. The theorem has been hiding in plain sight.') }}
+    {{ section_head('03', 'Something familiar', 'You already', 'know a little of this.', 'Start with a shape you recognise. The theorem has been hiding in plain sight.') }}
     <div class="preset-buttons segmented" data-target="preset-diagram"><button class="chip active" data-preset="square" aria-pressed="true">Square</button><button class="chip" data-preset="rectangle" aria-pressed="false">Rectangle</button><button class="chip" data-preset="trapezoid" aria-pressed="false">Isosceles trapezoid</button></div>
     <div class="preset-caption"><h3>The square connection</h3><p>All four sides are s. Both diagonals are d.</p><div class="step-equation">d² = s² + s² = 2s²</div></div>
     <div class="animation-controls"><button class="text-button preset-replay">↻ Replay shape</button><label>Speed <select class="preset-speed"><option value="1.5">Slow</option><option value="1" selected>Normal</option><option value="0.6">Fast</option></select></label></div>
   </div>
   <div>{{ figure('preset-diagram') }}</div>
 </section>
-<section class="proof-section section-wrap" id="the-proof">
-  <div class="wide-heading">{{ section_head('05', 'The beautiful part', 'One clever cut.', 'Everything falls into place.') }}<p>No magic. Just two pairs of similar triangles. Take it one idea at a time.</p></div>
-  {{ proof_player(proof) }}
-  <a class="inline-link" href="/proof">Read or print the complete proof ↗</a>
+<section class="section-wrap story-links" id="the-proof">
+  <a class="story-link" href="/proof"><span class="eyebrow"><b>↗</b>The proof</span><h3>One clever cut. <em>Seven steps.</em></h3><p>Follow the proof step by step, with the figure redrawing at each move.</p><span class="story-go">Open the proof →</span></a>
+  <a class="story-link" href="/#condition"><span class="eyebrow"><b>↗</b>The condition</span><h3>The circle <em>is the secret.</em></h3><p>Pull one point off the circle and watch the balance break.</p><span class="story-go">Try it in the laboratory →</span></a>
 </section>
 <section class="story-section section-wrap" id="beyond">
   <div>
-    {{ section_head('06', 'A bigger picture', 'From one circle', 'to trigonometry.', 'Claudius Ptolemy used this geometry in the 2nd century to help build tables of chords, the ancestors of today’s sine tables.') }}
+    {{ section_head('04', 'A bigger picture', 'From one circle', 'to trigonometry.', 'Claudius Ptolemy used this geometry in the 2nd century to help build tables of chords, the ancestors of today’s sine tables.') }}
     <details class="ratio-view"><summary>See the equal-ratio picture</summary><p>The construction splits AC in the ratio of the opposite-side products:</p><div class="step-equation">AK : KC = AB·CD : AD·BC</div><p>The same multiplier BD turns each piece into its matching side product.</p></details>
   </div>
   <div class="sine-card"><span class="small-label">The Grade 12 payoff</span><h3>The sine addition formula, <em>in four lines.</em></h3><p>Take acute angles α, β with α + β &lt; 180°. On a unit circle choose consecutive arcs AB = 2α, BC = 2β, CD = 180° − 2β, DA = 180° − 2α. Thus BD is a diameter.</p><ol class="math-lines"><li>A chord for central angle 2θ has length 2 sin θ.</li><li>AB = 2 sin α; BC = 2 sin β;<br>CD = 2 cos β; AD = 2 cos α;<br>AC = 2 sin(α + β); BD = 2.</li><li>Ptolemy gives 4 sin(α + β) =<br>4 sin α cos β + 4 cos α sin β.</li><li class="math-result">sin(α + β) = sin α cos β + cos α sin β.</li></ol><p class="footnote">This construction proves the acute-angle case. Standard angle identities and periodicity extend it to all real angles.</p></div>
 </section>
 <section class="finish section-wrap" id="remember">
-  <span class="eyebrow"><b>07</b>Make it stick</span><h2>Don’t just see it.<br><em>Make it yours.</em></h2>
+  <span class="eyebrow"><b>05</b>Make it stick</span><h2>Don’t just see it.<br><em>Make it yours.</em></h2>
   <div class="finish-cards"><a href="/playground"><span class="card-number">01</span><h3>Keep exploring <span>↗</span></h3><p>Make a strange shape. Watch the balance hold.</p></a><a href="/quiz"><span class="card-number">02</span><h3>Test the idea <span>↗</span></h3><p>Six small challenges. Helpful hints at every step.</p></a><a href="/cheatsheet"><span class="card-number">03</span><h3>Take a memory card <span>↗</span></h3><p>The statement, the proof, and a little reminder.</p></a></div>
   <aside class="mistakes"><h3>Three easy traps</h3><ul><li><strong>Check the circle.</strong> Equality needs the cyclic condition for a nondegenerate quadrilateral.</li><li><strong>Pair opposites.</strong> AB goes with CD; AD with BC.</li><li><strong>Find the diagonals.</strong> They join opposite corners, AC and BD.</li></ul></aside>
 </section>
