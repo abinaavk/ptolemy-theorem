@@ -118,22 +118,22 @@ npm run test:browser
 
 Activate the Python environment first, or set `PYTHON` to its Python executable. Browser checks cover all routes at 360 px and desktop widths, both themes, keyboard and touch, live proof controls, hints, score, offline navigation, and axe WCAG A/AA rules. Automated accessibility checks are useful evidence; manual assistive-technology review is still worthwhile.
 
-## Six-minute presentation — two speakers
+## Six-minute presentation — Abinaav K & Annamalai M
 
-Replace the two team-name placeholders in `templates/base.html` and `templates/cheatsheet.html` with your names before presenting. Those are the only intentional placeholders.
+Presented by **Abinaav K** and **Annamalai M**.
 
 | Time | Speaker | Say / do |
 | --- | --- | --- |
-| 0:00–0:40 | Speaker 1 | Open `/story`. “Drag any corner. The shape changes, but these two products stay equal.” Drag A slowly, then invite a judge to drag B. |
-| 0:40–1:15 | Speaker 2 | Scroll to **The idea**. Define a cyclic quadrilateral and a diagonal. Point to the colours: blue AC and purple BD, teal AB & CD, amber AD & BC. “Diagonals together equal opposite sides, cross-paired.” |
-| 1:15–1:45 | Speaker 1 | Open `/#condition`, switch on “Unlock D”, tap “Move D and compare”, drag D inward. “The gap opens: equality needs the circle.” Switch it off to restore equality. |
-| 1:45–2:15 | Speaker 2 | Back on `/story`, **Something familiar**: square, then rectangle. “Both diagonals are d, so d² = a² + b². You already knew a special case.” |
-| 2:15–2:50 | Speaker 1 | Open `/proof`, steps 1–3. “Copy ∠DBC at B; the ray meets AC at K. ∠BAK = ∠BDC: same arc BC.” |
-| 2:50–3:25 | Speaker 2 | Step 4. “AA gives △ABK ∼ △DBC, so AK·BD = AB·CD.” |
-| 3:25–4:05 | Speaker 1 | Steps 5–6. “Subtract equal angles at B: △ABD ∼ △KBC, so KC·BD = AD·BC.” |
-| 4:05–4:35 | Speaker 2 | Step 7. “Add: (AK + KC)·BD = AB·CD + AD·BC, and AK + KC = AC. Q.E.D.” |
-| 4:35–5:10 | Speaker 1 | `/story`, **A bigger picture**: the sine addition formula from four chords. |
-| 5:10–5:40 | Speaker 2 | Open `/quiz`, answer the rectangle question, then show a hint on another. |
+| 0:00–0:40 | Abinaav K | Open `/story`. “Drag any corner. The shape changes, but these two products stay equal.” Drag A slowly, then invite a judge to drag B. |
+| 0:40–1:15 | Annamalai M | Scroll to **The idea**. Define a cyclic quadrilateral and a diagonal. Point to the colours: blue AC and purple BD, teal AB & CD, amber AD & BC. “Diagonals together equal opposite sides, cross-paired.” |
+| 1:15–1:45 | Abinaav K | Open `/#condition`, switch on “Unlock D”, tap “Move D and compare”, drag D inward. “The gap opens: equality needs the circle.” Switch it off to restore equality. |
+| 1:45–2:15 | Annamalai M | Back on `/story`, **Something familiar**: square, then rectangle. “Both diagonals are d, so d² = a² + b². You already knew a special case.” |
+| 2:15–2:50 | Abinaav K | Open `/proof`, steps 1–3. “Copy ∠DBC at B; the ray meets AC at K. ∠BAK = ∠BDC: same arc BC.” |
+| 2:50–3:25 | Annamalai M | Step 4. “AA gives △ABK ∼ △DBC, so AK·BD = AB·CD.” |
+| 3:25–4:05 | Abinaav K | Steps 5–6. “Subtract equal angles at B: △ABD ∼ △KBC, so KC·BD = AD·BC.” |
+| 4:05–4:35 | Annamalai M | Step 7. “Add: (AK + KC)·BD = AB·CD + AD·BC, and AK + KC = AC. Q.E.D.” |
+| 4:35–5:10 | Abinaav K | `/story`, **A bigger picture**: the sine addition formula from four chords. |
+| 5:10–5:40 | Annamalai M | Open `/quiz`, answer the rectangle question, then show a hint on another. |
 | 5:40–6:00 | Both | Open `/cheatsheet`. “Remember the circle.” “Pair opposite sides.” “One clever cut, two similarities, one theorem.” |
 
 ## Animation and precision upgrade

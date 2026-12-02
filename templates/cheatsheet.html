@@ -1,15 +1,66 @@
-{% extends 'base.html' %}{% from 'macros.html' import figure, formula %}{% block content %}
+{% extends 'base.html' %}{% from 'macros.html' import formula %}{% block content %}
 <section class="memory-sheet section-wrap">
-  <div class="memory-heading"><div><span class="eyebrow"><i class="tiny-circle"></i>Keep the idea · one page</span><h1>Ptolemy’s <em>theorem.</em></h1></div><button class="button secondary print-button">Print memory card ↗</button></div>
-  <div class="memory-card">
-    <p class="memory-statement">For a cyclic quadrilateral ABCD, with four distinct corners in order on one circle:</p>
-    <div class="formula-panel">{{ formula() }}</div>
-    <div class="memory-grid">
-      <div>{{ figure('memory-diagram') }}<p class="footnote memory-key"><span class="blue">AC</span> and <span class="purple">BD</span>: diagonals. <span class="teal">AB, CD</span> and <span class="amber">AD, BC</span>: the two opposite pairs.</p></div>
-      <div><h2>The proof in seven moves</h2><ol class="compact-proof"><li>Join diagonals AC and BD.</li><li>Choose K on AC with ∠ABK = ∠DBC.</li><li>∠BAK = ∠BDC (same arc BC).</li><li>△ABK ∼ △DBC (AA), so AK·BD = AB·CD.</li><li>Subtract from ∠ABC: ∠ABD = ∠KBC.<br>Also ∠BDA = ∠BCK (same arc BA).</li><li>△ABD ∼ △KBC (AA), so KC·BD = AD·BC.</li><li>Add, then use AK + KC = AC. Q.E.D.</li></ol><p class="footnote">The copied ray lies inside ∠ABC, so K is inside AC.</p></div>
+  <div class="memory-toolbar"><span class="eyebrow"><i class="tiny-circle"></i>Keep the idea · one page</span><button class="button secondary print-button">Print memory card ↗</button></div>
+
+  <article class="mcard" aria-labelledby="mcard-title">
+    <header class="mcard-top">
+      <span class="mcard-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path class="q" d="M8.4 5.9 27.6 12.6 21.2 27.6 4.2 19.7Z"/><path class="d" d="M8.4 5.9 21.2 27.6 M27.6 12.6 4.2 19.7"/></svg>Memory card</span>
+      <span class="mcard-authors"><a href="https://abinaavk.com" target="_blank" rel="noopener">Abinaav K · abinaavk.com</a><a href="https://annamalai.techorigin.online" target="_blank" rel="noopener">Annamalai M · annamalai.techorigin.online</a></span>
+    </header>
+
+    <div class="mcard-hero">
+      <div class="mcard-statement">
+        <span class="small-label">Claudius Ptolemy · Almagest · c. 150 CE</span>
+        <h1 id="mcard-title">Ptolemy’s <em>theorem.</em></h1>
+        <p>If A, B, C, D lie on one circle, in that order:</p>
+        <div class="mcard-formula">{{ formula() }}</div>
+        <ul class="mcard-key">
+          <li class="blue"><i class="dash"></i>AC diagonal</li><li class="purple"><i class="dash"></i>BD diagonal</li>
+          <li class="teal"><i></i>AB, CD opposite</li><li class="amber"><i></i>AD, BC opposite</li>
+        </ul>
+      </div>
+      <figure class="mcard-figure" aria-label="Cyclic quadrilateral ABCD with diagonals AC and BD, and the point K on AC">
+        <svg viewBox="0 0 320 320" role="img" aria-hidden="true">
+          <g class="mf-ticks">{% for i in range(72) %}<line x1="160" y1="{{ 18 if i%6==0 else 23 }}" x2="160" y2="30" transform="rotate({{ i*5 }} 160 160)" {% if i%6==0 %}class="major"{% endif %}/>{% endfor %}</g>
+          <circle class="mf-ring" cx="160" cy="160" r="142"/>
+          <circle class="mf-orbit" cx="160" cy="160" r="112"/>
+          <polygon class="mf-fill" points="87.1,75 260.9,111.3 229.6,247.7 64,217.7"/>
+          <polygon class="mf-tri1" points="87.1,75 260.9,111.3 172.1,178"/>
+          <line class="mf-d blue" x1="87.1" y1="75" x2="229.6" y2="247.7"/>
+          <line class="mf-d purple" x1="260.9" y1="111.3" x2="64" y2="217.7"/>
+          <line class="mf-k" x1="260.9" y1="111.3" x2="172.1" y2="178"/>
+          <line class="mf-s teal" x1="87.1" y1="75" x2="260.9" y2="111.3"/>
+          <line class="mf-s amber" x1="260.9" y1="111.3" x2="229.6" y2="247.7"/>
+          <line class="mf-s teal" x1="229.6" y1="247.7" x2="64" y2="217.7"/>
+          <line class="mf-s amber" x1="64" y1="217.7" x2="87.1" y2="75"/>
+          <g class="mf-pts"><circle cx="87.1" cy="75" r="5"/><circle cx="260.9" cy="111.3" r="5"/><circle cx="229.6" cy="247.7" r="5"/><circle cx="64" cy="217.7" r="5"/></g>
+          <circle class="mf-kpt" cx="172.1" cy="178" r="4.5"/>
+          <g class="mf-labels"><text x="74" y="62">A</text><text x="272" y="106">B</text><text x="238" y="272">C</text><text x="42" y="232">D</text><text class="mf-klabel" x="158" y="200">K</text></g>
+        </svg>
+        <figcaption>Copy ∠DBC at B: the ray meets AC at <b>K</b>.</figcaption>
+      </figure>
     </div>
-    <div class="memory-hooks"><div><span>01 / Say it</span><p>Diagonals together equal opposite sides, cross-paired.</p></div><div><span>02 / Picture it</span><p><span class="teal">AB·CD</span> + <span class="amber">AD·BC</span><br>meet to make <span class="blue">AC</span>·<span class="purple">BD</span>.</p></div><div><span>03 / Know it</span><p>For a rectangle:<br>d² = a² + b².<br>Hello again, Pythagoras.</p></div></div>
-    <aside class="mistakes"><h3>Before you use it</h3><p>Check all four corners are on a circle. Pair opposite sides. AC and BD are diagonals. For arbitrary points the relation is ≤; equality also occurs in some collinear cases.</p></aside>
-    <p class="sheet-credit">Ramanujan Day 2026 · “Prove It!” · G12-4 · Team: [Speaker 1] &amp; [Speaker 2]</p>
-  </div>
+
+    <section class="mcard-proof" aria-labelledby="mcard-proof-title">
+      <h2 id="mcard-proof-title">The proof in seven moves</h2>
+      <ol>
+        <li><b>Draw</b> the diagonals AC and BD.</li>
+        <li><b>Cut</b> — choose K on AC with ∠ABK = ∠DBC.</li>
+        <li><b>Same arc BC:</b> ∠BAK = ∠BDC.</li>
+        <li class="t"><b>△ABK ∼ △DBC</b> (AA) <span>AK·BD = AB·CD</span></li>
+        <li><b>Subtract at B:</b> ∠ABD = ∠KBC; same arc BA: ∠BDA = ∠BCK.</li>
+        <li class="a"><b>△ABD ∼ △KBC</b> (AA) <span>KC·BD = AD·BC</span></li>
+        <li class="q"><b>Add</b> — AK + KC = AC, so <span>AC·BD = AB·CD + AD·BC</span> ∎</li>
+      </ol>
+    </section>
+
+    <div class="mcard-bottom">
+      <div class="mcard-hook"><span class="small-label">Say it</span><p>Diagonals together equal opposite sides, cross-paired.</p></div>
+      <div class="mcard-hook"><span class="small-label">Picture it</span><p><span class="teal">AB·CD</span> + <span class="amber">AD·BC</span> join to make <span class="blue">AC</span>·<span class="purple">BD</span>.</p></div>
+      <div class="mcard-hook"><span class="small-label">Know it</span><p>Rectangle: d² = a² + b². Hello again, Pythagoras.</p></div>
+      <div class="mcard-check"><span class="small-label">Before you use it</span><ul><li>All four corners on one circle?</li><li>Opposite sides paired: AB with CD, AD with BC.</li><li>Off the circle it becomes ≤.</li></ul></div>
+    </div>
+
+    <footer class="mcard-foot"><span>Ramanujan Day 2026 · “Prove It!” · G12-4</span><span>ptolemy<b>.</b> — four points, one circle</span></footer>
+  </article>
 </section>{% endblock %}

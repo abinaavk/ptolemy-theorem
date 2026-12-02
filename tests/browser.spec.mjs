@@ -37,7 +37,7 @@ test('touch dragging has 44px targets',async({browser})=>{
 });
 test('all routes work offline after the initial cache',async({page,context})=>{
   await page.goto('/');await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);await context.setOffline(true);
-  try{for(const route of routes){await page.goto(route);await expect(page.locator('h1')).toBeVisible();if(route!=='/quiz')await expect(page.locator('[data-value=left]').first()).not.toHaveText('—');}}finally{await context.setOffline(false);}
+  try{for(const route of routes){await page.goto(route);await expect(page.locator('h1')).toBeVisible();if(!['/quiz','/cheatsheet'].includes(route))await expect(page.locator('[data-value=left]').first()).not.toHaveText('—');}}finally{await context.setOffline(false);}
 });
 
 test('precision inputs, label stability, history and free-mode presets',async({page})=>{
