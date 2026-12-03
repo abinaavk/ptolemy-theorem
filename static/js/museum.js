@@ -1,5 +1,5 @@
 import {diagrams,showFigure} from './app.js';
-import {products,onCircle,angleAt,construction,isStrictConvex,spreadLabels,TAU} from './geometry.js';
+import {products,onCircle,angleAt,isStrictConvex,spreadLabels,TAU} from './geometry.js';
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const lab=diagrams.get('museum-diagram');
 lab.root.dataset.shared='true';
@@ -8,8 +8,6 @@ const el=(name,attrs={},text='')=>{const n=document.createElementNS(NS,name);Obj
 const colours={AB:'var(--teal)',CD:'var(--teal)',AD:'var(--amber)',BC:'var(--amber)',AC:'var(--blue)',BD:'var(--purple)'};
 const letters='ABCD';let revealed=false, isolated=[], selected=null, syncing=false;
 let paths=new Set();
-const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
-const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
 function hideFormula(hidden){$('.museum').classList.toggle('formula-hidden',hidden);}
 function showProducts(){$('.museum').classList.remove('final-mode');revealed=true;$('#product-reveal').hidden=false;$('#lengths-panel').hidden=false;hideFormula(false);update();}
 function moveToLab(){location.hash='laboratory';}
@@ -37,7 +35,7 @@ $('#hide-equation').onclick=()=>hideFormula(!$('.museum').classList.contains('fo
 all('[data-lab-preset]').forEach(b=>b.onclick=()=>{lab.preset(b.dataset.labPreset);});
 $('#condition-unlock').onchange=e=>{lab.setUnlocked(false,e.target.checked);showProducts();};
 all('[data-product]').forEach(b=>b.onclick=()=>{Object.keys(colours).forEach(n=>paths.add(n));highlight({first:['AB','CD'],second:['AD','BC'],left:['AC','BD']}[b.dataset.product]);});
-$('#learning-mode').onchange=e=>{const mode=e.target.value;$('.museum').dataset.depth=mode;$('#mode-copy').textContent={explorer:'Build the shape, make a guess, then compare the totals.',understanding:'Collect evidence in the notebook, then follow the reasons on the Proof page.',mathematician:'See the assumptions behind each step and test the inequality off the circle.'}[mode];all('[data-depth]').forEach(n=>n.hidden=n.dataset.depth!==mode);};$('#learning-mode').dispatchEvent(new Event('change'));
+$('#learning-mode').onchange=e=>{const mode=e.target.value;$('.museum').dataset.depth=mode;$('#mode-copy').textContent={explorer:'Build the shape, make a guess, then compare the totals.',understanding:'Collect evidence in the Playground notebook, then follow the reasons on the Proof page.',mathematician:'See the assumptions behind each step and test the inequality off the circle.'}[mode];all('[data-depth]').forEach(n=>n.hidden=n.dataset.depth!==mode);};$('#learning-mode').dispatchEvent(new Event('change'));
 // Orthographic projection of the SAME planar model. Camera never changes lengths.
 function project(p){const yaw=Number($('#camera-yaw').value)*Math.PI/180,tilt=Number($('#camera-tilt').value)*Math.PI/180,z=Number($('#camera-zoom').value)/100;const x=p.x*Math.cos(yaw)-p.y*Math.sin(yaw),y=p.x*Math.sin(yaw)+p.y*Math.cos(yaw);return{x:280+Number($('#camera-x').value)+167*z*x,y:220+Number($('#camera-y').value)+167*z*y*Math.cos(tilt)};}
 function renderSpace(){const svg=$('#space-svg');svg.replaceChildren();const ring=Array.from({length:100},(_,i)=>project(onCircle(i*TAU/100)));svg.append(el('polygon',{points:ring.map(p=>`${p.x},${p.y}`).join(' '),fill:'rgba(226,186,116,.07)',stroke:'#e2ba74','stroke-width':1.5}));const p=lab.points.map(project);Object.entries(colours).forEach(([name,color])=>{const diagonal=name==='AC'||name==='BD';if(!paths.has(name)||!(diagonal?$('#show-diagonals').checked:$('#show-sides').checked))return;const a=p[letters.indexOf(name[0])],b=p[letters.indexOf(name[1])];svg.append(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:color,'stroke-width':isolated.includes(name)?4:2,'stroke-dasharray':diagonal?'7 5':'none',opacity:isolated.length&&!isolated.includes(name)?.15:1}));});const labels=spreadLabels(p.map(v=>{const dx=v.x-280,dy=v.y-220,len=Math.hypot(dx,dy)||1;return{x:v.x+dx/len*25,y:v.y+dy/len*25};}));p.forEach((v,i)=>{const g=el('g',{class:'space-vertex',tabindex:0,role:'button','aria-label':`Move point ${letters[i]} on the shared circle with arrow keys`,'data-space-point':letters[i]});g.append(el('circle',{cx:v.x,cy:v.y,r:Math.max(24,22/Math.max(.1,svg.getBoundingClientRect().width/560)),fill:'transparent'}),el('circle',{cx:v.x,cy:v.y,r:6,fill:'#0a0d14',stroke:'#efe9dc','stroke-width':2.2,class:'space-dot'}),el('text',{x:labels[i].x,y:labels[i].y,'text-anchor':'middle',class:'space-label'},letters[i]));g.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();const t=Math.atan2(lab.points[i].y,lab.points[i].x)+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)*(e.altKey?.001745:.025);lab.remember();lab.move(lab.points[i],onCircle(t));lab.render();requestAnimationFrame(()=>svg.querySelector(`[data-space-point="${letters[i]}"]`)?.focus({preventScroll:true}));};g.onpointerdown=e=>{e.preventDefault();lab.remember();svg.setPointerCapture(e.pointerId);svg.dataset.drag=i;};svg.append(g);});}
@@ -47,20 +45,10 @@ all('.camera-controls input').forEach(n=>n.oninput=renderSpace);
 $('#camera-reset').onclick=()=>{[[-20,'yaw'],[52,'tilt'],[100,'zoom'],[0,'x'],[0,'y']].forEach(([v,k])=>$('#camera-'+k).value=v);renderSpace();};$('#camera-top').onclick=()=>{$('#camera-tilt').value=0;$('#camera-yaw').value=0;renderSpace();};
 function view(space){$('#flat-view').hidden=space;$('#space-view').hidden=!space;$('#view-2d').setAttribute('aria-pressed',String(!space));$('#view-3d').setAttribute('aria-pressed',String(space));renderSpace();}
 $('#view-2d').onclick=()=>view(false);$('#view-3d').onclick=()=>view(true);
-// Evidence notebook: use textContent for the learner's own writing.
-let notebook=safeRead('ptolemy-notebook',[]);if(!Array.isArray(notebook))notebook=[];
-function notebookView(){const body=$('#notebook-body');body.replaceChildren();notebook.forEach((r,i)=>{const tr=document.createElement('tr');[i+1,r.prediction,r.left,r.right,r.condition].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});body.append(tr);});}
-$('#record-shape').onclick=()=>{const m=lab.metrics;notebook.push({prediction:$('#experiment-prediction').value.slice(0,500)||'No prediction recorded',left:m.left.toFixed(6)+' cm²',right:m.right.toFixed(6)+' cm²',condition:Math.abs(m.gap)<1e-9?'Cyclic':'Off circle',points:lab.points.map(p=>({...p}))});notebook=notebook.slice(-50);const saved=save('ptolemy-notebook',notebook);notebookView();$('#record-feedback').textContent=`Trial recorded.${saved?' Saved in this browser.':' Browser storage is unavailable; download it to keep a copy.'}`;};
-$('#clear-notebook').onclick=()=>{notebook=[];save('ptolemy-notebook',notebook);notebookView();};
-$('#download-notebook').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(notebook,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ptolemy-experiments.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-const prompts=['Move a pin, predict the totals, then record. Repeat for three different shapes.','Choose a prediction in the lab before revealing the totals. What would refute your guess?','The equation is hidden. Describe the pattern in words before revealing it again.','Select a product to highlight its two segments. Why is multiplying two lengths an area?','D is unlocked and moved inward. Compare the totals, explain the lost condition, then restore the circle.'];
-function experiment(){const i=Number($('#experiment-stage').value);$('#experiment-prompt').textContent=prompts[i];lab.reset();if(lab.freeD)lab.setUnlocked(false,false);highlight();$('#experiment-prediction').value='';if(i===4){lab.setUnlocked(false,true);showProducts();}else if(i===2){showProducts();hideFormula(true);}else if(i===1){$('#product-reveal').hidden=true;hideFormula(true);}else if(i===3){showProducts();}}
-$('#experiment-stage').onchange=experiment;$('#experiment-replay').onclick=experiment;$('#experiment-prompt').textContent=prompts[0];notebookView();
-$('#reflection').value=safeRead('ptolemy-reflection','');$('#save-reflection').onclick=()=>$('#reflection-feedback').textContent=save('ptolemy-reflection',$('#reflection').value)?'Reflection saved in this browser.':'Storage is unavailable. Copy your reflection to keep it.';
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('motion-paused')){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('reveal-pending');observer.unobserve(e.target);}}),{threshold:.02});all('.museum-section').forEach(n=>{n.classList.add('reveal-pending');observer.observe(n);});}
 hideFormula(true);update();
 
 // Phones: lab controls sit under the figure, so show the result of each tap.
 const labFigure=$('.lab-scene');
-['#build-sides','#build-diagonals','#clear-paths','#reveal-products','#experiment-replay'].forEach(id=>$(id).addEventListener('click',()=>showFigure(labFigure)));
-all('[data-lab-preset],[data-product],[data-connect]').forEach(b=>b.addEventListener('click',()=>showFigure(labFigure)));
+['#build-sides','#build-diagonals','#clear-paths','#reveal-products'].forEach(id=>$(id).addEventListener('click',()=>showFigure(labFigure)));
+all('[data-lab-preset],[data-connect]').forEach(b=>b.addEventListener('click',()=>showFigure(labFigure)));

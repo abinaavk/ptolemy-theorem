@@ -24,9 +24,9 @@ Open <http://127.0.0.1:9001>. The minimum installation is also `pip install flas
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Discover: animated astrolabe, film card, the laboratory (connect → predict → reveal, 2D/3D), discovery notebook and the off-circle challenge |
-| `/story` | Presenting route: live hero figure, the statement, Rectangle Bridge, the narrated film, familiar shapes, and chords → sine addition (links to `/proof` and `/#condition` rather than repeating them) |
-| `/playground` | Draggable SVG sandbox, all-point unlock, lengths, angles, presets, randomise and reset |
+| `/` | Discover: animated astrolabe, film card, the laboratory (connect → predict → reveal, 2D/3D), the off-circle challenge and the new “Beyond the circle” construction |
+| `/story` | Presenting route: live hero figure, the statement, Rectangle Bridge, the narrated film, familiar shapes, worked examples, and chords → sine addition (links to `/proof` and `/#condition` rather than repeating them) |
+| `/playground` | Draggable SVG sandbox, all-point unlock, lengths, angles, presets, randomise and reset, plus the moved discovery notebook |
 | `/proof` | Two stations (angle lens, similar-triangle cutouts), then the seven-step proof; every step is in the HTML, so it reads without JavaScript and prints in full |
 | `/quiz` | Practice: six quick problems with fresh numbers, eight reasoning checks, and the formula-hidden final challenge with its own figure |
 | `/cheatsheet` | A single A4 memory card with the statement, figure, proof and three memory hooks |
@@ -132,7 +132,7 @@ Presented by **Abinaav K** and **Annamalai M**.
 | Time | Speaker | Say / do |
 | --- | --- | --- |
 | 0:00–0:40 | Abinaav K | Open `/story`. “Drag any corner. The shape changes, but these two products stay equal.” Drag A slowly, then invite a judge to drag B. |
-| 0:40–1:15 | Annamalai M | Scroll to **The idea**. Define a cyclic quadrilateral and a diagonal. Point to the colours: blue AC and purple BD, teal AB & CD, amber AD & BC. “Diagonals together equal opposite sides, cross-paired.” |
+| 0:40–1:15 | Annamalai M | Scroll to **The idea**. Define a cyclic quadrilateral and a diagonal. Point to the colours: blue AC and purple BD, teal AB & CD, amber AD & BC. “Diagonals multiplied = opposite sides multiplied, then added.” |
 | 1:15–1:45 | Abinaav K | Open `/#condition`, switch on “Unlock D”, tap “Move D and compare”, drag D inward. “The gap opens: equality needs the circle.” Switch it off to restore equality. |
 | 1:45–2:15 | Annamalai M | Back on `/story`, **Something familiar**: square, then rectangle. “Both diagonals are d, so d² = a² + b². You already knew a special case.” |
 | 2:15–2:50 | Abinaav K | Open `/proof`, steps 1–3. “Copy ∠DBC at B; the ray meets AC at K. ∠BAK = ∠BDC: same arc BC.” |
@@ -180,7 +180,7 @@ The renderer bundles its own fonts in `scripts/fonts/` (`PTOLEMY_FONT_DIR` overr
 
 - The 3D observatory uses an orthographic projection of one flat circle. Rotate, tilt, zoom and pan affect the view only; all lengths come from the original planar coordinates. Vertices can be moved in either view by pointer or arrow keys. Top view and camera reset are available.
 - The shared shape follows visitors between Discover, the playground and the proof through session storage. Depth settings and camera controls retain it. Only cyclic shapes are carried into the proof.
-- The laboratory withholds the product totals until a prediction. Notebook trials, predictions and reflection stay in local browser storage; no account or server database is involved. Download trials as JSON. Records can be cleared.
+- The laboratory withholds the product totals until a prediction. The discovery notebook now lives on `/playground`; trials and predictions stay in local browser storage under the same key, so records saved on the old Discover page still appear. No account or server database is involved. Download trials as JSON; records can be cleared.
 - The condition test unlocks D while retaining strict convexity, distinct points and boundary order. Restoring the circle preserves point identities. The general all-point playground remains available for broader inequality experiments.
 - Exact examples: the 3×4 cm rectangle has products 25 = 9 + 16 cm². The non-rectangular template has AB=7, BC=24, CD=20, DA=15, AC=25 and BD=20 cm.
 - AB/CD are teal; AD/BC amber; AC blue dashed; BD purple dashed. BK is neutral and K is the chosen point on AC. Equal-angle pairs use single/double arcs as well as written correspondences.

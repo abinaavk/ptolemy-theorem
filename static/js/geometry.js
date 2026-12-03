@@ -14,6 +14,22 @@ export function construction(points) {
   const t=m.lengths.AB*m.lengths.CD/(m.lengths.BD*m.lengths.AC);
   return {x:a.x+(c.x-a.x)*t, y:a.y+(c.y-a.y)*t, t};
 }
+// K for the direct similarity △ABK ∼ △DBC (A↔D, B↔B, K↔C).
+// For a convex quadrilateral this K need not lie on AC; it does exactly when
+// the four vertices are concyclic, which is the converse of Ptolemy's theorem.
+export function similarityPoint(points) {
+  const [a,b,c,d]=points;
+  const ax=a.x-b.x, ay=a.y-b.y, dx=d.x-b.x, dy=d.y-b.y;
+  const den=dx*dx+dy*dy;
+  const zx=(ax*dx+ay*dy)/den, zy=(ay*dx-ax*dy)/den;
+  const cx=c.x-b.x, cy=c.y-b.y;
+  return {x:b.x+zx*cx-zy*cy, y:b.y+zx*cy+zy*cx};
+}
+export function distanceToSegment(p,a,c) {
+  const vx=c.x-a.x, vy=c.y-a.y, len2=vx*vx+vy*vy;
+  const t=len2?Math.max(0,Math.min(1,((p.x-a.x)*vx+(p.y-a.y)*vy)/len2)):0;
+  return {distance:Math.hypot(p.x-(a.x+vx*t),p.y-(a.y+vy*t)), t};
+}
 export function projectDistinctToCircle(points) {
   // Keep A–D identities while restoring a distinct positive circular order.
   const first=Math.atan2(points[0].y,points[0].x),angles=[first];

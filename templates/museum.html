@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% from 'macros.html' import figure, section_head %}
-{% block extra_head %}<script type="module" src="/static/js/museum.js"></script>{% endblock %}
+{% block extra_head %}<script type="module" src="/static/js/museum.js"></script><script type="module" src="/static/js/beyond.js"></script>{% endblock %}
 {% block content %}
 <div class="museum formula-hidden">
 
@@ -7,12 +7,13 @@
   <div class="arrival-copy">
     <div class="host">
       <span class="host-plate"><img src="{{ url_for('static', filename='img/sandipani-vidyalaya.webp') }}" alt="Sandipani Vidyalaya, administered by SASTRA" width="1290" height="414" decoding="async"></span>
-      <span class="host-txt"><b>PROVE IT!</b><span class="host-day">National Mathematics Day</span><span class="host-date">22 December 2026</span></span>
+      <span class="host-txt"><b>PROVE IT!</b><span class="host-day">Ramanujan Day · National Mathematics Day</span><span class="host-date">22 December 2026</span></span>
     </div>
     <span class="eyebrow hero-eyebrow"><i class="tiny-circle"></i>Grade 12 entry <span class="sep">·</span> Theorem <b class="code">G12-4</b><span class="opt"> <span class="sep">·</span> Ptolemy’s theorem</span></span>
     <h1>Four points.<br>Six paths.<br><em class="grad">A hidden rule.</em></h1>
-    <p class="lead">A clock, a plate, a hula hoop: any four points on a circle obey the same hidden rule. Find it with your own hands.</p>
-    <div class="arrival-actions"><a class="button with-icon" href="#laboratory">Enter the observatory <span class="btn-icon" aria-hidden="true">↓</span></a><a class="button ghost arrival-skip" href="/proof">See why it works <span aria-hidden="true">↗</span></a></div>
+    <p class="lead">Take any four points around a circle. Multiply the diagonals, and you get the two opposite-side products added.</p>
+    <div class="arrival-actions"><a class="button with-icon" href="/story#watch"><span class="play-dot" aria-hidden="true">▶</span> Watch <span class="btn-icon" aria-hidden="true">→</span></a><a class="button secondary" href="/proof">Prove <span aria-hidden="true">→</span></a><a class="button secondary" href="/playground">Try <span aria-hidden="true">→</span></a></div>
+    <p class="hero-promise">We <a href="/proof">prove it</a>, prove <a href="#beyond-circle">what happens off the circle</a>, and derive <a href="/story#beyond">sin(α+β)</a>.</p>
     <a class="film-card" href="/story#watch" aria-label="Watch the one-minute narrated film of the whole proof">
       <span class="film-thumb"><img src="{{ url_for('static', filename='media/ptolemy-poster.jpg') }}" alt="" width="1920" height="1080" loading="eager" decoding="async"><span class="film-play" aria-hidden="true">▶</span><span class="film-time">1:00</span></span>
       <span class="film-text"><span class="small-label">The film</span><strong>The whole proof in one minute</strong><span>1 min · narrated, with music and captions</span></span>
@@ -56,7 +57,7 @@
   <details class="glossary"><summary>Words you can explore · glossary</summary><dl><div><dt>Quadrilateral</dt><dd>A closed shape with four straight sides.</dd></div><div><dt>Cyclic</dt><dd>All four corners lie on the same circle.</dd></div><div><dt>Chord</dt><dd>A straight connection between circle points, such as AB. The curved rim is an arc.</dd></div><div><dt>Opposite sides</dt><dd>No shared corner: AB with CD, and AD with BC.</dd></div><div><dt>Diagonal</dt><dd>A connection between opposite corners: AC or BD. It need not go through the centre.</dd></div><div><dt>Product</dt><dd>Two lengths multiplied; picture a rectangle’s area.</dd></div><div><dt>Similar triangles</dt><dd>The same shape, possibly rotated, reflected or resized.</dd></div></dl></details>
 </section>
 
-<nav class="journey" aria-label="Journey checkpoints"><div class="journey-inner"><a href="#laboratory"><b>01</b> Build</a><a href="#prediction"><b>02</b> Predict</a><a href="#experiments"><b>03</b> Observe</a><a href="#condition"><b>04</b> Break it</a><a href="/proof"><b>05</b> Prove ↗</a><a href="/quiz"><b>06</b> Practise ↗</a></div></nav>
+<nav class="journey" aria-label="Journey checkpoints"><div class="journey-inner"><a href="#laboratory"><b>01</b> Build</a><a href="#condition"><b>02</b> Break it</a><a href="#beyond-circle"><b>03</b> Beyond</a><a href="/proof"><b>04</b> Prove ↗</a><a href="/quiz"><b>05</b> Practise ↗</a><a href="/story#watch"><b>06</b> Film ↗</a></div></nav>
 
 <section id="laboratory" class="museum-section section-wrap">
   <header class="section-head"><span class="eyebrow"><b>01</b>The laboratory</span><h2>Join the pins.<br><em>Measure everything.</em></h2><p class="section-lead">Four pins on one circle. Connect them, predict what stays true, then reveal the numbers. Drag a pin, or use Tab and the arrow keys.</p></header>
@@ -78,30 +79,9 @@
   </div>
 </section>
 
-<section id="experiments" class="museum-section section-wrap">
-  {{ section_head('02', 'Discovery notebook', 'Don’t take our word for it.', 'Collect evidence.') }}
-  <div class="station-grid notebook-grid">
-    <div class="station-card">
-      <ol class="experiment-list"><li>Record three different valid shapes.</li><li>Predict whether the totals agree, then reveal.</li><li>Hide the formula and investigate another shape.</li><li>Select each product to highlight its two segments.</li><li>Unlock D, compare, then restore the circle.</li></ol>
-      <label for="experiment-stage">Experiment</label><select id="experiment-stage"><option value="0">1 · Three shapes</option><option value="1">2 · Predict and reveal</option><option value="2">3 · Formula hidden</option><option value="3">4 · Follow the products</option><option value="4">5 · Break the condition</option></select>
-      <p id="experiment-prompt" class="prompt-box"></p>
-      <div class="button-row"><button class="chip" id="experiment-replay">Replay / reset experiment</button><a class="chip" href="#laboratory">Return to laboratory ↑</a></div>
-      <label for="experiment-prediction">Your prediction</label><input id="experiment-prediction" placeholder="I think the totals will…">
-      <button class="button secondary" id="record-shape">Record current shape</button><p id="record-feedback" class="status-line" role="status"></p>
-    </div>
-    <div class="station-card">
-      <span class="small-label">Highlight a product</span>
-      <div class="button-row"><button class="chip teal-chip" data-product="first">AB × CD</button><button class="chip amber-chip" data-product="second">AD × BC</button><button class="chip blue-chip" data-product="left">AC × BD</button></div>
-      <div class="notebook-scroll"><table class="notebook"><caption>Your recorded experiments · rounded readings</caption><thead><tr><th>Trial</th><th>Prediction</th><th>Diagonals</th><th>Side total</th><th>Condition</th></tr></thead><tbody id="notebook-body"></tbody></table></div>
-      <div class="button-row"><button class="chip" id="download-notebook">Download notebook</button><button class="chip" id="clear-notebook">Clear records</button></div>
-      <p class="footnote">Records stay in this browser.</p>
-    </div>
-  </div>
-</section>
-
 <section id="condition" class="museum-section section-wrap condition-station">
   <div class="condition-grid">
-    {{ section_head('03', 'Break one assumption', 'What happens', 'off the circle?') }}
+    {{ section_head('02', 'Break one assumption', 'What happens', 'off the circle?') }}
     <div class="station-card condition-card">
       <label class="toggle-row switch"><input id="condition-unlock" type="checkbox"> Unlock D in the shared laboratory</label>
       <p id="condition-feedback" class="readout-line" role="status">All four points are on the circle. Move them along the rim and equality holds.</p>
@@ -113,17 +93,33 @@
   </div>
 </section>
 
-<section class="section-wrap story-links" id="next">
-  <a class="story-link" href="/proof"><span class="eyebrow"><b>05</b>Prove it</span><h3>Why the balance <em>never breaks.</em></h3><p>Two angle facts, one clever cut and two pairs of similar triangles — step by step.</p><span class="story-go">Go to the proof →</span></a>
-  <a class="story-link" href="/quiz"><span class="eyebrow"><b>06</b>Practise</span><h3>Make the theorem <em>yours.</em></h3><p>Quick problems, reasoning checks and a final challenge with the formula hidden.</p><span class="story-go">Go to practice →</span></a>
+<section id="beyond-circle" class="museum-section section-wrap beyond-section">
+  {{ section_head('03', 'Beyond the circle', 'When the circle goes,', 'equality becomes ≤.') }}
+  <div class="beyond-layout">
+    <div class="beyond-copy">
+      <p class="lead">For any convex quadrilateral ABCD, construct K so that △ABK is directly similar to △DBC. This K need not lie on AC — and that is exactly what separates the theorem from its inequality.</p>
+      <ol class="beyond-steps">
+        <li><b>First product.</b> △ABK ∼ △DBC gives AK·BD = AB·CD.</li>
+        <li><b>Second product.</b> BA/BD = BK/BC and ∠ABD = ∠KBC, so △ABD ∼ △KBC (SAS). Hence KC·BD = AD·BC.</li>
+        <li><b>Triangle inequality.</b> AC ≤ AK + KC, so AC·BD ≤ AB·CD + AD·BC.</li>
+        <li><b>Equality.</b> It holds only when K lies on segment AC. Then ∠BAC = ∠BDC, so A, B, C, D are concyclic. This proves the converse.</li>
+      </ol>
+      <p class="footnote">Drag D inward: K leaves AC and the gap opens. Put D back on the circle: K returns to AC and equality is restored.</p>
+    </div>
+    <div class="beyond-card">
+      <div class="station-figure beyond-figure"><svg id="beyond-svg" viewBox="0 0 560 440" role="group" aria-label="Convex quadrilateral ABCD with A, B and C on a circle and D movable. K is constructed so that triangle ABK is directly similar to triangle DBC."></svg></div>
+      <label class="beyond-slider">Move D off the circle <input id="beyond-radius" type="range" min="45" max="100" value="100"></label>
+      <div class="button-row"><button class="chip" id="beyond-reset">Put D on the circle</button><button class="chip" id="beyond-off">Move D inward</button></div>
+      <p id="beyond-result" class="readout-line" role="status"></p>
+      <p id="beyond-note" class="beyond-note"></p>
+      <div class="beyond-key"><span class="blue"><i class="dash"></i>diagonal AC</span><span class="teal"><i></i>AK</span><span class="amber"><i></i>KC</span><span><i class="dash"></i>BK construction</span></div>
+    </div>
+  </div>
 </section>
 
-<section class="museum-section section-wrap reflection">
-  <span class="eyebrow">Take the idea with you</span><h2>A part makes sense<br><em>within a whole.</em></h2>
-  <p class="reflection-lead">Two small pieces, AK and KC, only make sense once they join into the whole diagonal. Moments in a life can work the same way.</p>
-  <label for="reflection">What connection helped the theorem make sense to you?</label><textarea id="reflection" rows="3" placeholder="The circle, the matching angles, the two areas…"></textarea>
-  <div class="button-row"><button class="button secondary" id="save-reflection">Save my reflection</button><a class="chip" href="#laboratory">Return to the laboratory ↑</a><a class="chip" href="/cheatsheet">Printable memory card ↗</a></div>
-  <p id="reflection-feedback" class="status-line" role="status"></p>
+<section class="section-wrap story-links" id="next">
+  <a class="story-link" href="/proof"><span class="eyebrow"><b>04</b>Prove it</span><h3>Why the balance <em>never breaks.</em></h3><p>Two angle facts, one clever cut and two pairs of similar triangles — step by step.</p><span class="story-go">Go to the proof →</span></a>
+  <a class="story-link" href="/quiz"><span class="eyebrow"><b>05</b>Practise</span><h3>Make the theorem <em>yours.</em></h3><p>Quick problems, reasoning checks and a final challenge with the formula hidden.</p><span class="story-go">Go to practice →</span></a>
 </section>
 </div>
 {% endblock %}

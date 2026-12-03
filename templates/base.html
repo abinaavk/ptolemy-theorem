@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
-<meta name="description" content="Discover Ptolemy’s theorem by dragging, exploring and proving. An interactive geometry observatory for Ramanujan Day 2026.">
-<title>{{ title }} · Ptolemy</title>
+<meta name="description" content="{{ description|default('Discover Ptolemy’s theorem by dragging, exploring and proving. An interactive geometry observatory for Ramanujan Day and National Mathematics Day 2026.') }}">
+<title>{{ title }}</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ptolemy-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
 <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
 <link rel="preload" href="{{ url_for('static', filename='fonts/Inter.woff2') }}" as="font" type="font/woff2" crossorigin>
@@ -15,7 +15,7 @@
 <body data-page="{{ page }}">
 <a class="skip" href="#main">Skip to content</a>
 <div id="reading-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-<div class="credits-bar"><div class="credits-inner"><span class="credits-event">Ramanujan Day 2026 · G12-4</span><span class="credits-people"><a href="https://abinaavk.com" target="_blank" rel="noopener"><span class="who">Abinaav K</span> abinaavk.com</a><a href="https://annamalai.techorigin.online" target="_blank" rel="noopener"><span class="who">Annamalai M</span> annamalai.techorigin.online</a></span></div></div>
+<div class="credits-bar"><div class="credits-inner"><span class="credits-event">Ramanujan Day · National Mathematics Day 2026 · G12-4</span><span class="credits-people"><a href="https://abinaavk.com" target="_blank" rel="noopener"><span class="who">Abinaav K</span> abinaavk.com</a><a href="https://annamalai.techorigin.online" target="_blank" rel="noopener"><span class="who">Annamalai M</span> annamalai.techorigin.online</a></span></div></div>
 <header class="topbar"><div class="topbar-pill">
   <a class="brand" href="/" aria-label="Ptolemy home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="b-ring" cx="16" cy="16" r="13"/><path class="b-quad" d="M8.4 5.9 27.6 12.6 21.2 27.6 4.2 19.7Z"/><path class="b-diag" d="M8.4 5.9 21.2 27.6 M27.6 12.6 4.2 19.7"/></svg><span>ptolemy<span class="brand-dot">.</span></span></a>
   <nav class="main-nav" id="main-nav" aria-label="Main navigation">

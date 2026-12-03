@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {products,onCircle,construction,angleAt,presetPoints,distance,projectDistinctToCircle} from '../static/js/geometry.js';
+import {products,onCircle,construction,angleAt,presetPoints,distance,projectDistinctToCircle,similarityPoint,distanceToSegment} from '../static/js/geometry.js';
 let seed=2026;function random(){seed=(1664525*seed+1013904223)>>>0;return seed/2**32;}
 let maxError=0,maxProofError=0;
 for(let i=0;i<10000;i++){
@@ -39,5 +39,13 @@ for(const [key,value]of Object.entries({AB:7,BC:24,CD:20,AD:15,AC:25,BD:20}))ass
 const rect=products(presetPoints('rectangle'),2.5);assert.ok(Math.abs(rect.left-25)<1e-10);assert.ok(Math.abs(rect.first-9)<1e-10);assert.ok(Math.abs(rect.second-16)<1e-10);
 for(let i=0;i<2000;i++){const p=presetPoints('template25');p[3]=convexMove(p,3,{x:(random()-.5)*6,y:(random()-.5)*6});assert.ok(isStrictConvex(p));assert.ok(products(p).gap>=-1e-9);}
 console.log('PASS: exact 25 cm example, 3×4 area tiles, and 2,000 convex off-circle moves.');
+
+// The beyond-the-circle construction: K lies on AC exactly when D is on the circle.
+const cyclicSquare=presetPoints('square'),cyclicK=similarityPoint(cyclicSquare);
+assert.ok(distanceToSegment(cyclicK,cyclicSquare[0],cyclicSquare[2]).distance<1e-12,'K lies on AC for a cyclic quadrilateral');
+const freeSquare=presetPoints('square');freeSquare[3]={x:.2,y:.2};const freeK=similarityPoint(freeSquare);
+assert.ok(distanceToSegment(freeK,freeSquare[0],freeSquare[2]).distance>.1,'K leaves AC when D leaves the circle');
+assert.ok(products(freeSquare).gap>0,'Off-circle equality is strict');
+console.log('PASS: constructed K lies on AC when cyclic and leaves it when D moves inside.');
 
 const templatePoints=presetPoints('template25');templatePoints[3].x*=.6;templatePoints[3].y*=.6;const restored=projectDistinctToCircle(templatePoints);for(let i=0;i<3;i++)assert.ok(distance(restored[i],templatePoints[i])<1e-12,'Restoring D preserves A, B and C identities');assert.ok(isStrictConvex(restored));

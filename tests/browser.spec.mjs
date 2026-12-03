@@ -87,11 +87,23 @@ test('discover prediction, shared views, depth and exact examples',async({page})
   await page.locator('[data-lab-preset=rectangle]').click();await expect(page.locator('#diagonal-total')).toHaveText('25.000000 cm²');await expect(page.locator('#side-total')).toHaveText('25.000000 cm²');expect(errors).toEqual([]);
 });
 
-test('museum off-circle, undo, notebook persistence and five experiments',async({page})=>{
+test('museum off-circle challenge and the beyond-the-circle construction',async({page})=>{
   await page.goto('/');await page.locator('#condition-unlock').check();await expect(page.locator('#condition-feedback')).toContainText('off the circle');await expect(page.locator('.proof-player')).toHaveCount(0);
+  await expect(page.locator('#beyond-result')).toContainText('Equality holds');
+  await page.locator('#beyond-off').click();await expect(page.locator('#beyond-note')).toContainText('off segment AC');
+  await page.locator('circle.beyond-d').focus();await page.keyboard.press('ArrowDown');await expect(page.locator('#beyond-note')).toContainText('off segment AC');
+  await page.locator('#beyond-reset').click();await expect(page.locator('#beyond-result')).toContainText('Equality holds');
+  await page.locator('circle.beyond-d').scrollIntoViewIfNeeded();const drag=await page.locator('circle.beyond-d').boundingBox();
+  await page.mouse.move(drag.x+drag.width/2,drag.y+drag.height/2);await page.mouse.down();await page.mouse.move(drag.x+drag.width/2+45,drag.y+drag.height/2-35,{steps:5});await page.mouse.up();
+  await expect(page.locator('#beyond-note')).toContainText('off segment AC');
+  await page.locator('#beyond-reset').click();await expect(page.locator('#beyond-result')).toContainText('Equality holds');
+  await page.locator('#condition-unlock').uncheck();await expect(page.locator('#condition-feedback')).toContainText('agree');
+});
+
+test('playground notebook persistence and five experiments',async({page})=>{
+  await page.goto('/playground');
   await page.locator('#experiment-prediction').fill('The off-circle totals differ.');await page.locator('#record-shape').click();await expect(page.locator('#notebook-body tr')).toHaveCount(1);await page.reload();await expect(page.locator('#notebook-body')).toContainText('The off-circle totals differ.');
   for(let i=0;i<5;i++){await page.locator('#experiment-stage').selectOption(String(i));await expect(page.locator('#experiment-prompt')).not.toBeEmpty();await page.locator('#experiment-replay').click();}
-  await expect(page.locator('#condition-unlock')).toBeChecked();await page.locator('#condition-unlock').uncheck();await expect(page.locator('#condition-feedback')).toContainText('agree');
   await page.locator('#clear-notebook').click();await expect(page.locator('#notebook-body tr')).toHaveCount(0);
 });
 

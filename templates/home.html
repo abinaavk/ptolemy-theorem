@@ -19,7 +19,7 @@
   <div class="section-body">
     <p class="lead">Diagonal times diagonal equals the two products of opposite sides, added.</p>
     <div class="formula-panel">{{ formula() }}<div class="formula-key"><span class="blue"><i class="dash"></i>Diagonal AC</span><span class="purple"><i class="dash"></i>Diagonal BD</span><span class="teal"><i></i>First opposite pair</span><span class="amber"><i></i>Second opposite pair</span></div></div>
-    <blockquote>“Diagonals together equal<br>opposite sides, cross-paired.”</blockquote>
+    <blockquote>“Diagonals multiplied = opposite sides multiplied,<br>then added.”</blockquote>
     <div class="products-picture" aria-label="Two opposite-side products join to make the diagonal product"><span class="teal">AB × CD</span><span>+</span><span class="amber">AD × BC</span><span>→</span><span class="blue">AC × BD</span></div>
   </div>
 </section>
@@ -34,16 +34,39 @@
   </div>
   <div>{{ figure('preset-diagram') }}</div>
 </section>
+<section class="story-section section-wrap" id="worked-examples">
+  {{ section_head('04', 'Worked examples', 'Put the rule', 'to work.', 'Three familiar shapes, each with a hidden solution. Try it before you open the answer.') }}
+  <div class="worked-grid">
+    <article class="worked-card">
+      <div class="worked-figure"><svg viewBox="0 0 260 200" role="img" aria-label="Rectangle with sides 3 and 4 and both diagonals d"><rect x="50" y="55" width="120" height="90" class="worked-shape"/><line x1="50" y1="145" x2="170" y2="55" class="worked-diagonal"/><line x1="170" y1="145" x2="50" y2="55" class="worked-diagonal"/><text x="38" y="105" class="worked-label">3</text><text x="110" y="165" class="worked-label">4</text><text x="116" y="96" class="worked-label">d</text></svg></div>
+      <span class="small-label">A 3 × 4 rectangle</span><h3>Find the diagonal.</h3>
+      <p>A rectangle is cyclic, so Ptolemy applies. Let the sides be 3 and 4 and both diagonals be d.</p>
+      <details class="worked-solution"><summary>Show the solution</summary><p>The diagonal is the hypotenuse of a 3–4 right triangle:</p><p class="step-equation">d² = 3² + 4² = 9 + 16 = 25</p><p>So d = 5. Ptolemy checks it: 5·5 = 3·3 + 4·4, so 25 = 9 + 16.</p></details>
+    </article>
+    <article class="worked-card">
+      <div class="worked-figure"><svg viewBox="0 0 260 210" role="img" aria-label="Equilateral triangle ABC with point P on arc BC of its circumcircle"><circle cx="130" cy="105" r="68" class="worked-circle"/><polygon points="130,37 71,139 189,139" class="worked-shape"/><line x1="130" y1="173" x2="130" y2="37" class="worked-diagonal"/><line x1="130" y1="173" x2="71" y2="139" class="worked-ak"/><line x1="130" y1="173" x2="189" y2="139" class="worked-kc"/><text x="126" y="28" class="worked-label">A</text><text x="55" y="150" class="worked-label">B</text><text x="194" y="150" class="worked-label">C</text><text x="123" y="194" class="worked-label">P</text></svg></div>
+      <span class="small-label">An equilateral triangle</span><h3>Prove PA = PB + PC.</h3>
+      <p>ABC is equilateral and P lies on arc BC. Apply Ptolemy to the cyclic quadrilateral ABPC.</p>
+      <details class="worked-solution"><summary>Show the solution</summary><p>In cyclic quadrilateral ABPC the diagonals are AP and BC, so</p><p class="step-equation">PA·BC = AB·PC + PB·CA</p><p>Since AB = BC = CA, divide by that common side:</p><p class="step-equation">PA = PB + PC</p></details>
+    </article>
+    <article class="worked-card">
+      <div class="worked-figure"><svg viewBox="0 0 260 200" role="img" aria-label="Regular pentagon of side 1 with a diagonal d"><circle cx="130" cy="105" r="72" class="worked-circle"/><polygon points="130,33 198,83 172,163 88,163 62,83" class="worked-shape"/><line x1="130" y1="33" x2="172" y2="163" class="worked-diagonal"/><text x="168" y="52" class="worked-label">1</text><text x="158" y="102" class="worked-label">d</text></svg></div>
+      <span class="small-label">A regular pentagon</span><h3>Find the diagonal.</h3>
+      <p>Every side is 1. Let every diagonal be d, and take four consecutive vertices A, B, C, D.</p>
+      <details class="worked-solution"><summary>Show the solution</summary><p>AB = BC = CD = 1 and AC = BD = DA = d. Ptolemy gives</p><p class="step-equation">d² = 1·1 + 1·d = d + 1</p><p>So d² − d − 1 = 0 and d = (1 + √5)/2, the golden ratio φ.</p></details>
+    </article>
+  </div>
+</section>
 <section class="section-wrap story-links" id="the-proof">
   <a class="story-link" href="/proof"><span class="eyebrow"><b>↗</b>The proof</span><h3>One clever cut. <em>Seven steps.</em></h3><p>Follow the proof step by step, with the figure redrawing at each move.</p><span class="story-go">Open the proof →</span></a>
   <a class="story-link" href="/#condition"><span class="eyebrow"><b>↗</b>The condition</span><h3>The circle <em>is the secret.</em></h3><p>Pull one point off the circle and watch the balance break.</p><span class="story-go">Try it in the laboratory →</span></a>
 </section>
 <section class="story-section section-wrap" id="beyond">
   <div>
-    {{ section_head('04', 'A bigger picture', 'From one circle', 'to trigonometry.', 'Around 150 CE, Claudius Ptolemy used this theorem to build his table of chords — the ancestor of today’s sine tables.') }}
+    {{ section_head('05', 'A bigger picture', 'From one circle', 'to trigonometry.', 'Around 150 CE, Claudius Ptolemy used this theorem to build his table of chords — the ancestor of today’s sine tables.') }}
     <details class="ratio-view"><summary>See the equal-ratio picture</summary><p>The construction splits AC in the ratio of the opposite-side products:</p><div class="step-equation">AK : KC = AB·CD : AD·BC</div><p>The same multiplier BD turns each piece into its matching side product.</p></details>
   </div>
-  <div class="sine-card"><span class="small-label">The Grade 12 payoff</span><h3>The sine addition formula, <em>in four lines.</em></h3><p>Take acute angles α, β with α + β &lt; 180°. On a unit circle choose consecutive arcs AB = 2α, BC = 2β, CD = 180° − 2β, DA = 180° − 2α. Thus BD is a diameter.</p><ol class="math-lines"><li>A chord for central angle 2θ has length 2 sin θ.</li><li>AB = 2 sin α; BC = 2 sin β;<br>CD = 2 cos β; AD = 2 cos α;<br>AC = 2 sin(α + β); BD = 2.</li><li>Ptolemy gives 4 sin(α + β) =<br>4 sin α cos β + 4 cos α sin β.</li><li class="math-result">sin(α + β) = sin α cos β + cos α sin β.</li></ol><p class="footnote">This construction proves the acute-angle case. Standard angle identities and periodicity extend it to all real angles.</p></div>
+  <div class="sine-card"><span class="small-label">The Grade 12 payoff</span><h3>The sine addition formula, <em>in four lines.</em></h3><p>Take acute angles α and β. On a unit circle choose consecutive arcs AB = 2α, BC = 2β, CD = 180° − 2β, DA = 180° − 2α. Thus BD is a diameter.</p><ol class="math-lines"><li>A chord for central angle 2θ has length 2 sin θ.</li><li>AB = 2 sin α; BC = 2 sin β;<br>CD = 2 cos β; AD = 2 cos α;<br>AC = 2 sin(α + β); BD = 2.</li><li>Ptolemy gives 4 sin(α + β) =<br>4 sin α cos β + 4 cos α sin β.</li><li class="math-result">sin(α + β) = sin α cos β + cos α sin β.</li></ol><p class="footnote">This construction proves the acute-angle case. Standard angle identities and periodicity extend it to all real angles.</p></div>
 </section>
 <section class="section-wrap bigger-stations">
   <div class="station-grid">
@@ -52,7 +75,7 @@
   </div>
 </section>
 <section class="finish section-wrap" id="remember">
-  <span class="eyebrow"><b>05</b>Make it stick</span><h2>Don’t just see it.<br><em>Make it yours.</em></h2>
+  <span class="eyebrow"><b>06</b>Make it stick</span><h2>Don’t just see it.<br><em>Make it yours.</em></h2>
   <div class="finish-cards"><a href="/playground"><span class="card-number">01</span><h3>Keep exploring <span>↗</span></h3><p>Make a strange shape. Watch the balance hold.</p></a><a href="/quiz"><span class="card-number">02</span><h3>Test the idea <span>↗</span></h3><p>Six small challenges. Helpful hints at every step.</p></a><a href="/cheatsheet"><span class="card-number">03</span><h3>Take a memory card <span>↗</span></h3><p>The statement, the proof, and a little reminder.</p></a></div>
 </section>
 {% endblock %}
