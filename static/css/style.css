@@ -872,16 +872,17 @@ details.tool-block{padding-block:4px}
 @keyframes theme-reveal{from{clip-path:circle(0 at var(--vx,95%) var(--vy,4%))}to{clip-path:circle(150vmax at var(--vx,95%) var(--vy,4%))}}
 
 /* competition plate (host school) */
-.host{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.host{display:flex;align-items:center;gap:16px;margin-bottom:26px}
 .host-plate{display:inline-block;flex:none;line-height:0;padding:4px 8px;border-radius:9px;background:#fff;border:1px solid rgba(0,0,0,.06);box-shadow:0 10px 30px -14px rgba(0,0,0,.5)}
-.host-plate img{display:block;width:auto;height:30px}
-.host-txt{display:grid;font-size:.84rem;line-height:1.38;color:var(--ink);letter-spacing:-.005em}
-.host-txt b{font-weight:700;letter-spacing:.03em;color:var(--brass)}
+.host-plate img{display:block;width:auto;height:48px}
+.host-txt{display:grid;line-height:1.15;color:var(--ink)}
+.host-txt b{font-family:var(--font-mono);font-size:.68rem;font-weight:600;letter-spacing:.16em;color:var(--brass);margin-bottom:4px}
+.host-day{font-family:var(--font-display);font-size:clamp(1.25rem,1.8vw,1.6rem);letter-spacing:-.015em}
+.host-date{font-family:var(--font-mono);font-size:clamp(.9rem,1.1vw,1.02rem);letter-spacing:.04em;color:var(--ink-2);margin-top:3px}
 .host-sep,.hero-eyebrow .sep{color:var(--subtle)}
-.host-txt small{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--subtle)}
 .hero-eyebrow{flex-wrap:wrap;row-gap:6px;gap:8px}
 .hero-eyebrow .tiny-circle{margin-right:4px}
-.footer-plate{margin-top:18px}.footer-plate img{height:40px}
+.footer-plate{margin-top:18px}.footer-plate img{height:46px}
 
 /* hero: polar grid behind the astrolabe, bigger headline, gradient last line */
 .museum{overflow-x:clip}
@@ -950,9 +951,10 @@ em.grad{background:linear-gradient(100deg,var(--teal) 0%,var(--brass) 50%,var(--
 @media (max-width:600px){
   .arrival h1{font-size:clamp(2.8rem,13vw,3.8rem)}
   .host{gap:10px;margin-bottom:16px}
-  .host-plate img{height:24px}
-  .host-txt{font-size:.74rem}
-  .host-txt small{display:none}
+  .host-plate img{height:36px}
+  .host-day{font-size:1.08rem}
+  .host-date{font-size:.82rem}
+  .host-txt b{font-size:.6rem}
   .hero-eyebrow .opt{display:none}
   .marquee-track{font-size:1rem;gap:34px;padding-right:34px}
   .band{padding:12px 0}
