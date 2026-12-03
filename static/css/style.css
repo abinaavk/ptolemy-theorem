@@ -14,7 +14,7 @@
   color-scheme:dark;
   --bg:#0a0d14;--bg-2:#0c1018;
   --surface:#10151e;--surface-2:#151b26;--surface-3:#1b2230;
-  --ink:#efe9dc;--ink-2:#d9d2c3;--muted:#aaa395;--subtle:#949083;
+  --ink:#f2ede2;--ink-2:#ddd6c8;--muted:#b9b2a4;--subtle:#aaa496;
   --line:rgba(239,233,220,.09);--line-2:rgba(239,233,220,.17);
   --brass:#e2ba74;--brass-2:#f3d79f;--on-brass:#191306;
   --teal:#5fd6b9;--amber:#f4a65c;--blue:#80b5ff;--purple:#bc9eff;--rose:#f28ca6;
@@ -36,7 +36,7 @@
   color-scheme:light;
   --bg:#f4efe4;--bg-2:#efe8da;
   --surface:#fbf8f1;--surface-2:#f2ecdf;--surface-3:#e8dfcc;
-  --ink:#1c1a16;--ink-2:#2e2a23;--muted:#585246;--subtle:#696255;
+  --ink:#1c1a16;--ink-2:#2e2a23;--muted:#4f493e;--subtle:#5f584b;
   --line:rgba(28,26,22,.11);--line-2:rgba(28,26,22,.2);
   --brass:#7a500c;--brass-2:#603e06;--on-brass:#fffaf0;
   --teal:#05664f;--amber:#924806;--blue:#2354b0;--purple:#6941b3;--rose:#b0365b;
@@ -961,3 +961,115 @@ em.grad{background:linear-gradient(100deg,var(--teal) 0%,var(--brass) 50%,var(--
 }
 @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 @media print{.band,.polar,#reading-progress,.chapters{display:none!important}}
+
+/* ---------- Discover: promise, Beyond the circle ---------- */
+.hero-promise{margin:17px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted);max-width:52ch}
+.hero-promise a{color:var(--ink-2);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--brass) 55%,transparent);text-underline-offset:3px}
+.hero-promise a:hover{color:var(--brass);text-decoration-color:var(--brass)}
+.hero-promise a:focus-visible{color:var(--brass)}
+
+.beyond-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:start}
+.beyond-copy .lead{margin-bottom:18px}
+.beyond-steps{margin:0 0 20px;padding:0;list-style:none;counter-reset:b;display:grid;gap:14px}
+.beyond-steps li{counter-increment:b;position:relative;padding-left:40px;font-size:15px;color:var(--muted)}
+.beyond-steps li:before{content:counter(b);position:absolute;left:0;top:-1px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line-2);color:var(--brass);font-family:var(--font-mono);font-size:12px}
+.beyond-steps b{color:var(--ink-2)}
+.beyond-card{padding:clamp(14px,2vw,22px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-sm)}
+.beyond-figure{margin:0 0 10px;padding:6px;border-radius:var(--radius-sm);background:var(--bg-2);border:1px solid var(--line)}
+#beyond-svg{display:block;width:100%;height:auto;overflow:visible;touch-action:none}
+.beyond-guide{fill:none;stroke:var(--line-2);stroke-width:1.4;stroke-dasharray:3 6}
+.beyond-side{stroke:var(--line-2);stroke-width:2.4}
+.beyond-diagonal{stroke:var(--blue);stroke-width:2;stroke-dasharray:8 6}
+.beyond-bk{stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:5 5;opacity:.72}
+.beyond-ak{stroke:var(--teal);stroke-width:3.4}
+.beyond-kc{stroke:var(--amber);stroke-width:3.4}
+.beyond-gap{stroke:var(--rose);stroke-width:2;stroke-dasharray:2 4}
+.beyond-point{fill:var(--bg);stroke:var(--ink);stroke-width:2.2}
+.beyond-d{fill:color-mix(in srgb,var(--brass) 22%,var(--bg));stroke:var(--brass);stroke-width:3;cursor:grab;touch-action:none}
+.beyond-d:active{cursor:grabbing}
+.beyond-d:focus-visible{outline:2px solid var(--brass);outline-offset:5px}
+.beyond-k{fill:var(--bg);stroke:var(--brass)}
+.beyond-label{font-family:var(--font-display);font-style:italic;font-size:19px;fill:var(--ink);text-anchor:middle;stroke:var(--surface);stroke-width:4px;paint-order:stroke}
+.beyond-slider{margin:12px 0 4px;font-size:13px;color:var(--muted)}
+.beyond-card .button-row{margin-top:10px}
+.beyond-products{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;padding:12px 14px;border-radius:var(--radius-xs);background:var(--bg-2);border:1px solid var(--line)}
+.beyond-products span{display:grid;gap:2px}
+.beyond-products .small-label{font-size:10.5px;white-space:nowrap}
+.beyond-products b{font-family:var(--font-mono);font-weight:500;font-size:1.1rem;color:var(--ink)}
+#beyond-result{min-height:2.4em;margin:10px 0 2px}
+#beyond-result.is-equal{color:var(--teal)}
+.beyond-note{font-size:14px;line-height:1.55;color:var(--muted);min-height:3.4em;margin:0 0 10px}
+.beyond-key{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.beyond-key span{display:inline-flex;align-items:center;gap:6px}
+.beyond-key i{display:inline-block;width:18px;height:0;border-top:2px solid currentColor}
+.beyond-key i.dash{border-top-style:dashed}
+
+/* ---------- Story: worked examples ---------- */
+.worked-examples{padding-block:clamp(70px,9vw,130px);border-bottom:1px solid var(--line)}
+.worked-examples .section-head{margin-bottom:34px}
+.worked-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.worked-card{display:flex;flex-direction:column;padding:clamp(18px,2.4vw,28px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-sm)}
+.worked-figure{margin:-2px -2px 18px;padding:8px;border-radius:var(--radius-sm);background:var(--bg-2);border:1px solid var(--line)}
+.worked-figure svg{display:block;width:100%;height:auto;max-height:200px}
+.worked-shape{fill:color-mix(in srgb,var(--brass) 8%,transparent);stroke:var(--ink);stroke-width:2.4}
+.worked-circle{fill:none;stroke:var(--line-2);stroke-width:1.2;stroke-dasharray:3 6}
+.worked-diagonal{stroke:var(--blue);stroke-width:2.4;stroke-dasharray:7 5}
+.worked-ak{stroke:var(--teal);stroke-width:3}
+.worked-kc{stroke:var(--amber);stroke-width:3}
+.worked-label{font-family:var(--font-display);font-style:italic;font-size:18px;fill:var(--ink);text-anchor:middle}
+.worked-card h3{font-size:1.35rem;margin-bottom:8px}
+.worked-card>p{font-size:14.5px;margin-bottom:14px}
+.worked-solution{margin-top:auto}
+.worked-solution summary{min-height:44px;font-size:14px;color:var(--brass)}
+.worked-solution p{font-size:14px;color:var(--muted)}
+.worked-solution .step-equation{font-size:1.05rem;margin:12px 0;padding:12px 14px}
+
+/* ---------- Proof: circle callout ---------- */
+.circle-callout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-block:clamp(36px,5vw,64px)}
+.callout-card{padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(135deg,color-mix(in srgb,var(--brass) 6%,var(--surface)),var(--surface) 58%);box-shadow:var(--shadow-sm)}
+.callout-card h2{font-size:clamp(1.8rem,2.8vw,2.5rem)}
+.callout-card p{font-size:15px}
+.callout-angles{display:grid;gap:8px;margin:16px 0}
+.callout-angles span{padding:12px 16px;border-radius:var(--radius-xs);background:var(--bg-2);border:1px solid var(--line);font-family:var(--font-mono);font-size:clamp(1rem,1.6vw,1.2rem);color:var(--ink)}
+.callout-card .chip{margin-top:8px}
+
+/* ---------- Playground: moved discovery notebook ---------- */
+.notebook-section{padding-block:clamp(50px,7vw,92px);border-top:1px solid var(--line)}
+.notebook-section .section-head{margin-bottom:26px}
+.notebook-grid .station-card>label:first-of-type{margin-top:18px}
+
+@media (max-width:1100px){.worked-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:960px){
+  .beyond-layout,.circle-callout,.worked-grid{grid-template-columns:minmax(0,1fr)}
+  .beyond-layout{gap:22px}
+}
+@media (max-width:600px){
+  .worked-figure svg{max-height:180px}
+  .beyond-key{font-size:10px;gap:5px 10px}
+  .callout-angles span{font-size:.95rem}
+}
+/* Keep the opening screen and its film card above the fold on laptops. */
+@media (min-width:961px) and (max-height:980px){
+  .arrival{padding-block:24px 12px;gap:clamp(24px,3.4vw,48px)}
+  .arrival .eyebrow{margin-bottom:12px}
+  .arrival h1{font-size:clamp(2.6rem,4.6vw,4.2rem);line-height:.96;margin-bottom:16px}
+  .arrival .lead{margin-bottom:16px;font-size:1rem;line-height:1.55;max-width:46ch}
+  .arrival-actions{gap:8px}
+  .arrival-actions .button{min-height:44px}
+  .hero-promise{margin-top:8px;font-size:12.5px;line-height:1.5}
+  .film-card{margin-top:12px;padding:6px 12px 6px 6px;gap:12px}
+  .film-thumb{width:96px}
+  .film-text strong{font-size:1rem}
+  .film-text>span:last-child{font-size:12px}
+  .film-text .small-label{font-size:10px}
+  .film-arrow{font-size:17px}
+}
+@media (min-width:961px) and (max-height:780px){
+  .arrival{padding-block:16px 10px}
+  .arrival h1{font-size:clamp(2.3rem,3.9vw,3.5rem)}
+  .film-thumb{width:84px}
+  .hero-promise{font-size:12px}
+}
+@media (min-width:961px) and (min-height:901px){
+  .film-card{margin-top:22px}
+}

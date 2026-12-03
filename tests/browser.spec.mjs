@@ -87,12 +87,47 @@ test('discover prediction, shared views, depth and exact examples',async({page})
   await page.locator('[data-lab-preset=rectangle]').click();await expect(page.locator('#diagonal-total')).toHaveText('25.000000 cm²');await expect(page.locator('#side-total')).toHaveText('25.000000 cm²');expect(errors).toEqual([]);
 });
 
-test('museum off-circle, undo, notebook persistence and five experiments',async({page})=>{
+test('museum off-circle challenge and the beyond-the-circle construction',async({page})=>{
+  const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/');await page.locator('#condition-unlock').check();await expect(page.locator('#condition-feedback')).toContainText('off the circle');await expect(page.locator('.proof-player')).toHaveCount(0);
+  await expect(page.locator('#beyond-result')).toContainText('Equality holds');
+  await page.locator('#beyond-off').click();await expect(page.locator('#beyond-note')).toContainText('off segment AC');await expect(page.locator('#beyond-result')).not.toContainText('Equality holds');
+  await page.locator('circle.beyond-d').focus();await page.keyboard.press('ArrowDown');await expect(page.locator('#beyond-note')).toContainText('off segment AC');
+  await page.locator('#beyond-reset').click();await expect(page.locator('#beyond-result')).toContainText('Equality holds');
+  const drag=await page.locator('circle.beyond-d').boundingBox();
+  await page.mouse.move(drag.x+drag.width/2,drag.y+drag.height/2);await page.mouse.down();await page.mouse.move(drag.x+drag.width/2+30,drag.y+drag.height/2-42,{steps:5});await page.mouse.up();
+  await expect(page.locator('#beyond-note')).toContainText('off segment AC');
+  await page.locator('#beyond-reset').click();await expect(page.locator('#beyond-result')).toContainText('Equality holds');
+  await page.locator('#condition-unlock').uncheck();await expect(page.locator('#condition-feedback')).toContainText('agree');
+  expect(errors).toEqual([]);
+});
+
+test('playground notebook persistence and five experiments',async({page})=>{
+  await page.goto('/playground');
   await page.locator('#experiment-prediction').fill('The off-circle totals differ.');await page.locator('#record-shape').click();await expect(page.locator('#notebook-body tr')).toHaveCount(1);await page.reload();await expect(page.locator('#notebook-body')).toContainText('The off-circle totals differ.');
   for(let i=0;i<5;i++){await page.locator('#experiment-stage').selectOption(String(i));await expect(page.locator('#experiment-prompt')).not.toBeEmpty();await page.locator('#experiment-replay').click();}
-  await expect(page.locator('#condition-unlock')).toBeChecked();await page.locator('#condition-unlock').uncheck();await expect(page.locator('#condition-feedback')).toContainText('agree');
   await page.locator('#clear-notebook').click();await expect(page.locator('#notebook-body tr')).toHaveCount(0);
+});
+
+test('home film card stays above the fold and offers Watch, Prove and Try',async({page})=>{
+  for(const [width,height] of [[1920,1080],[1920,950],[1536,864],[1440,900],[1366,768],[1280,800],[1280,720]]){
+    await page.setViewportSize({width,height});await page.goto('/');
+    const card=await page.locator('.film-card').boundingBox();
+    expect(card.y+card.height,`film card at ${width} × ${height}`).toBeLessThanOrEqual(height);
+    await expect(page.locator('.arrival-actions a')).toHaveCount(3);
+    await expect(page.locator('.arrival-actions a').nth(0)).toContainText('Watch');
+    await expect(page.locator('.arrival-actions a').nth(1)).toContainText('Prove');
+    await expect(page.locator('.arrival-actions a').nth(2)).toContainText('Try');
+  }
+});
+
+test('print preview keeps the memory card on one A4 page',async({page})=>{
+  await page.setViewportSize({width:794,height:1123});await page.goto('/cheatsheet');await page.emulateMedia({media:'print'});
+  const card=await page.locator('.mcard').boundingBox();
+  expect(card.height,`memory card height ${card.height}px`).toBeLessThanOrEqual(1123-2*34+2);
+  const pdf=await page.pdf({format:'A4',printBackground:true});
+  const pages=(pdf.toString('latin1').match(/\/Type\s*\/Page(?![s])/g)||[]).length;
+  expect(pages,`printed pages: ${pages}`).toBe(1);
 });
 
 test('proof stations, practice skills and the formula-hidden final',async({page})=>{

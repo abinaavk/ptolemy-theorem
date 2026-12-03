@@ -8,4 +8,20 @@
     <article class="station-card"><span class="small-label">Similarity · match the cutouts</span><h3>Same shape. <em>Different size.</em></h3><div class="station-figure"><svg id="similarity-svg" viewBox="0 0 420 340" role="img" aria-label="A movable 3–4–5 triangle and target 6–8–10 triangle"></svg></div><label>Rotate small triangle<input id="similarity-rotate" type="range" min="-180" max="180" value="60"></label><label>Scale factor · 100% = 1×<input id="similarity-scale" type="range" min="50" max="250" value="100"></label><label class="switch"><input id="similarity-flip" type="checkbox" checked> Flip the cutout</label><div class="button-row"><button class="chip" id="similarity-match">Show a match</button><button class="chip" id="similarity-reset">Reset cutouts</button></div><p id="similarity-result" class="readout-line" role="status"></p><p class="footnote">3 ↔ 6, 4 ↔ 8, 5 ↔ 10: every ratio is 2. Two equal angles (AA) are enough to guarantee this.</p></article>
   </div>
 </section>
-<section class="section-wrap proof-route"><header class="section-head"><span class="eyebrow"><b>02</b>The proof</span></header><div class="proof-intro"><span class="small-label">The chosen cut · K is not arbitrary</span><h3>Split one product <em>into two.</em></h3><p>Choose K on AC so ∠ABK = ∠DBC. The circle supplies the other matching angles. Similarity tells us what AK and KC mean; adding them recovers AC.</p><p class="footnote">△ABK ∼ △DBC (A ↔ D, B ↔ B, K ↔ C); △KBC ∼ △ABD (K ↔ A, B ↔ B, C ↔ D). Therefore AK·BD = AB·CD and KC·BD = AD·BC.</p></div>{{ proof_player(proof) }}</section>{% endblock %}
+<section class="section-wrap circle-callout" id="why-circle">
+  <div class="callout-card">
+    <span class="eyebrow"><b>02</b>Where did we need the circle?</span>
+    <h2>Two equal angles,<br><em>from one chord.</em></h2>
+    <p>Angles subtended by the same chord are equal. With all four vertices on the circle, the chord BC gives:</p>
+    <div class="callout-angles"><span>∠BAC = ∠BDC</span><span>∠BDA = ∠BCA</span></div>
+    <p class="footnote">The first pair matches △ABK with △DBC; the second matches △KBC with △ABD. Off the circle those equalities fail, and equality becomes an inequality.</p>
+    <a class="chip" href="/#beyond-circle">See what happens off the circle ↗</a>
+  </div>
+  <div class="callout-card">
+    <span class="eyebrow">Why that point K?</span>
+    <h2>Built to force<br><em>the first similarity.</em></h2>
+    <p>K is chosen on AC so that ∠ABK = ∠DBC. The circle then gives ∠BAK = ∠BDC, so two angles agree and △ABK ∼ △DBC.</p>
+    <p>The same choice gives BA/BD = BK/BC. Since ∠ABD = ∠KBC, SAS makes △ABD ∼ △KBC.</p>
+  </div>
+</section>
+<section class="section-wrap proof-route"><header class="section-head"><span class="eyebrow"><b>03</b>The proof</span></header><div class="proof-intro"><span class="small-label">The chosen cut · K is not arbitrary</span><h3>Split one product <em>into two.</em></h3><p>Choose K on AC so ∠ABK = ∠DBC. The circle supplies the other matching angles. Similarity tells us what AK and KC mean; adding them recovers AC.</p><p class="footnote">△ABK ∼ △DBC (A ↔ D, B ↔ B, K ↔ C); △KBC ∼ △ABD (K ↔ A, B ↔ B, C ↔ D). Therefore AK·BD = AB·CD and KC·BD = AD·BC.</p></div>{{ proof_player(proof) }}</section>{% endblock %}

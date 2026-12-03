@@ -1,6 +1,7 @@
-{% extends 'base.html' %}{% from 'macros.html' import figure %}{% block content %}
+{% extends 'base.html' %}{% from 'macros.html' import figure, section_head %}{% block extra_head %}<script type="module" src="/static/js/notebook.js"></script>{% endblock %}
+{% block content %}
 <section class="page-heading section-wrap"><span class="eyebrow"><i class="tiny-circle"></i>Explore · no wrong turns</span><h1>The circle is <em>yours.</em></h1><p>Drag. Rearrange. Follow the balance. Use Tab and arrow keys to move a point.</p></section>
-<section class="playground-layout section-wrap">
+<section id="sandbox-area" class="playground-layout section-wrap">
   <div class="playground-stage">{{ figure('sandbox', 'playground') }}</div>
   <aside class="tool-panel">
     <div class="tool-group">
@@ -19,4 +20,25 @@
     </div>
     <p class="footnote">Circle of radius 1. Products are computed before rounding.</p>
   </aside>
+</section>
+
+<section id="experiments" class="notebook-section section-wrap">
+  {{ section_head('02', 'Discovery notebook', 'Don’t take our word for it.', 'Collect evidence.', 'The notebook lives here now. Record shapes from the sandbox, compare the product totals, and keep the trials in this browser.') }}
+  <div class="station-grid notebook-grid">
+    <div class="station-card">
+      <ol class="experiment-list"><li>Record three different valid shapes.</li><li>Predict whether the totals agree, then record.</li><li>Investigate another shape before revealing the numbers.</li><li>Select each product to highlight its two segments.</li><li>Unlock every point, move one off the circle, then relock.</li></ol>
+      <label for="experiment-stage">Experiment</label><select id="experiment-stage"><option value="0">1 · Three shapes</option><option value="1">2 · Predict and record</option><option value="2">3 · Investigate first</option><option value="3">4 · Follow the products</option><option value="4">5 · Break the condition</option></select>
+      <p id="experiment-prompt" class="prompt-box"></p>
+      <div class="button-row"><button class="chip" id="experiment-replay">Replay / reset experiment</button><a class="chip" href="#sandbox-area">Return to the sandbox ↑</a></div>
+      <label for="experiment-prediction">Your prediction</label><input id="experiment-prediction" placeholder="I think the totals will…">
+      <button class="button secondary" id="record-shape">Record current shape</button><p id="record-feedback" class="status-line" role="status"></p>
+    </div>
+    <div class="station-card">
+      <span class="small-label">Highlight a product</span>
+      <div class="button-row"><button class="chip teal-chip" data-product="first">AB × CD</button><button class="chip amber-chip" data-product="second">AD × BC</button><button class="chip blue-chip" data-product="left">AC × BD</button></div>
+      <div class="notebook-scroll" tabindex="0" aria-label="Your recorded experiments table"><table class="notebook"><caption>Your recorded experiments · rounded readings</caption><thead><tr><th>Trial</th><th>Prediction</th><th>Diagonals</th><th>Side total</th><th>Condition</th></tr></thead><tbody id="notebook-body"></tbody></table></div>
+      <div class="button-row"><button class="chip" id="download-notebook">Download notebook</button><button class="chip" id="clear-notebook">Clear records</button></div>
+      <p class="footnote">Records stay in this browser. Anything saved on the old Discover page still appears here.</p>
+    </div>
+  </div>
 </section>{% endblock %}

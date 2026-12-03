@@ -2,7 +2,7 @@
 
 A Flask science-museum journey through Ptolemy’s theorem, for Ramanujan Day 2026, **“Prove It!” — G12-4**. Connect four pins, predict a relationship, test it in linked 2D and 3D views, then explain it through angles, similarity and the Rectangle Bridge.
 
-It includes Explorer, Understanding and Mathematician depth settings, a linked 2D/3D laboratory, five notebook experiments, an angle lens and triangle cutouts, the seven-step proof, the exact 25 cm template, six quick problems, eight reasoning checks, a formula-hidden final explanation and a narrated one-minute film. Each topic lives on exactly one page. Made by **Abinaav K** ([abinaavk.com](https://abinaavk.com)) and **Annamalai M** ([annamalai.techorigin.online](https://annamalai.techorigin.online)).
+It includes Explorer, Understanding and Mathematician depth settings, a linked 2D/3D laboratory, the beyond-the-circle construction, five notebook experiments on the Playground, an angle lens and triangle cutouts, the seven-step proof with a circle callout, three worked examples, the exact 25 cm template, six quick problems, eight reasoning checks, a formula-hidden final explanation and a narrated one-minute film. Each topic lives on exactly one page. Made by **Abinaav K** ([abinaavk.com](https://abinaavk.com)) and **Annamalai M** ([annamalai.techorigin.online](https://annamalai.techorigin.online)).
 
 **Observatory redesign.** One stylesheet now serves every page: a night-sky observatory theme (dark) and an astronomer’s-notebook theme (light), self-hosted Fraunces / Inter / JetBrains Mono, an animated astrolabe hero whose live products never separate, a sticky journey bar that tracks your section, and one colour meaning everywhere — **AB & CD teal, AD & BC amber, AC blue dashed, BD purple dashed**, equal angles as brass single arcs and rose double arcs. The film is a new one-minute, 1080p cut of the whole proof.
 
@@ -24,10 +24,10 @@ Open <http://127.0.0.1:9001>. The minimum installation is also `pip install flas
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Discover: animated astrolabe, film card, the laboratory (connect → predict → reveal, 2D/3D), discovery notebook and the off-circle challenge |
-| `/story` | Presenting route: live hero figure, the statement, Rectangle Bridge, the narrated film, familiar shapes, and chords → sine addition (links to `/proof` and `/#condition` rather than repeating them) |
-| `/playground` | Draggable SVG sandbox, all-point unlock, lengths, angles, presets, randomise and reset |
-| `/proof` | Two stations (angle lens, similar-triangle cutouts), then the seven-step proof; every step is in the HTML, so it reads without JavaScript and prints in full |
+| `/` | Discover: animated astrolabe, film card, Watch → Prove → Try, the laboratory (connect → predict → reveal, 2D/3D), the off-circle challenge and the Beyond-the-circle construction |
+| `/story` | Presenting route: live hero figure, the statement, Rectangle Bridge, the narrated film, familiar shapes, three worked examples with diagrams and hidden solutions, and chords → sine addition (links to `/proof` and `/#condition` rather than repeating them) |
+| `/playground` | Draggable SVG sandbox, all-point unlock, lengths, angles, presets, randomise and reset, plus the discovery notebook moved from Discover |
+| `/proof` | Two stations (angle lens, similar-triangle cutouts), a circle callout explaining why K was chosen, then the seven-step proof; every step is in the HTML, so it reads without JavaScript and prints in full |
 | `/quiz` | Practice: six quick problems with fresh numbers, eight reasoning checks, and the formula-hidden final challenge with its own figure |
 | `/cheatsheet` | A single A4 memory card with the statement, figure, proof and three memory hooks |
 
@@ -75,7 +75,9 @@ static/
   fonts/  (Fraunces, Inter, JetBrains Mono · woff2)
   js/app.js
   js/geometry.js
-  js/museum.js     (Discover: lab, 3D view, notebook, off-circle challenge)
+  js/museum.js     (Discover: lab, 3D view, off-circle challenge)
+  js/beyond.js     (Beyond the circle: K for △ABK ∼ △DBC, dragged off AC)
+  js/notebook.js   (Playground: discovery notebook, same saved-records key)
   js/stations.js   (angle lens, cutouts, chord and wave stations)
   js/practice.js   (reasoning checks and the final challenge)
   media/ptolemy-explainer.mp4
@@ -100,7 +102,7 @@ The vertices retain their identities and boundary order during constrained moves
 
 The second angle comparison **subtracts equal angles from ∠ABC**. That works regardless of the order of BK and BD, unlike assuming an interior angle can always be added. Similarity correspondences are exactly △ABK ∼ △DBC and △ABD ∼ △KBC. K lies strictly inside AC for every convex cyclic quadrilateral.
 
-The equality converse is stated for four distinct, noncollinear points in boundary order. Some collinear arrangements also satisfy equality, so the general inequality is not described as having only cyclic equality cases. The sine-addition construction proves the acute-angle case and explicitly names the usual extension to general angles.
+The equality converse is stated for four distinct, noncollinear points in boundary order. Some collinear arrangements also satisfy equality, so the general inequality is not described as having only cyclic equality cases. The Beyond-the-circle section constructs K so that △ABK is directly similar to △DBC; K lies on AC exactly when the four vertices are concyclic. Its diagram lets D leave the circle and shows K leaving AC with it. The sine-addition construction proves the acute-angle case and explicitly names the usual extension to general angles.
 
 The equilateral-triangle quiz uses cyclic order **A, B, P, C**; the common side length cancels to give PA = PB + PC.
 
@@ -113,7 +115,7 @@ python -m unittest discover -s tests -p 'test_*.py'
 node tests/geometry.test.mjs
 ```
 
-The seeded JavaScript test checks 10,000 cyclic identities, 10,000 off-circle inequalities, both similarity products, the angle correspondences, K inside AC, and the three shape presets. It is deterministic.
+The seeded JavaScript test checks 10,000 cyclic identities, 10,000 off-circle inequalities, both similarity products, the angle correspondences, K inside AC, the three shape presets, and the constructed K of the Beyond-the-circle section (on AC when cyclic, off it when D leaves the circle). It is deterministic.
 
 Optional browser and accessibility tests:
 
@@ -132,7 +134,7 @@ Presented by **Abinaav K** and **Annamalai M**.
 | Time | Speaker | Say / do |
 | --- | --- | --- |
 | 0:00–0:40 | Abinaav K | Open `/story`. “Drag any corner. The shape changes, but these two products stay equal.” Drag A slowly, then invite a judge to drag B. |
-| 0:40–1:15 | Annamalai M | Scroll to **The idea**. Define a cyclic quadrilateral and a diagonal. Point to the colours: blue AC and purple BD, teal AB & CD, amber AD & BC. “Diagonals together equal opposite sides, cross-paired.” |
+| 0:40–1:15 | Annamalai M | Scroll to **The idea**. Define a cyclic quadrilateral and a diagonal. Point to the colours: blue AC and purple BD, teal AB & CD, amber AD & BC. “Diagonals multiplied = opposite sides multiplied, then added.” |
 | 1:15–1:45 | Abinaav K | Open `/#condition`, switch on “Unlock D”, tap “Move D and compare”, drag D inward. “The gap opens: equality needs the circle.” Switch it off to restore equality. |
 | 1:45–2:15 | Annamalai M | Back on `/story`, **Something familiar**: square, then rectangle. “Both diagonals are d, so d² = a² + b². You already knew a special case.” |
 | 2:15–2:50 | Abinaav K | Open `/proof`, steps 1–3. “Copy ∠DBC at B; the ray meets AC at K. ∠BAK = ∠BDC: same arc BC.” |
@@ -148,6 +150,8 @@ Presented by **Abinaav K** and **Annamalai M**.
 The story page (`/story`) includes **The Rectangle Bridge**, a three-step area model. Teal and amber rectangles represent AB·CD and AD·BC. They reshape without changing area to share height BD; the similar-triangle proof identifies the widths as AK and KC. Joining those widths gives AC and makes the full area AC·BD. The model follows every drag and explicitly distinguishes this interpretation from a dissection of the original quadrilateral.
 
 An original **one-minute, 1920 × 1080, 30 fps H.264 MP4** sits below the model. It is narrated (ElevenLabs voice) over an original score, with on-screen explanations, English captions, a transcript, five chapter buttons (Balance · The cut · Similar triangles · Rectangle Bridge · Q.E.D.), playback speed and a download link. It walks through the full argument: the live balance, copying ∠DBC to find K, both AA similarities and their products, the Rectangle Bridge, the final addition and the Pythagoras special case. Native controls provide pause, seek, fullscreen and captions. Video plays only when requested. The pages, poster and captions are cached offline; the MP4 streams separately and can be downloaded for offline viewing. The service worker leaves byte-range video requests to the browser.
+
+On wide screens the Discover opening shrinks its type and spacing below 980 px of viewport height, so the film card stays on the first screen at 1920 × 1080 and at common laptop sizes. The page title includes “Ptolemy’s Theorem”, and every route has its own meta description.
 
 The playground adds exact angle entry (0.01°), coordinates, optional 5° snapping, 4/6/8 product decimals, Alt + arrow fine movement (0.1° on the circle), and undo/redo. Cyclic dragging clamps a vertex between its neighbours instead of changing vertex labels. Unlocking permits arbitrary labelled arrangements; relocking restores boundary order. Selecting a preset also relocks the points.
 
@@ -180,7 +184,7 @@ The renderer bundles its own fonts in `scripts/fonts/` (`PTOLEMY_FONT_DIR` overr
 
 - The 3D observatory uses an orthographic projection of one flat circle. Rotate, tilt, zoom and pan affect the view only; all lengths come from the original planar coordinates. Vertices can be moved in either view by pointer or arrow keys. Top view and camera reset are available.
 - The shared shape follows visitors between Discover, the playground and the proof through session storage. Depth settings and camera controls retain it. Only cyclic shapes are carried into the proof.
-- The laboratory withholds the product totals until a prediction. Notebook trials, predictions and reflection stay in local browser storage; no account or server database is involved. Download trials as JSON. Records can be cleared.
+- The laboratory withholds the product totals until a prediction. The discovery notebook now lives on `/playground`; trials and predictions stay in local browser storage under the same key, so records saved on the old Discover page still appear. No account or server database is involved. Download trials as JSON; records can be cleared.
 - The condition test unlocks D while retaining strict convexity, distinct points and boundary order. Restoring the circle preserves point identities. The general all-point playground remains available for broader inequality experiments.
 - Exact examples: the 3×4 cm rectangle has products 25 = 9 + 16 cm². The non-rectangular template has AB=7, BC=24, CD=20, DA=15, AC=25 and BD=20 cm.
 - AB/CD are teal; AD/BC amber; AC blue dashed; BD purple dashed. BK is neutral and K is the chosen point on AC. Equal-angle pairs use single/double arcs as well as written correspondences.
