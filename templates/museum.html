@@ -5,10 +5,14 @@
 
 <section class="arrival section-wrap">
   <div class="arrival-copy">
-    <span class="eyebrow"><i class="tiny-circle"></i>The geometry observatory</span>
-    <h1>Four points.<br>Six paths.<br><em>A hidden rule.</em></h1>
+    <div class="host">
+      <span class="host-plate"><img src="{{ url_for('static', filename='img/sv-logo.webp') }}" alt="Sandipani Vidyashram, mentored by SASTRA" width="1532" height="436" decoding="async"></span>
+      <span class="host-txt"><span><b>PROVE IT!</b> <span class="host-sep">·</span> Inter-Class Theorem-Proving Competition</span><small>National Mathematics Day · 22 December 2026</small></span>
+    </div>
+    <span class="eyebrow hero-eyebrow"><i class="tiny-circle"></i>Grade 12 entry <span class="sep">·</span> Theorem <b class="code">G12-4</b><span class="opt"> <span class="sep">·</span> Ptolemy’s theorem</span></span>
+    <h1>Four points.<br>Six paths.<br><em class="grad">A hidden rule.</em></h1>
     <p class="lead">A clock, a plate, a hula hoop: any four points on a circle obey the same hidden rule. Find it with your own hands.</p>
-    <div class="arrival-actions"><a class="button" href="#laboratory">Enter the observatory <span aria-hidden="true">↓</span></a><a class="button ghost arrival-skip" href="/proof">See why it works <span aria-hidden="true">↗</span></a></div>
+    <div class="arrival-actions"><a class="button with-icon" href="#laboratory">Enter the observatory <span class="btn-icon" aria-hidden="true">↓</span></a><a class="button ghost arrival-skip" href="/proof">See why it works <span aria-hidden="true">↗</span></a></div>
     <a class="film-card" href="/story#watch" aria-label="Watch the one-minute narrated film of the whole proof">
       <span class="film-thumb"><img src="{{ url_for('static', filename='media/ptolemy-poster.jpg') }}" alt="" width="1920" height="1080" loading="eager" decoding="async"><span class="film-play" aria-hidden="true">▶</span><span class="film-time">1:00</span></span>
       <span class="film-text"><span class="small-label">The film</span><strong>The whole proof in one minute</strong><span>1 min · narrated, with music and captions</span></span>
@@ -16,6 +20,7 @@
     </a>
   </div>
   <figure class="astrolabe" aria-label="Animated astrolabe: four points drift around a circle while the two products stay equal">
+    <div class="polar" aria-hidden="true"></div>
     <svg id="astrolabe" viewBox="-300 -300 600 600" aria-hidden="true">
       <defs><radialGradient id="astro-glow"><stop offset="0" stop-color="var(--brass)" stop-opacity=".16"/><stop offset=".7" stop-color="var(--brass)" stop-opacity=".03"/><stop offset="1" stop-color="var(--brass)" stop-opacity="0"/></radialGradient></defs>
       <circle r="296" fill="url(#astro-glow)"/>
@@ -32,6 +37,16 @@
     </figcaption>
   </figure>
 </section>
+
+<div class="band marquee" aria-hidden="true"><div class="marquee-track">{% for _ in range(2) %}
+  <span class="f"><span class="blue">AC</span>·<span class="purple">BD</span> = <span class="teal">AB·CD</span> + <span class="amber">AD·BC</span></span><i class="sep"></i>
+  <span class="f">rectangle&nbsp;→&nbsp;<span class="blue">d</span>² = <span class="teal">a</span>² + <span class="amber">b</span>²</span><i class="sep"></i>
+  <span class="f">equilateral △ABC, P on arc BC&nbsp;→&nbsp;PA = PB + PC</span><i class="sep"></i>
+  <span class="f">regular pentagon&nbsp;→&nbsp;d² = d + 1,&nbsp;d = φ</span><i class="sep"></i>
+  <span class="f">sin(α+β) = sin α cos β + cos α sin β</span><i class="sep"></i>
+  <span class="f">off the circle&nbsp;→&nbsp;<span class="blue">AC</span>·<span class="purple">BD</span> &lt; <span class="teal">AB·CD</span> + <span class="amber">AD·BC</span></span><i class="sep"></i>
+  <span class="f mono">c. 150 CE · Almagest · table of chords</span><i class="sep"></i>
+{% endfor %}</div></div>
 
 <section class="mission section-wrap" aria-label="Your mission">
   <div class="mission-card">

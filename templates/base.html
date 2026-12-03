@@ -14,8 +14,9 @@
 {% block extra_head %}{% endblock %}</head>
 <body data-page="{{ page }}">
 <a class="skip" href="#main">Skip to content</a>
+<div id="reading-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 <div class="credits-bar"><div class="credits-inner"><span class="credits-event">Ramanujan Day 2026 · G12-4</span><span class="credits-people"><a href="https://abinaavk.com" target="_blank" rel="noopener"><span class="who">Abinaav K</span> abinaavk.com</a><a href="https://annamalai.techorigin.online" target="_blank" rel="noopener"><span class="who">Annamalai M</span> annamalai.techorigin.online</a></span></div></div>
-<header class="topbar">
+<header class="topbar"><div class="topbar-pill">
   <a class="brand" href="/" aria-label="Ptolemy home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="b-ring" cx="16" cy="16" r="13"/><path class="b-quad" d="M8.4 5.9 27.6 12.6 21.2 27.6 4.2 19.7Z"/><path class="b-diag" d="M8.4 5.9 21.2 27.6 M27.6 12.6 4.2 19.7"/></svg><span>ptolemy<span class="brand-dot">.</span></span></a>
   <nav class="main-nav" id="main-nav" aria-label="Main navigation">
     <a href="/" {% if page=='museum' %}aria-current="page"{% endif %}>Discover</a>
@@ -29,14 +30,14 @@
     <button class="icon-button" id="theme-toggle" aria-label="Switch to light theme" title="Change colour theme">☼</button>
     <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
-  <div id="reading-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-</header>
+</div></header>
 <main id="main">{% block content %}{% endblock %}</main>
 <footer class="site-footer">
   <div class="footer-inner section-wrap">
     <div class="footer-lead">
       <a class="brand footer-brand" href="/">ptolemy<span class="brand-dot">.</span></a>
       <p>Four points on a circle. Two products. One quiet, two-thousand-year-old balance.</p>
+      <span class="host-plate footer-plate"><img src="{{ url_for('static', filename='img/sv-logo.webp') }}" alt="Sandipani Vidyashram, mentored by SASTRA" width="1532" height="436" loading="lazy" decoding="async"></span>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="/">Discover</a><a href="/story">Film &amp; story</a><a href="/playground">Playground</a><a href="/proof">Proof</a><a href="/quiz">Practice</a><a href="/cheatsheet">Memory card</a>

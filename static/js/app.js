@@ -1,6 +1,7 @@
 import {Diagram, products, onCircle, construction, distance,isStrictConvex} from './geometry.js';
 export const diagrams=new Map();document.querySelectorAll('.geometry').forEach(root=>diagrams.set(root.id,new Diagram(root)));
-const themeButton=document.querySelector('#theme-toggle');function themeLabel(){const dark=document.documentElement.dataset.theme==='dark';themeButton.setAttribute('aria-label',`Switch to ${dark?'light':'dark'} theme`);themeButton.textContent=dark?'☼':'☾';}themeLabel();themeButton.addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('ptolemy-theme',theme);}catch(e){}themeLabel();});
+const themeButton=document.querySelector('#theme-toggle');function themeLabel(){const dark=document.documentElement.dataset.theme==='dark';themeButton.setAttribute('aria-label',`Switch to ${dark?'light':'dark'} theme`);themeButton.textContent=dark?'☼':'☾';}themeLabel();themeButton.addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';const apply=()=>{document.documentElement.dataset.theme=theme;try{localStorage.setItem('ptolemy-theme',theme);}catch(e){}themeLabel();};
+  if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=themeButton.getBoundingClientRect();document.documentElement.style.setProperty('--vx',`${r.left+r.width/2}px`);document.documentElement.style.setProperty('--vy',`${r.top+r.height/2}px`);document.startViewTransition(apply);}else apply();});
 let scrollFrame=0;function readingProgress(){const max=document.documentElement.scrollHeight-innerHeight;const percent=max>0?Math.min(100,scrollY/max*100):100;const p=document.querySelector('#reading-progress');p.style.width=`${percent}%`;p.setAttribute('aria-valuenow',Math.round(percent));scrollFrame=0;}addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(readingProgress);},{passive:true});addEventListener('resize',readingProgress);readingProgress();
 document.querySelectorAll('.unlock-d,.unlock-all').forEach(input=>input.addEventListener('change',()=>diagrams.get(input.dataset.target).setUnlocked(input.classList.contains('unlock-all'),input.checked)));
 document.querySelectorAll('[data-display]').forEach(input=>input.addEventListener('change',()=>{const d=diagrams.get('sandbox');d.visible[input.dataset.display]=input.checked;d.render();}));
@@ -115,6 +116,9 @@ const video=document.querySelector('#explainer-video');
 if(video){
   document.querySelectorAll('[data-video-time]').forEach(button=>button.addEventListener('click',()=>{video.currentTime=Number(button.dataset.videoTime);video.play().catch(()=>{});}));
   document.querySelector('#video-speed').addEventListener('change',e=>video.playbackRate=Number(e.target.value));
+  const chapterButtons=[...document.querySelectorAll('.chapters [data-video-time]')];
+  const markChapter=()=>{let on=0;chapterButtons.forEach((b,i)=>{if(video.currentTime+0.05>=Number(b.dataset.videoTime))on=i;});chapterButtons.forEach((b,i)=>{b.classList.toggle('on',i===on);if(i===on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});};
+  if(chapterButtons.length){video.addEventListener('timeupdate',markChapter);video.addEventListener('seeked',markChapter);markChapter();}
 }
 // Motion is optional. Section reveals only run once and never hide content from AT.
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');

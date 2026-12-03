@@ -849,3 +849,113 @@ details.tool-block{padding-block:4px}
 .mcard-qr-text>span:last-child{font-family:var(--font-body);font-size:12px;color:var(--muted);letter-spacing:0}
 @media (max-width:600px){.mcard-foot{flex-direction:column;align-items:flex-start}}
 @media print{.mcard-qr{padding:3px 10px 3px 3px}.mcard-qr-code{width:66px;height:66px}.mcard-foot{margin-top:8px;padding-top:6px}}
+
+/* ==========================================================================
+   Design layer, after ramanujan.astle.store: floating pill nav, scroll line,
+   competition plate, polar grid, gradient headline, formula ticker,
+   section rules, scroll-driven heading reveal, film chapter list.
+   Palette and fonts stay Ptolemy's own.
+   ========================================================================== */
+:root{--header-h:76px}
+.topbar{display:block;height:auto;padding:10px clamp(12px,2.4vw,32px) 0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;pointer-events:none}
+.topbar-pill{pointer-events:auto;position:relative;display:flex;align-items:center;gap:24px;height:60px;max-width:1240px;margin:0 auto;padding:0 8px 0 20px;border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 74%,transparent);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--shadow-sm)}
+.topbar .brand{font-size:23px}.topbar .brand svg{width:26px;height:26px}
+.topbar .main-nav a{min-height:38px}
+.topbar .main-nav a[aria-current]{background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line-2)}
+.topbar .icon-button{width:42px;height:42px}
+#reading-progress{position:fixed;top:0;left:0;bottom:auto;height:2px;z-index:60;pointer-events:none;background:linear-gradient(90deg,var(--teal),var(--brass),var(--amber));box-shadow:0 0 12px color-mix(in srgb,var(--brass) 55%,transparent)}
+
+/* theme switch: circular reveal from the toggle */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:theme-reveal .7s cubic-bezier(.65,0,.35,1)}
+@keyframes theme-reveal{from{clip-path:circle(0 at var(--vx,95%) var(--vy,4%))}to{clip-path:circle(150vmax at var(--vx,95%) var(--vy,4%))}}
+
+/* competition plate (host school) */
+.host{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.host-plate{display:inline-block;flex:none;line-height:0;padding:4px 8px;border-radius:9px;background:#fff;border:1px solid rgba(0,0,0,.06);box-shadow:0 10px 30px -14px rgba(0,0,0,.5)}
+.host-plate img{display:block;width:auto;height:30px}
+.host-txt{display:grid;font-size:.84rem;line-height:1.38;color:var(--ink);letter-spacing:-.005em}
+.host-txt b{font-weight:700;letter-spacing:.03em;color:var(--brass)}
+.host-sep,.hero-eyebrow .sep{color:var(--subtle)}
+.host-txt small{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--subtle)}
+.hero-eyebrow{flex-wrap:wrap;row-gap:6px;gap:8px}
+.hero-eyebrow .tiny-circle{margin-right:4px}
+.footer-plate{margin-top:18px}.footer-plate img{height:40px}
+
+/* hero: polar grid behind the astrolabe, bigger headline, gradient last line */
+.museum{overflow-x:clip}
+.arrival{position:relative;padding-top:clamp(36px,4.5vw,64px)}
+.astrolabe{isolation:isolate}
+.astrolabe>svg,.astrolabe>figcaption{position:relative;z-index:1}
+.polar{position:absolute;left:50%;top:0;z-index:0;width:min(1600px,250%);aspect-ratio:1;margin-top:min(50%,280px);translate:-50% -50%;pointer-events:none;--cell:62px;
+  background:repeating-radial-gradient(circle at 50% 50%,var(--line) 0 1px,transparent 1.5px var(--cell)),
+             repeating-conic-gradient(from 0deg at 50% 50%,var(--line) 0 .18deg,transparent .18deg 15deg);
+  -webkit-mask:radial-gradient(closest-side,#000 22%,transparent 100%);mask:radial-gradient(closest-side,#000 22%,transparent 100%)}
+.arrival h1{font-size:clamp(3.2rem,6.6vw,6.6rem);line-height:.98;letter-spacing:-.04em;margin-bottom:24px}
+em.grad{background:linear-gradient(100deg,var(--teal) 0%,var(--brass) 50%,var(--amber) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-right:.14em;margin-right:-.08em;padding-bottom:.08em}
+.button.with-icon{gap:14px;padding:0 7px 0 22px;box-shadow:0 14px 34px -14px color-mix(in srgb,var(--brass) 90%,transparent)}
+.btn-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--on-brass) 14%,transparent);transition:transform .3s var(--ease-out)}
+.button.with-icon:hover .btn-icon{transform:translateY(3px)}
+
+/* formula ticker */
+.band{margin:clamp(8px,2vw,24px) 0 clamp(28px,4vw,48px);padding:16px 0;border-block:1px solid var(--line);background:color-mix(in srgb,var(--surface) 55%,transparent)}
+.marquee{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;align-items:center;gap:48px;padding-right:48px;width:max-content;white-space:nowrap;font-family:var(--font-display);font-size:1.18rem;color:var(--ink-2);animation:marquee 70s linear infinite}
+.marquee-track .mono{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--subtle)}
+.marquee-track .sep{flex:none;width:6px;height:6px;border-radius:50%;background:var(--brass);box-shadow:0 0 10px color-mix(in srgb,var(--brass) 60%,transparent)}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* journey checkpoints: a second floating pill under the nav */
+.journey{padding:6px 0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-block:0}
+.journey-inner{width:min(1240px,calc(100% - 32px));padding:4px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 74%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:var(--shadow-sm)}
+.journey a{min-height:38px}
+
+/* section labels run into a hairline */
+.section-head .eyebrow{display:flex;width:100%}
+.section-head .eyebrow:after{content:'';flex:1;min-width:24px;height:1px;background:linear-gradient(90deg,var(--line-2),transparent 85%)}
+
+/* headings rise out of a blur as they scroll in (where supported) */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .section-head h2,.page-heading h1,.finish h2,.reflection h2,.cinema-heading h2{animation:rise-in linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
+  }
+}
+@keyframes rise-in{from{opacity:0;transform:translateY(34px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* film: chapter list beside the video */
+.cinema-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.chapters{position:sticky;top:calc(var(--header-h) + 20px);padding:18px 8px 8px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-sm)}
+.chapters>.small-label{padding:0 14px 10px}
+.chapters ol{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.chapters button{display:grid;grid-template-columns:52px 1fr;gap:8px;width:100%;padding:12px;text-align:left;border:1px solid transparent;border-radius:var(--radius-sm);background:transparent;color:var(--ink-2);transition:background .2s,border-color .2s,color .2s}
+.chapters button:hover,.chapters button.on{background:var(--surface-3);border-color:var(--line-2);color:var(--ink)}
+.chapters .t{padding-top:4px;font-family:var(--font-mono);font-size:12.5px;color:var(--brass);font-variant-numeric:tabular-nums}
+.chapters strong{display:block;font-family:var(--font-display);font-weight:400;font-size:1.15rem;line-height:1.25}
+.chapters small{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--muted)}
+.chapters button.on strong{color:var(--brass)}
+.video-tools{justify-content:flex-end}
+
+@media (max-width:960px){
+  :root{--header-h:70px}
+  .topbar{padding:8px 10px 0}
+  .topbar-pill{gap:10px;height:56px;padding:0 6px 0 16px}
+  .topbar .main-nav{top:calc(100% + 8px);border:1px solid var(--line);border-radius:24px;padding:10px}
+  .cinema-body{grid-template-columns:minmax(0,1fr)}
+  .chapters{position:static}
+  .chapters small{display:none}
+  .chapters button{padding:9px 12px}
+}
+@media (max-width:600px){
+  .arrival h1{font-size:clamp(2.8rem,13vw,3.8rem)}
+  .host{gap:10px;margin-bottom:16px}
+  .host-plate img{height:24px}
+  .host-txt{font-size:.74rem}
+  .host-txt small{display:none}
+  .hero-eyebrow .opt{display:none}
+  .marquee-track{font-size:1rem;gap:34px;padding-right:34px}
+  .band{padding:12px 0}
+}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+@media print{.band,.polar,#reading-progress,.chapters{display:none!important}}
