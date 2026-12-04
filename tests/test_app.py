@@ -9,7 +9,7 @@ class SiteTest(unittest.TestCase):
     def test_story_and_supporting_pages(self):
         expected = {'/': b'Four points.', '/story': b'hero-diagram', '/playground': b'sandbox',
                     '/proof': b'A proof you can', '/quiz': b'id="questions"',
-                    '/cheatsheet': b'Split. Match. Add.'}
+                    '/cheatsheet': b'Cross. Pair. Add.'}
         for path, content in expected.items():
             with self.subTest(path=path):
                 response = self.client.get(path)

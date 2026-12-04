@@ -210,6 +210,8 @@ equality badges align with the numeric readings in a separate grid row.
 The page now closes with a large biography heading, a circular historical portrait and a four-part timeline, followed by four illustrated cards about the Almagest, Geography, Harmonics and Optics. Source links and the public-domain portrait credit appear on the page. The engraving is explicitly described as a later artist’s impression. The original card illustrations are conceptual, rather than reproductions of historical artefacts. These sections support both themes, reduced motion and offline use.
 
 
-### Redesigned memory card
+### Visual memory card
 
-Open `/cheatsheet` for the field-note handout: one identity, three precise vector diagrams, a “Split. Match. Add.” proof, a worked rectangle example and a conditions checklist. Choose **Print / save PDF** for a single A4 page. The card supports both themes, narrow screens and offline reading.
+The memory card at `/cheatsheet` is a forest-green and cream keepsake. One large cyclic diagram sits beside a colour-matched identity. “Cross. Pair. Add.” is the three-word reminder; a proportionally drawn 7–24 cm rectangle gives a 25 cm diagonal. A compact similarity-proof reminder links to the full proof. The card retains the presenters, event details and working website QR code.
+
+The card uses local fonts and SVG geometry, remains readable without JavaScript, works offline and adapts to narrow phones. Print / save PDF exports a complete single-page A4 layout with dedicated print colours and spacing.
