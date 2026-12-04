@@ -212,6 +212,6 @@ The page now closes with a large biography heading, a circular historical portra
 
 ### Visual memory card
 
-The memory card at `/cheatsheet` is a forest-green and cream keepsake. One large cyclic diagram sits beside a colour-matched identity. “Cross. Pair. Add.” is the three-word reminder; a proportionally drawn 7–24 cm rectangle gives a 25 cm diagonal. A compact similarity-proof reminder links to the full proof. The card retains the presenters, event details and working website QR code.
+The memory card at `/cheatsheet` uses a white-and-cobalt layout built around a visual equation. Three identical cyclic quadrilaterals isolate the diagonals, the first opposite pair and the second opposite pair, with their products directly below. The caption “One cross. Two pairs. Perfect balance.” reinforces the picture. An exactly proportional 7–24 cm rectangle gives a 25 cm diagonal, while a K construction and two similarity equations explain the proof. The presenters, event details and website QR remain.
 
 The card uses local fonts and SVG geometry, remains readable without JavaScript, works offline and adapts to narrow phones. Print / save PDF exports a complete single-page A4 layout with dedicated print colours and spacing.
