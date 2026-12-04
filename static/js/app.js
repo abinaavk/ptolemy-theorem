@@ -131,7 +131,7 @@ const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 let motionPaused=motionPreference.matches;
 function setMotion(){document.documentElement.classList.toggle('motion-paused',motionPaused);if(motionPaused){diagrams.forEach(d=>d.cancelAnimation());document.querySelectorAll('.reveal-pending').forEach(e=>e.classList.remove('reveal-pending'));}}
 motionPreference.addEventListener('change',e=>{motionPaused=e.matches;setMotion();});setMotion();
-if(!motionPaused&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('reveal-pending');observer.unobserve(entry.target);}}),{threshold:.06});document.querySelectorAll('.story-section,.wide-heading,.cinema-heading,.finish-cards a').forEach(e=>{e.classList.add('reveal-pending');observer.observe(e);});}
+if(!motionPaused&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('reveal-pending');observer.unobserve(entry.target);}}),{threshold:.06});document.querySelectorAll('.story-section,.wide-heading,.cinema-heading,.finish-cards a,.historian,.ptolemy-legacy h2,.legacy-card').forEach(e=>{e.classList.add('reveal-pending');observer.observe(e);});}
 
 // A single saved planar model follows the learner between laboratory and proof.
 const shared=[...diagrams.values()].filter(d=>d.root.dataset.shared==='true'||['sandbox','proof-diagram'].includes(d.root.id));

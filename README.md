@@ -204,3 +204,7 @@ stays within the figure, including at the maximum scale.
 
 Discover's notebook and condition headings match checkpoints 03 and 04. Geometry
 equality badges align with the numeric readings in a separate grid row.
+
+### Film & Story: Ptolemy’s life and legacy
+
+The page now closes with a large biography heading, a circular historical portrait and a four-part timeline, followed by four illustrated cards about the Almagest, Geography, Harmonics and Optics. Source links and the public-domain portrait credit appear on the page. The engraving is explicitly described as a later artist’s impression. The original card illustrations are conceptual, rather than reproductions of historical artefacts. These sections support both themes, reduced motion and offline use.

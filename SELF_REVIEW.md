@@ -55,3 +55,12 @@ Ramanujan Day 2026 · “Prove It!” · G12-4 — Abinaav K & Annamalai M.
   numerical geometry checks pass. No geometry formula was changed.
 - Visual review used Chromium screenshots. Physical devices and other browser
   engines were not tested.
+
+## Film & Story closing sections — 4 December 2026
+
+- Implemented both supplied visual references as Ptolemy-specific sections at the end of `/story`: portrait and timeline, then four illustrated legacy cards.
+- Historical reading: University of St Andrews MacTutor biography, Museo Galileo, Oxford History of Science Museum and James Evans’s Oxford chapter on Ptolemy. Dates of personal events are not invented. The Earth-centred model is presented as historical.
+- Portrait: Theodor de Bry’s later interpretation, public-domain/CC0 reproduction from https://commons.wikimedia.org/wiki/File:Ptol.jpg. Original JPEG is embedded without modification in a local SVG image container, so no third-party image request is required. Four decorative SVG illustrations are original code assets in the template.
+- Passed six relevant existing browser scenarios: accessibility and layout for six routes in dark/light themes at desktop/360 px; story keyboard and presets; film seeking/speed and Rectangle Bridge; normal-motion reveals; offline navigation. Four Flask tests also pass.
+- Additional direct browser checks pass at 320, 360, 600, 960 and 1440 px in both themes: no page or section overflow, four timeline entries and cards, local portrait loading, normal-motion reveals and offline portrait loading. Desktop and mobile screenshots inspected.
+- Preserved the published automatic demonstrations and earlier layout fixes. Only historical sections, scoped styles, reveal targets, offline cache and documentation changed. Physical-device testing was not performed.
