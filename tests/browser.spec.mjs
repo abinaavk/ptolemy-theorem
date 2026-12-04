@@ -72,16 +72,16 @@ test('motion stays on: reveals content and morphs presets',async({page})=>{
   await expect(page.locator('#motion-toggle')).toHaveCount(0);
 });
 
-test('discover prediction, shared views, depth and exact examples',async({page})=>{
+test('discover prediction, shared views and exact examples',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');
   await expect(page.locator('#product-reveal')).toBeHidden();await expect(page.locator('#lengths-panel')).toBeHidden();
   await page.locator('#reveal-products').click();await expect(page.locator('#prediction-feedback')).toContainText('Choose a prediction');
   await page.locator('[data-connect=A]').click();await page.locator('[data-connect=C]').click();await expect(page.locator('#connect-feedback')).toContainText('diagonal');
-  await page.locator('#prediction-choice').selectOption('products');await page.locator('#reveal-products').click();await expect(page.locator('#product-reveal')).toBeVisible();
+  await page.locator('#prediction-choice').selectOption('products');await page.locator('#reveal-products').click();await expect(page.locator('#discovery-result')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('#product-reveal')).toBeVisible();
   await page.locator('[data-lab-preset=template25]').click();await expect(page.locator('#diagonal-total')).toHaveText('500.000000 cm²');await expect(page.locator('[data-segment=BD]')).toContainText('20.0000 cm');
   const total=await page.locator('#diagonal-total').textContent();await page.locator('#view-3d').click();await page.locator('#camera-yaw').fill('50');await page.locator('#camera-tilt').fill('65');await expect(page.locator('#diagonal-total')).toHaveText(total);
   await page.locator('[data-space-point=A]').focus();await page.keyboard.press('ArrowRight');await expect(page.locator('#diagonal-total')).not.toHaveText(total);
-  const changed=await page.locator('#diagonal-total').textContent();await page.locator('#learning-mode').selectOption('mathematician');await expect(page.locator('#diagonal-total')).toHaveText(changed);
+  await expect(page.locator('#learning-mode')).toHaveCount(0);await expect(page.locator('.mission-steps li')).toHaveCount(4);
   await expect(page.locator('.object-card')).toHaveCount(0);
   await page.locator('#view-2d').click();
   await page.locator('[data-lab-preset=rectangle]').click();await expect(page.locator('#diagonal-total')).toHaveText('25.000000 cm²');await expect(page.locator('#side-total')).toHaveText('25.000000 cm²');expect(errors).toEqual([]);
@@ -89,7 +89,7 @@ test('discover prediction, shared views, depth and exact examples',async({page})
 
 test('museum off-circle, undo, notebook persistence and five experiments',async({page})=>{
   await page.goto('/');await page.locator('#condition-unlock').check();await expect(page.locator('#condition-feedback')).toContainText('off the circle');await expect(page.locator('.proof-player')).toHaveCount(0);
-  await page.locator('#experiment-prediction').fill('The off-circle totals differ.');await page.locator('#record-shape').click();await expect(page.locator('#notebook-body tr')).toHaveCount(1);await page.reload();await expect(page.locator('#notebook-body')).toContainText('The off-circle totals differ.');
+  await page.locator('#experiment-verdict').selectOption('different');await page.locator('#experiment-prediction').fill('The off-circle totals differ.');await page.locator('#record-shape').click();await expect(page.locator('#result-title')).toHaveText('Correct!');await page.keyboard.press('Escape');await expect(page.locator('#notebook-body tr')).toHaveCount(1);await page.reload();await expect(page.locator('#notebook-body')).toContainText('The off-circle totals differ.');
   for(let i=0;i<5;i++){await page.locator('#experiment-stage').selectOption(String(i));await expect(page.locator('#experiment-prompt')).not.toBeEmpty();await page.locator('#experiment-replay').click();}
   await expect(page.locator('#condition-unlock')).toBeChecked();await page.locator('#condition-unlock').uncheck();await expect(page.locator('#condition-feedback')).toContainText('agree');
   await page.locator('#clear-notebook').click();await expect(page.locator('#notebook-body tr')).toHaveCount(0);
@@ -161,4 +161,27 @@ test('automatic bridge, familiar shapes, chords and wave cycle and pause',async(
   await page.locator('#familiar').scrollIntoViewIfNeeded();await page.clock.runFor(300);
   await page.locator('#familiar').screenshot({path:testInfo.outputPath('automatic-shapes.png')});
   const offscreen=await page.locator('#chord-angle').inputValue();await page.clock.runFor(1000);await expect(page.locator('#chord-angle')).toHaveValue(offscreen);
+});
+
+
+test('Discover results grade all predictions, keep keyboard focus and save trial evidence',async({page})=>{
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');
+  for(const [choice,verdict] of [['same','incorrect'],['sides','incorrect'],['products','correct']]){
+    await page.locator('#prediction-choice').selectOption(choice);await page.locator('#reveal-products').click();
+    await expect(page.locator('#discovery-result')).toHaveAttribute('data-verdict',verdict);
+    await expect(page.locator('#result-title')).toContainText(verdict==='correct'?'Correct!':'Not quite');
+    await expect(page.locator('#result-left')).not.toBeEmpty();
+    await page.keyboard.press('Tab');expect(await page.evaluate(()=>document.activeElement.closest('dialog')?.id)).toBe('discovery-result');
+    await page.keyboard.press('Escape');await expect(page.locator('#reveal-products')).toBeFocused();
+  }
+  await page.locator('#record-shape').click();await expect(page.locator('#record-feedback')).toContainText('First choose');await expect(page.locator('#notebook-body tr')).toHaveCount(0);
+  for(const [offCircle,choice,verdict] of [[false,'equal','correct'],[false,'different','incorrect'],[true,'equal','incorrect'],[true,'different','correct']]){
+    await page.locator('#condition-unlock').setChecked(offCircle);await page.locator('#experiment-verdict').selectOption(choice);
+    await page.locator('#record-shape').click();await expect(page.locator('#discovery-result')).toHaveAttribute('data-verdict',verdict);
+    await expect(page.locator('#result-relation')).toHaveText(offCircle?'<':'=');
+    await expect(page.locator('#result-condition')).toContainText(offCircle?'off the circle':'one circle');
+    const modal=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(modal.violations).toEqual([]);
+    await page.locator('#result-next').click();await expect(page.locator('#discovery-result')).not.toBeVisible();
+  }
+  await expect(page.locator('#notebook-body tr')).toHaveCount(4);await page.reload();await expect(page.locator('#notebook-body tr')).toHaveCount(4);expect(errors).toEqual([]);
 });

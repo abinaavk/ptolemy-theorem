@@ -1,4 +1,4 @@
-const VERSION='ptolemy-v21-picture-equation';
+const VERSION='ptolemy-v23-discovery-feedback';
 const SHELL=['/','/story','/playground','/proof','/quiz','/cheatsheet','/static/css/style.css','/static/css/memory.css','/static/fonts/Fraunces.woff2','/static/fonts/Fraunces-Italic.woff2','/static/fonts/Inter.woff2','/static/fonts/JetBrainsMono.woff2','/static/js/museum.js','/static/js/stations.js','/static/js/practice.js','/static/js/auto-motion.js','/static/js/app.js','/static/js/geometry.js','/static/favicon.svg','/static/img/sandipani-vidyalaya.webp','/static/img/ptolemy-portrait.svg','/static/media/ptolemy-poster.jpg','/static/media/ptolemy-en.vtt'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('ptolemy-')&&key!==VERSION).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

@@ -51,7 +51,7 @@
 <section class="mission section-wrap" aria-label="Your mission">
   <div class="mission-card">
     <div class="mission-quote"><span class="small-label">Your mission</span><p>“If we measure the six straight paths between four pins, could their lengths hide a rule?”</p><ol class="mission-steps"><li>Connect</li><li>Predict</li><li>Test</li><li>Explain</li></ol></div>
-    <div class="mode-picker"><label for="learning-mode">Choose your depth</label><select id="learning-mode"><option value="explorer">Explorer · discover by doing</option><option value="understanding">Understanding · find the reason</option><option value="mathematician">Mathematician · go deeper</option></select><p id="mode-copy">Build the shape, make a guess, then compare the totals.</p></div>
+
   </div>
   <details class="glossary"><summary>Words you can explore · glossary</summary><dl><div><dt>Quadrilateral</dt><dd>A closed shape with four straight sides.</dd></div><div><dt>Cyclic</dt><dd>All four corners lie on the same circle.</dd></div><div><dt>Chord</dt><dd>A straight connection between circle points, such as AB. The curved rim is an arc.</dd></div><div><dt>Opposite sides</dt><dd>No shared corner: AB with CD, and AD with BC.</dd></div><div><dt>Diagonal</dt><dd>A connection between opposite corners: AC or BD. It need not go through the centre.</dd></div><div><dt>Product</dt><dd>Two lengths multiplied; picture a rectangle’s area.</dd></div><div><dt>Similar triangles</dt><dd>The same shape, possibly rotated, reflected or resized.</dd></div></dl></details>
 </section>
@@ -72,25 +72,27 @@
       <div id="build" class="tool-block"><span class="tool-num">Step 1</span><h3>Connect the pins</h3><p>Choose two endpoints. Neighbours make a side; opposite corners make a diagonal.</p><div class="pin-buttons" role="group" aria-label="Connect endpoints">{% for letter in 'ABCD' %}<button class="chip pin" data-connect="{{ letter }}" aria-pressed="false">{{ letter }}</button>{% endfor %}</div><p id="connect-feedback" class="status-line" role="status">Select your first pin.</p><div class="button-row"><button class="chip" id="build-sides">Connect sides</button><button class="chip" id="build-diagonals">Connect diagonals</button><button class="chip" id="clear-paths">Clear paths</button></div><div class="switch-row"><label class="switch"><input id="show-sides" type="checkbox" checked> Show sides</label><label class="switch"><input id="show-diagonals" type="checkbox" checked> Show diagonals</label></div></div>
       <fieldset class="tool-block"><legend>Choose a valid shape</legend><div class="button-row">{% for key,label in [('square','Square'),('rectangle','3 × 4 rectangle'),('irregular','Irregular'),('template25','25 cm template')] %}<button class="chip" data-lab-preset="{{ key }}">{{ label }}</button>{% endfor %}</div><p class="footnote">The rectangle has 5 cm diagonals. Its three product areas are 25, 9 and 16 cm².</p></fieldset>
       <div class="lengths-panel tool-block" id="lengths-panel" hidden><h3>Six straight distances</h3><p class="footnote">Select a row to isolate that segment.</p><div id="length-rows"></div></div>
-      <div id="prediction" class="tool-block prediction-block"><span class="tool-num">Step 2</span><h3>Predict before you reveal</h3><label for="prediction-choice">What might stay true as pins move?</label><select id="prediction-choice"><option value="">Make a prediction…</option><option value="same">The two diagonals are equal</option><option value="products">The diagonal product equals the two opposite-side products added</option><option value="sides">The perimeter never changes</option></select><button class="button" id="reveal-products">Test my prediction →</button><p id="prediction-feedback" class="status-line" role="status"></p></div>
-      <p class="mode-detail depth-note" data-depth="mathematician">Assumptions: distinct convex vertices in boundary order, all on one circle. Numerical comparisons use unrounded coordinates; displayed lengths are rounded.</p>
+      <div id="prediction" class="tool-block prediction-block"><span class="tool-num">Step 2</span><h3>Predict before you reveal</h3><label for="prediction-choice">With all four pins on one circle, which rule always holds?</label><select id="prediction-choice"><option value="">Make a prediction…</option><option value="same">The two diagonals are equal</option><option value="products">The diagonal product equals the two opposite-side products added</option><option value="sides">The perimeter never changes</option></select><button class="button" id="reveal-products">Test my prediction →</button><p id="prediction-feedback" class="status-line" role="status"></p></div>
+      <p class="depth-note">Assumptions: distinct convex vertices in boundary order, all on one circle. Numerical comparisons use unrounded coordinates; displayed lengths are rounded.</p>
     </aside>
   </div>
 </section>
 
 <section id="experiments" class="museum-section section-wrap">
-  {{ section_head('03', 'Discovery notebook', 'Don’t take our word for it.', 'Collect evidence.') }}
+  {{ section_head('03', 'Test your prediction', 'Move a pin.', 'Check the pattern.') }}
+  <p class="section-lead">Choose an experiment, change the shape in the laboratory, then predict whether its two product totals agree. Record it to see your result and save the measurements.</p>
   <div class="station-grid notebook-grid">
     <div class="station-card notebook-controls">
       <ol class="experiment-list"><li>Record three different valid shapes.</li><li>Predict whether the totals agree, then reveal.</li><li>Hide the formula and investigate another shape.</li><li>Follow each product using the laboratory’s segment readings.</li><li>Unlock D, compare, then restore the circle.</li></ol>
       <div class="notebook-field"><label for="experiment-stage">Experiment</label><select id="experiment-stage"><option value="0">1 · Three shapes</option><option value="1">2 · Predict and reveal</option><option value="2">3 · Formula hidden</option><option value="3">4 · Follow the products</option><option value="4">5 · Break the condition</option></select></div>
       <p id="experiment-prompt" class="prompt-box"></p>
       <div class="button-row"><button class="chip" id="experiment-replay">Replay / reset experiment</button><a class="chip" href="#laboratory">Return to laboratory ↑</a></div>
-      <div class="notebook-field"><label for="experiment-prediction">Your prediction</label><input id="experiment-prediction" placeholder="I think the totals will…"></div>
-      <button class="button secondary" id="record-shape">Record current shape</button><p id="record-feedback" class="status-line" role="status"></p>
+      <div class="notebook-field"><label for="experiment-verdict">For the current shape, I predict…</label><select id="experiment-verdict" aria-describedby="experiment-choice-help"><option value="">Choose your prediction…</option><option value="equal">The two product totals agree</option><option value="different">The two product totals differ</option></select><p id="experiment-choice-help" class="footnote">On the circle or off it? Check the shape before choosing.</p></div>
+      <div class="notebook-field"><label for="experiment-prediction">Why? <span class="footnote">(optional)</span></label><input id="experiment-prediction" maxlength="500" placeholder="I think this because…"></div>
+      <button class="button secondary" id="record-shape">Check &amp; record prediction</button><p id="record-feedback" class="status-line" role="status"></p>
     </div>
     <div class="station-card">
-      <div class="notebook-scroll" tabindex="0" role="region" aria-label="Your recorded experiments table"><table class="notebook"><caption>Your recorded experiments · rounded readings</caption><thead><tr><th>Trial</th><th>Prediction</th><th>Diagonals</th><th>Side total</th><th>Condition</th></tr></thead><tbody id="notebook-body"></tbody></table></div>
+      <div class="notebook-scroll" tabindex="0" role="region" aria-label="Your recorded experiments table"><table class="notebook"><caption>Your recorded experiments · rounded readings; correctness uses unrounded values</caption><thead><tr><th>Trial</th><th>Prediction / result</th><th>Diagonals</th><th>Side total</th><th>Condition</th></tr></thead><tbody id="notebook-body"></tbody></table></div>
       <div class="button-row"><button class="chip" id="download-notebook">Download notebook</button><button class="chip" id="clear-notebook">Clear records</button></div>
       <p class="footnote">Records stay in this browser.</p>
     </div>
@@ -106,7 +108,7 @@
       <a class="button secondary" href="#laboratory">Move D and compare ↑</a>
       
       <p class="inequality"><span class="blue">AC</span>·<span class="purple">BD</span> ≤ <span class="teal">AB·CD</span> + <span class="amber">AD·BC</span></p>
-      <p class="mode-detail depth-note" data-depth="mathematician">For any four points, AC·BD ≤ AB·CD + AD·BC. For a convex quadrilateral, equality holds exactly when it is cyclic.</p>
+      <p class="depth-note">For any four points, AC·BD ≤ AB·CD + AD·BC. For a convex quadrilateral, equality holds exactly when it is cyclic.</p>
     </div>
   </div>
 </section>
@@ -124,4 +126,16 @@
   <p id="reflection-feedback" class="status-line" role="status"></p>
 </section>
 </div>
+<dialog id="discovery-result" class="discovery-result" aria-labelledby="result-title" aria-describedby="result-explanation">
+  <div class="result-content">
+    <div class="result-topline"><span id="result-step" class="small-label"></span><form method="dialog"><button class="chip result-close" aria-label="Close result">×</button></form></div>
+    <span id="result-symbol" class="result-symbol" aria-hidden="true"></span>
+    <h2 id="result-title"></h2>
+    <p id="result-explanation"></p>
+    <div class="result-equation">AC × BD <span id="result-relation">=</span> AB × CD + AD × BC</div>
+    <dl class="result-readings"><div><dt>Diagonal product</dt><dd id="result-left"></dd></div><div><dt>Opposite-side products added</dt><dd id="result-right"></dd></div></dl>
+    <p id="result-condition" class="footnote"></p>
+    <div class="result-actions"><form method="dialog"><button class="button" autofocus>Keep exploring</button></form><a class="button ghost" id="result-next" href="#experiments">Try step 3 →</a></div>
+  </div>
+</dialog>
 {% endblock %}

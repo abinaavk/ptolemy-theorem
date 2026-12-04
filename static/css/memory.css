@@ -1,5 +1,5 @@
 /* The theorem as a visual equation. All diagrams share identical cyclic points. */
-.visual-card{--vc-paper:#fffef9;--vc-ink:#18253e;--vc-muted:#536079;--vc-line:#dce1eb;--vc-blue:#254fd8;--vc-purple:#7943be;--vc-teal:#087963;--vc-amber:#ab4c10;max-width:940px;margin:auto;padding:30px 40px 0;background:var(--vc-paper);color:var(--vc-ink);box-shadow:0 24px 80px #0002;border-radius:4px;font-family:var(--font-body);overflow:hidden}
+.visual-card{--vc-paper:#ffffff;--vc-ink:#23251e;--vc-muted:#55574e;--vc-line:#dfd9eb;--vc-blue:#3150b8;--vc-purple:#713db2;--vc-teal:#12745a;--vc-amber:#a2470b;max-width:940px;margin:auto;padding:30px 40px 0;background:var(--vc-paper);color:var(--vc-ink);box-shadow:0 24px 80px #0002;border-radius:4px;font-family:var(--font-body);overflow:hidden}
 .visual-card h1,.visual-card h2,.visual-card p,.visual-card strong{color:inherit}.visual-card p{margin:0}.visual-card a:focus-visible{outline:3px solid var(--vc-blue);outline-offset:5px}.vc-mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:19px;border-bottom:1px solid var(--vc-ink)}.vc-wordmark{font:600 26px/1 var(--font-body);letter-spacing:-1.5px}.vc-wordmark>span{color:var(--vc-blue)}.vc-mast>span{font:8px/1.8 var(--font-mono);letter-spacing:1px;text-align:right;color:var(--vc-muted)}.vc-mast b{display:block;color:var(--vc-ink);font-weight:500}
 .vc-kicker{font:500 9px/1.5 var(--font-mono);letter-spacing:1px;color:var(--vc-muted)!important}.vc-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:25px}.vc-heading .vc-kicker{margin-bottom:14px}.visual-card h1{font:800 clamp(42px,6vw,76px)/.98 var(--font-body);letter-spacing:-5px;margin:0}.visual-card h1>span{color:var(--vc-blue)}.vc-emblem{width:116px;flex-shrink:0;fill:none;stroke:var(--vc-blue);stroke-width:1.2;transform:rotate(-8deg);margin:24px 4px 0}.vc-emblem path{stroke-width:1.5}.vc-emblem circle:last-child{fill:var(--vc-blue);stroke:none}.vc-intro{font:400 18px/1.55 var(--font-body);letter-spacing:-.4px;padding:20px 0}.vc-intro strong{font-weight:600}.vc-condition{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#eff2ff;border:1px solid #dbe2ff;border-radius:5px;font:11px/1.7 var(--font-body)}.vc-condition>span{font-size:22px;line-height:1;color:var(--vc-blue)}
 .vc-rule{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr) 32px minmax(0,1fr);align-items:start;gap:7px;padding:24px 0}.vc-term{min-width:0;text-align:center}.vc-step{display:block;font:500 8px/1.5 var(--font-mono);letter-spacing:.6px;color:var(--vc-muted)}.vc-term svg{display:block;width:100%;max-width:235px;margin:8px auto 0}.visual-card svg text{fill:var(--vc-ink);font:500 17px var(--font-body)}.vc-orbit{fill:none;stroke:#bcc7d8;stroke-width:1}.vc-quad{fill:#f3f5fa;stroke:#cbd3df;stroke-width:1.3}.vc-ghost{stroke:#cbd3df;stroke-width:1.3}.vc-segment{stroke-width:4;stroke-linecap:round}.vc-blue{stroke:var(--vc-blue);fill:none}.vc-purple{stroke:var(--vc-purple);fill:none}.vc-teal{stroke:var(--vc-teal)}.vc-amber{stroke:var(--vc-amber)}.vc-dot{fill:var(--vc-ink);stroke:var(--vc-paper);stroke-width:1.5}.vc-term-math{font:500 29px/1.2 var(--font-display);letter-spacing:-.8px;white-space:nowrap}.vc-term-math i{font:300 21px var(--font-body);font-style:normal;margin-inline:9px;color:var(--vc-ink)}.vc-blue-text{color:var(--vc-blue)}.vc-purple-text{color:var(--vc-purple)}.vc-teal-text{color:var(--vc-teal)}.vc-amber-text{color:var(--vc-amber)}.vc-term>p{font:11px/1.5 var(--font-body);color:var(--vc-muted);margin-top:8px}.vc-operator{font:300 36px/1 var(--font-body);text-align:center;padding-top:110px;color:var(--vc-ink)}
@@ -34,4 +34,52 @@
  .vc-proof-start{grid-template-columns:85px 1fr}
  .vc-example-eq{padding-top:9px}
  .vc-footer{padding-block:11px 12px}
+}
+
+/* Reference theme: vivid lime, lavender, white and soft, playful shapes. */
+body[data-page=cheatsheet]{background:#ae8bf5}
+body[data-page=cheatsheet] .memory-toolbar .eyebrow{color:#292133}
+body[data-page=cheatsheet] .memory-toolbar .button{background:#fff;color:#292133;border-color:#fff;border-radius:999px}
+.visual-card{border-radius:32px;padding:28px 32px 0;box-shadow:0 22px 64px #46227b26}
+.vc-mast{border-color:#eee9f4;padding-bottom:18px}
+.vc-wordmark>span{color:#713db2}
+.vc-cover{position:relative;isolation:isolate;margin-top:20px;padding:24px 26px 18px;background:#ddff39;border-radius:26px 26px 60px 26px;overflow:hidden}
+.vc-cover:after{content:'';position:absolute;width:180px;height:180px;border:20px solid #c5e72b;border-radius:50%;right:-84px;top:-70px;z-index:-1;transform:rotate(-25deg)}
+.vc-heading{padding-top:0}
+.visual-card h1{font-weight:850;font-size:clamp(42px,6vw,72px);letter-spacing:-4.6px}
+.visual-card h1>span{color:#633a9f}
+.vc-kicker{color:#4a4d36!important}
+.vc-emblem{stroke:#303326;stroke-width:2;transform:rotate(10deg)}
+.vc-emblem path{stroke-width:2.3}.vc-emblem circle:last-child{fill:#303326}
+.vc-intro{padding:16px 0 13px;font-size:17px}
+.vc-condition{border:0;border-top:1px solid #afc944;background:transparent;border-radius:0;padding:11px 0 0}
+.vc-condition>span{color:#303326}
+.vc-rule{gap:9px;padding:22px 0}
+.vc-term{background:#f4efff;border-radius:22px;padding:13px 5px 14px}
+.vc-cross{background:#f0f5d8}.vc-first{background:#edf7ee}.vc-second{background:#fff3d6}
+.vc-step{color:#4c4b50}.vc-operator{padding-top:124px;font-weight:500}
+.vc-quad{fill:#fff;fill-opacity:.72}.vc-orbit{stroke:#a4a694}
+.vc-memory{background:#b091f5;border-radius:20px;padding:17px 20px}
+.vc-memory .vc-kicker{color:#30223f!important}.vc-memory-mark{color:#30223f}
+.vc-bottom{gap:18px;padding:20px 0}
+.vc-bottom>section{background:#f5f0ff;border-radius:22px;padding:18px 20px}
+.vc-proof{border:0}.vc-bottom .vc-kicker{color:#605070!important}
+.vc-bottom h2{font-weight:750}.vc-example-eq strong{color:#633a9f}
+.vc-footer{background:#ddff39;border:0;border-radius:22px 22px 0 0;padding:17px 20px;margin-top:0}
+.vc-footer p,.vc-qr span>span{color:#4a4d36}
+@media screen and (max-width:900px){.visual-card{padding:24px 24px 0}.vc-cover{padding:22px}.visual-card h1{font-size:56px;letter-spacing:-3px}.vc-rule{gap:5px}.vc-operator{padding-top:clamp(82px,13vw,124px)}.vc-bottom>section{padding:16px}}
+@media screen and (max-width:600px){.visual-card{padding:20px 14px 0;border-radius:26px}.vc-cover{padding:23px 18px 18px;margin-top:16px;border-radius:22px 22px 42px 22px}.visual-card h1{font-size:clamp(32px,8.4vw,48px);letter-spacing:-2.3px}.vc-heading .vc-kicker{font-size:6.5px;letter-spacing:.3px}.vc-heading{gap:0}.vc-emblem{width:44px;margin-left:-25px}.vc-intro{font-size:14px;letter-spacing:-.3px}.vc-condition{font-size:10px}.vc-rule{gap:0;padding-block:18px}.vc-term{padding:9px 10px;border-radius:20px;column-gap:8px}.vc-term-math{font-size:24px}.vc-operator{padding:0;margin:6px 0;font-size:25px}.vc-bottom{gap:14px;padding-block:16px}.vc-proof{padding-top:18px}.vc-footer{padding:16px;border-radius:20px 20px 0 0}.vc-memory{border-radius:20px;padding:16px}.vc-memory p{font-size:18px}.vc-proof-start{grid-template-columns:100px 1fr;gap:8px}.vc-proof-start svg{width:100px}.vc-proof li{gap:5px}.vc-proof li>b{font-size:11px}}
+@media print{
+ .visual-card{border-radius:22px;padding:0;box-shadow:none}
+ .vc-mast{padding:3px 4px 11px}
+ .vc-cover{margin-top:14px;padding:18px 20px 14px;border-radius:22px 22px 44px 22px}
+ .vc-heading{padding-top:0}.visual-card h1{font-size:49px;letter-spacing:-3px}
+ .vc-intro{font-size:14px;padding:12px 0 9px}.vc-condition{padding-top:8px;font-size:10px}
+ .vc-rule{padding-block:16px;gap:3px}.vc-term{padding:10px 3px 12px;border-radius:18px}.vc-term svg{max-width:162px}.vc-operator{padding-top:91px}
+ .vc-memory{padding:12px 16px;border-radius:17px}
+ .vc-bottom{padding-block:15px;gap:15px}.vc-bottom>section{padding:14px 16px;border-radius:18px}.vc-proof{border:0}
+ .vc-bottom h2{font-size:18px}.vc-bottom .vc-kicker{font-size:7px}.vc-rectangle{height:91px;margin-block:5px 3px}
+ .vc-proof-start{grid-template-columns:79px 1fr;gap:6px}.vc-proof-start svg{width:79px}.vc-proof-start p{font-size:8.5px}.vc-proof li{padding-block:4px}.vc-proof li>b{font-size:11px}.vc-proof-end{font-size:9px!important}
+ .vc-example-eq{padding-top:8px}.vc-example-eq strong{font-size:16px}.vc-example-note{font-size:9px!important}
+ .vc-footer{padding:11px 16px;border-radius:18px 18px 0 0}.vc-qr svg{width:50px;height:50px}
 }

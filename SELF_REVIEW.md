@@ -85,3 +85,23 @@ Verification: four Flask tests and three existing browser scenarios pass (all si
 Replaced the rejected green card with a white, cobalt and lime composition, strong sans-serif title and three matching diagrams that form the theorem itself. Each panel highlights only the lengths in its product. The phone layout stacks the equation in reading order. The lower section contains an exact 24:7 rectangle, a labelled K construction, both similarity products and the addition step. The working QR, presenter/event credits and full-proof link remain. Dedicated CSS scopes the visual changes to the card; the service-worker revision refreshes its offline assets.
 
 Verification: four Flask tests pass. The old slogan-only route assertion now checks the accessible theorem statement. Direct card checks pass at 320, 360, 600, 960 and 1440 px in both themes, including WCAG A/AA scans, no overflow, offline CSS/content, print-button invocation, readable content without JavaScript and no page errors. Desktop/mobile screenshots and the complete single-page A4 PDF were inspected. Physical printing and devices were not tested. The three existing browser scenarios also pass: accessibility across all six pages in both themes at desktop/360 px, and offline navigation across all routes. Four cyclic diagrams and both K similarity products were checked numerically within coordinate rounding. Earlier redesign entries above are historical; this section describes the current card. Visual acceptance remains for the user to judge.
+
+
+## Reference colour theme — 4 December 2026
+
+Applied both user-supplied references: vivid lime title/footer, lavender surround and memory cue, white paper, rounded panels and bold typography. Retained all theorem diagrams, text, example, proof, QR and credits. Changed only the memory template/CSS, cache version and these release notes.
+
+- Four Flask checks pass.
+- Targeted card checks pass at 320, 360, 600, 960 and 1440 px in both themes: WCAG A/AA, no overflow, offline styles/content, print action, no-JavaScript content/links and no page errors.
+- Existing all-route light-theme accessibility/layout and all-route offline tests pass. The broader dark-theme scenario was interrupted twice by Chromium process/page crashes on unchanged Home/Story routes; it is not recorded as passed. Card-specific dark-theme checks pass.
+- Desktop, mobile and print screenshots inspected. Complete card is 1034 px tall at the A4 content width; generated PDF contains one A4 page with footer and QR.
+- Physical devices, other browser engines and physical printing were not tested.
+
+
+## Discover feedback and completed memory-card theme — 4 December 2026
+
+Kept the mission question and four points while removing its depth selector. Step 2 now gives a themed modal with an explicit verdict, reason, current measurements and next-step link. Step 3 explains the workflow, requires a totals-agree/totals-differ prediction, grades against unrounded geometry with the existing 10⁻⁹ cm² tolerance, and records the result. Optional free-text reasons are saved without automatic grading. Popup values are a snapshot of the tested shape. Closing returns keyboard focus; reduced motion, themes, phone layouts and offline use are supported. Includes the previously verified lime/lavender memory-card theme that remained unpublished after an interrupted run.
+
+Verification: four Flask checks and all numerical geometry checks pass (10,000 cyclic identities, 10,000 inequalities, 1,000 constrained cyclic drags, 2,000 convex off-circle moves). Three focused Discover browser scenarios pass, including all three rule choices, both trial choices on/off the circle, missing-choice validation, focus return and notebook persistence. The popup matrix covers 20 theme/width/verdict combinations at 320, 360, 600, 960 and 1440 px, accessibility, overflow, offline use and motion settings. Browser test setup uses the installed headless build and bundled fontconfig; an earlier run without that configuration produced missing SVG glyphs, and the newer build interrupted broader scans. Physical devices, physical printing and other browser engines were not tested.
+
+Final complete browser suite: **16/16 passed**, including all-route accessibility/layout in both themes and the final K construction. Earlier interrupted checks above are diagnostic history, not the final result.

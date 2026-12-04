@@ -32,11 +32,35 @@ $('#build-sides').onclick=()=>{['AB','BC','CD','AD'].forEach(n=>paths.add(n));up
 $('#build-diagonals').onclick=()=>{['AC','BD'].forEach(n=>paths.add(n));updateLines();renderSpace();};
 $('#clear-paths').onclick=()=>{paths.clear();highlight();};
 ['#show-sides','#show-diagonals'].forEach(id=>$(id).onchange=()=>{updateLines();renderSpace();});
-$('#reveal-products').onclick=()=>{if(!$('#prediction-choice').value){$('#prediction-feedback').textContent='Choose a prediction first. A guess is a useful starting point.';return;}$('#prediction-feedback').textContent=$('#prediction-choice').value==='products'?'Your prediction matches. Move a pin and test again. Experiments suggest a rule; the proof will explain why.':'Try an irregular shape: diagonals and perimeter can change. Compare the products instead, then investigate why they agree.';Object.keys(colours).forEach(n=>paths.add(n));showProducts();};
+const resultDialog=$('#discovery-result');
+function showResult({correct,step,explanation}){
+  const m=lab.metrics,equal=Math.abs(m.gap)<1e-9;
+  resultDialog.dataset.verdict=correct?'correct':'incorrect';
+  $('#result-step').textContent=step===2?'Step 2 · Predict the rule':'Step 3 · Test the current shape';
+  $('#result-symbol').textContent=correct?'✓':'↻';
+  $('#result-title').textContent=correct?'Correct!':'Not quite — here’s why';
+  $('#result-explanation').textContent=explanation;
+  $('#result-left').textContent=`${m.left.toFixed(6)} cm²`;
+  $('#result-right').textContent=`${m.right.toFixed(6)} cm²`;
+  $('#result-relation').textContent=equal?'=':'<';
+  $('#result-condition').textContent=equal?'Current shape: all four pins are on one circle. The totals agree within 10⁻⁹ cm². These measurements support the rule; the proof explains why it always holds.':`Current shape: D is off the circle. The diagonal product is ${m.gap.toFixed(8)} cm² smaller. The equality requires all four pins on one circle.`;
+  $('#result-next').href=step===2?'#experiments':'#laboratory';
+  $('#result-next').textContent=step===2?'Try step 3 →':'Change the shape ↑';
+  resultDialog.showModal();
+}
+$('#result-next').onclick=()=>resultDialog.close();
+$('#reveal-products').onclick=()=>{
+  const choice=$('#prediction-choice').value;
+  if(!choice){$('#prediction-feedback').textContent='Choose a prediction first. A guess is a useful starting point.';$('#prediction-choice').focus();return;}
+  const correct=choice==='products';
+  const explanation=correct?'The diagonal product equals the two opposite-side products added, for every cyclic quadrilateral. Individual lengths can change while this balance holds.':choice==='same'?'Equal diagonals happen in some shapes, such as rectangles, but not every cyclic quadrilateral. The rule that always holds is AC × BD = AB × CD + AD × BC.':'Moving a pin can change the perimeter. The rule that always holds on a circle is AC × BD = AB × CD + AD × BC.';
+  $('#prediction-feedback').textContent=correct?'Correct! Test the rule on another shape in step 3.':'Not quite. The popup explains the rule; change your prediction and try again.';
+  Object.keys(colours).forEach(n=>paths.add(n));showProducts();
+  showResult({correct,step:2,explanation});
+};
 $('#hide-equation').onclick=()=>hideFormula(!$('.museum').classList.contains('formula-hidden'));
 all('[data-lab-preset]').forEach(b=>b.onclick=()=>{lab.preset(b.dataset.labPreset);});
 $('#condition-unlock').onchange=e=>{lab.setUnlocked(false,e.target.checked);showProducts();};
-$('#learning-mode').onchange=e=>{const mode=e.target.value;$('.museum').dataset.depth=mode;$('#mode-copy').textContent={explorer:'Build the shape, make a guess, then compare the totals.',understanding:'Collect evidence in the notebook, then follow the reasons on the Proof page.',mathematician:'See the assumptions behind each step and test the inequality off the circle.'}[mode];all('[data-depth]').forEach(n=>n.hidden=n.dataset.depth!==mode);};$('#learning-mode').dispatchEvent(new Event('change'));
 // Orthographic projection of the SAME planar model. Camera never changes lengths.
 function project(p){const yaw=Number($('#camera-yaw').value)*Math.PI/180,tilt=Number($('#camera-tilt').value)*Math.PI/180,z=Number($('#camera-zoom').value)/100;const x=p.x*Math.cos(yaw)-p.y*Math.sin(yaw),y=p.x*Math.sin(yaw)+p.y*Math.cos(yaw);return{x:280+Number($('#camera-x').value)+167*z*x,y:220+Number($('#camera-y').value)+167*z*y*Math.cos(tilt)};}
 function renderSpace(){const svg=$('#space-svg');svg.replaceChildren();const ring=Array.from({length:100},(_,i)=>project(onCircle(i*TAU/100)));svg.append(el('polygon',{points:ring.map(p=>`${p.x},${p.y}`).join(' '),fill:'rgba(226,186,116,.07)',stroke:'#e2ba74','stroke-width':1.5}));const p=lab.points.map(project);Object.entries(colours).forEach(([name,color])=>{const diagonal=name==='AC'||name==='BD';if(!paths.has(name)||!(diagonal?$('#show-diagonals').checked:$('#show-sides').checked))return;const a=p[letters.indexOf(name[0])],b=p[letters.indexOf(name[1])];svg.append(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:color,'stroke-width':isolated.includes(name)?4:2,'stroke-dasharray':diagonal?'7 5':'none',opacity:isolated.length&&!isolated.includes(name)?.15:1}));});const labels=spreadLabels(p.map(v=>{const dx=v.x-280,dy=v.y-220,len=Math.hypot(dx,dy)||1;return{x:v.x+dx/len*25,y:v.y+dy/len*25};}));p.forEach((v,i)=>{const g=el('g',{class:'space-vertex',tabindex:0,role:'button','aria-label':`Move point ${letters[i]} on the shared circle with arrow keys`,'data-space-point':letters[i]});g.append(el('circle',{cx:v.x,cy:v.y,r:Math.max(24,22/Math.max(.1,svg.getBoundingClientRect().width/560)),fill:'transparent'}),el('circle',{cx:v.x,cy:v.y,r:6,fill:'#0a0d14',stroke:'#efe9dc','stroke-width':2.2,class:'space-dot'}),el('text',{x:labels[i].x,y:labels[i].y,'text-anchor':'middle',class:'space-label'},letters[i]));g.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();const t=Math.atan2(lab.points[i].y,lab.points[i].x)+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)*(e.altKey?.001745:.025);lab.remember();lab.move(lab.points[i],onCircle(t));lab.render();requestAnimationFrame(()=>svg.querySelector(`[data-space-point="${letters[i]}"]`)?.focus({preventScroll:true}));};g.onpointerdown=e=>{e.preventDefault();lab.remember();svg.setPointerCapture(e.pointerId);svg.dataset.drag=i;};svg.append(g);});}
@@ -49,11 +73,22 @@ $('#view-2d').onclick=()=>view(false);$('#view-3d').onclick=()=>view(true);
 // Evidence notebook: use textContent for the learner's own writing.
 let notebook=safeRead('ptolemy-notebook',[]);if(!Array.isArray(notebook))notebook=[];
 function notebookView(){const body=$('#notebook-body');body.replaceChildren();notebook.forEach((r,i)=>{const tr=document.createElement('tr');[i+1,r.prediction,r.left,r.right,r.condition].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});body.append(tr);});}
-$('#record-shape').onclick=()=>{const m=lab.metrics;notebook.push({prediction:$('#experiment-prediction').value.slice(0,500)||'No prediction recorded',left:m.left.toFixed(6)+' cm²',right:m.right.toFixed(6)+' cm²',condition:Math.abs(m.gap)<1e-9?'Cyclic':'Off circle',points:lab.points.map(p=>({...p}))});notebook=notebook.slice(-50);const saved=save('ptolemy-notebook',notebook);notebookView();$('#record-feedback').textContent=`Trial recorded.${saved?' Saved in this browser.':' Browser storage is unavailable; download it to keep a copy.'}`;};
+$('#record-shape').onclick=()=>{
+  const choice=$('#experiment-verdict').value;
+  if(!choice){$('#record-feedback').textContent='First choose whether the two totals agree or differ. Then check and record your prediction.';$('#experiment-verdict').focus();return;}
+  const m=lab.metrics,equal=Math.abs(m.gap)<1e-9,correct=(choice==='equal')===equal;
+  const reason=$('#experiment-prediction').value.trim().slice(0,500);
+  const prediction=`${choice==='equal'?'Totals agree':'Totals differ'} — ${correct?'Correct':'Not quite'}${reason?'. '+reason:''}`;
+  notebook.push({prediction,left:m.left.toFixed(6)+' cm²',right:m.right.toFixed(6)+' cm²',condition:equal?'Cyclic':'Off circle',points:lab.points.map(p=>({...p})),correct});
+  notebook=notebook.slice(-50);const saved=save('ptolemy-notebook',notebook);notebookView();
+  $('#record-feedback').textContent=`${correct?'Correct!':'Not quite.'} Trial recorded.${saved?' Saved in this browser.':' Browser storage is unavailable; download it to keep a copy.'}`;
+  Object.keys(colours).forEach(n=>paths.add(n));showProducts();
+  showResult({correct,step:3,explanation:equal?'The totals agree: all four pins lie on one circle. Move a pin along the rim and record another trial to test whether the pattern survives.':'The totals differ: D is off the circle, so the equality condition is lost. Restore D to the circle and test again to see the balance return.'});
+};
 $('#clear-notebook').onclick=()=>{notebook=[];save('ptolemy-notebook',notebook);notebookView();};
 $('#download-notebook').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(notebook,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ptolemy-experiments.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 const prompts=['Move a pin, predict the totals, then record. Repeat for three different shapes.','Choose a prediction in the lab before revealing the totals. What would refute your guess?','The equation is hidden. Describe the pattern in words before revealing it again.','Use the segment readings in the laboratory to follow AB × CD, AD × BC and AC × BD. Select a segment to highlight it. Why is multiplying two lengths an area?','D is unlocked and moved inward. Compare the totals, explain the lost condition, then restore the circle.'];
-function experiment(){const i=Number($('#experiment-stage').value);$('#experiment-prompt').textContent=prompts[i];lab.reset();if(lab.freeD)lab.setUnlocked(false,false);highlight();$('#experiment-prediction').value='';if(i===4){lab.setUnlocked(false,true);showProducts();}else if(i===2){showProducts();hideFormula(true);}else if(i===1){$('#product-reveal').hidden=true;hideFormula(true);}else if(i===3){showProducts();}}
+function experiment(){const i=Number($('#experiment-stage').value);$('#experiment-prompt').textContent=prompts[i];lab.reset();if(lab.freeD)lab.setUnlocked(false,false);highlight();$('#experiment-prediction').value='';$('#experiment-verdict').value='';$('#record-feedback').textContent='';if(i===4){lab.setUnlocked(false,true);showProducts();}else if(i===2){showProducts();hideFormula(true);}else if(i===1){$('#product-reveal').hidden=true;hideFormula(true);}else if(i===3){showProducts();}}
 $('#experiment-stage').onchange=experiment;$('#experiment-replay').onclick=experiment;$('#experiment-prompt').textContent=prompts[0];notebookView();
 $('#reflection').value=safeRead('ptolemy-reflection','');$('#save-reflection').onclick=()=>$('#reflection-feedback').textContent=save('ptolemy-reflection',$('#reflection').value)?'Reflection saved in this browser.':'Storage is unavailable. Copy your reflection to keep it.';
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('motion-paused')){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('reveal-pending');observer.unobserve(e.target);}}),{threshold:.02});all('.museum-section').forEach(n=>{n.classList.add('reveal-pending');observer.observe(n);});}
@@ -61,5 +96,5 @@ hideFormula(true);update();
 
 // Phones: lab controls sit under the figure, so show the result of each tap.
 const labFigure=$('.lab-scene');
-['#build-sides','#build-diagonals','#clear-paths','#reveal-products','#experiment-replay'].forEach(id=>$(id).addEventListener('click',()=>showFigure(labFigure)));
+['#build-sides','#build-diagonals','#clear-paths','#experiment-replay'].forEach(id=>$(id).addEventListener('click',()=>showFigure(labFigure)));
 all('[data-lab-preset],[data-connect]').forEach(b=>b.addEventListener('click',()=>showFigure(labFigure)));

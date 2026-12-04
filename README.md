@@ -2,7 +2,7 @@
 
 A Flask science-museum journey through Ptolemy’s theorem, for Ramanujan Day 2026, **“Prove It!” — G12-4**. Connect four pins, predict a relationship, test it in linked 2D and 3D views, then explain it through angles, similarity and the Rectangle Bridge.
 
-It includes Explorer, Understanding and Mathematician depth settings, a linked 2D/3D laboratory, five notebook experiments, an angle lens and triangle cutouts, the seven-step proof, the exact 25 cm template, six quick problems, eight reasoning checks, a formula-hidden final explanation and a narrated one-minute film. Each topic lives on exactly one page. Made by **Abinaav K** ([abinaavk.com](https://abinaavk.com)) and **Annamalai M** ([annamalai.techorigin.online](https://annamalai.techorigin.online)).
+It includes a four-point mission (Connect, Predict, Test, Explain), a linked 2D/3D laboratory, five notebook experiments, an angle lens and triangle cutouts, the seven-step proof, the exact 25 cm template, six quick problems, eight reasoning checks, a formula-hidden final explanation and a narrated one-minute film. Each topic lives on exactly one page. Made by **Abinaav K** ([abinaavk.com](https://abinaavk.com)) and **Annamalai M** ([annamalai.techorigin.online](https://annamalai.techorigin.online)).
 
 **Observatory redesign.** One stylesheet now serves every page: a night-sky observatory theme (dark) and an astronomer’s-notebook theme (light), self-hosted Fraunces / Inter / JetBrains Mono, an animated astrolabe hero whose live products never separate, a sticky journey bar that tracks your section, and one colour meaning everywhere — **AB & CD teal, AD & BC amber, AC blue dashed, BD purple dashed**, equal angles as brass single arcs and rose double arcs. The film is a new one-minute, 1080p cut of the whole proof.
 
@@ -179,7 +179,7 @@ The renderer bundles its own fonts in `scripts/fonts/` (`PTOLEMY_FONT_DIR` overr
 ## Specification upgrade: mathematical and interaction details
 
 - The 3D observatory uses an orthographic projection of one flat circle. Rotate, tilt, zoom and pan affect the view only; all lengths come from the original planar coordinates. Vertices can be moved in either view by pointer or arrow keys. Top view and camera reset are available.
-- The shared shape follows visitors between Discover, the playground and the proof through session storage. Depth settings and camera controls retain it. Only cyclic shapes are carried into the proof.
+- The shared shape follows visitors between Discover, the playground and the proof through session storage. Camera controls retain it. Only cyclic shapes are carried into the proof.
 - The laboratory withholds the product totals until a prediction. Notebook trials, predictions and reflection stay in local browser storage; no account or server database is involved. Download trials as JSON. Records can be cleared.
 - The condition test unlocks D while retaining strict convexity, distinct points and boundary order. Restoring the circle preserves point identities. The general all-point playground remains available for broader inequality experiments.
 - Exact examples: the 3×4 cm rectangle has products 25 = 9 + 16 cm². The non-rectangular template has AB=7, BC=24, CD=20, DA=15, AC=25 and BD=20 cm.
@@ -212,6 +212,11 @@ The page now closes with a large biography heading, a circular historical portra
 
 ### Visual memory card
 
-The memory card at `/cheatsheet` uses a white-and-cobalt layout built around a visual equation. Three identical cyclic quadrilaterals isolate the diagonals, the first opposite pair and the second opposite pair, with their products directly below. The caption “One cross. Two pairs. Perfect balance.” reinforces the picture. An exactly proportional 7–24 cm rectangle gives a 25 cm diagonal, while a K construction and two similarity equations explain the proof. The presenters, event details and website QR remain.
+The memory card at `/cheatsheet` uses a lime, lavender and white theme inspired by the supplied visual references, with bold type, rounded panels and a visual equation. Three identical cyclic quadrilaterals isolate the diagonals, the first opposite pair and the second opposite pair, with their products directly below. The caption “One cross. Two pairs. Perfect balance.” reinforces the picture. An exactly proportional 7–24 cm rectangle gives a 25 cm diagonal, while a K construction and two similarity equations explain the proof. The presenters, event details and website QR remain.
 
 The card uses local fonts and SVG geometry, remains readable without JavaScript, works offline and adapts to narrow phones. Print / save PDF exports a complete single-page A4 layout with dedicated print colours and spacing.
+
+
+### Clear prediction feedback
+
+Discover keeps the four mission points and removes the depth selector. Step 2 asks which relationship always holds on a circle; a themed, keyboard-accessible popup gives a correct/incorrect verdict, explains the answer and displays the current product totals. Step 3 has an explicit “totals agree / totals differ” prediction, an optional reason, and a check-and-record action. The popup grades that trial using unrounded values (10⁻⁹ cm² tolerance), distinguishes on-circle equality from the off-circle shortfall, and saves the verdict with the measurements. Free-text reasons are retained as notes, not automatically graded. Escape, the close control and Keep exploring dismiss the popup; the next-step link leads to the relevant station. The animation respects reduced motion, and the feedback works offline after the initial cache.
