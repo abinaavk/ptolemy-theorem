@@ -208,3 +208,8 @@ equality badges align with the numeric readings in a separate grid row.
 ### Film & Story: Ptolemy’s life and legacy
 
 The page now closes with a large biography heading, a circular historical portrait and a four-part timeline, followed by four illustrated cards about the Almagest, Geography, Harmonics and Optics. Source links and the public-domain portrait credit appear on the page. The engraving is explicitly described as a later artist’s impression. The original card illustrations are conceptual, rather than reproductions of historical artefacts. These sections support both themes, reduced motion and offline use.
+
+
+### Redesigned memory card
+
+Open `/cheatsheet` for the field-note handout: one identity, three precise vector diagrams, a “Split. Match. Add.” proof, a worked rectangle example and a conditions checklist. Choose **Print / save PDF** for a single A4 page. The card supports both themes, narrow screens and offline reading.

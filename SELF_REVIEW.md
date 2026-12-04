@@ -64,3 +64,10 @@ Ramanujan Day 2026 · “Prove It!” · G12-4 — Abinaav K & Annamalai M.
 - Passed six relevant existing browser scenarios: accessibility and layout for six routes in dark/light themes at desktop/360 px; story keyboard and presets; film seeking/speed and Rectangle Bridge; normal-motion reveals; offline navigation. Four Flask tests also pass.
 - Additional direct browser checks pass at 320, 360, 600, 960 and 1440 px in both themes: no page or section overflow, four timeline entries and cards, local portrait loading, normal-motion reveals and offline portrait loading. Desktop and mobile screenshots inspected.
 - Preserved the published automatic demonstrations and earlier layout fixes. Only historical sections, scoped styles, reveal targets, offline cache and documentation changed. Physical-device testing was not performed.
+
+
+## Memory card redesign — 4 December 2026
+
+Replaced the dense card with a field-note layout: a prominent identity, a clean cyclic diagram, two separate proof constructions, a complete “Split. Match. Add.” argument, a 3–4–5 rectangle example, and a conditions checklist. The existing QR code and presenter credits remain. Dedicated card styling leaves the other pages intact; the offline cache includes the new stylesheet.
+
+Verification: four Flask tests; card layouts at 320, 360, 600, 960 and 1440 px in both themes; four automated accessibility scans (desktop/mobile in both themes); print-button invocation; offline page and stylesheet loading; and no browser page errors. The PDF is checked for one A4 page and inspected visually, alongside desktop and mobile previews. The existing all-page accessibility scenarios in both themes and the all-route offline scenario also pass (three browser tests). All diagram vertices are verified on the circle, and the auxiliary point matches the copied angle within vector rounding. Physical printing and physical devices are not tested.
