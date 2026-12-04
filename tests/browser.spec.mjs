@@ -104,3 +104,61 @@ test('proof stations, practice skills and the formula-hidden final',async({page}
   for(const [name,value]of Object.entries({condition:'Four distinct points on a circle in order.',triangles:'ABK matches DBC, KBC matches ABD.',products:'AB × CD and AD × BC',addition:'Add AK and KC to get the whole AC.'}))await page.locator(`#final-form [name=${name}]`).fill(value);
   await page.locator('#final-form button').click();await expect(page.locator('#final-feedback')).toContainText('All four key ideas');
 });
+
+test('equals signs share the number row and Discover numbering matches the journey',async({page})=>{
+  await page.goto('/');
+  expect(await page.locator('#experiments .eyebrow b').textContent()).toBe('03');
+  expect(await page.locator('#condition .eyebrow b').textContent()).toBe('04');
+  await page.goto('/story');
+  for(const width of [320,360,600,960,1440]){
+    await page.setViewportSize({width,height:900});
+    for(const theme of ['dark','light']){
+      await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+      for(const id of ['hero-diagram','preset-diagram']){
+        const centers=await page.locator(`#${id} .equality`).evaluate(n=>{
+          const center=s=>{const r=n.querySelector(s).getBoundingClientRect();return r.y+r.height/2;};
+          return [center('.equals'),center('[data-value=left]'),center('[data-value=right]')];
+        });expect(Math.max(...centers)-Math.min(...centers)).toBeLessThan(1);
+      }
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    }
+  }
+});
+
+test('automatic stations play, pause for manual input, resume and respect reduced motion',async({page},testInfo)=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.clock.install();await page.goto('/proof');
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.locator('#angle-auto').scrollIntoViewIfNeeded();await page.clock.runFor(400);
+  const angle=await page.locator('#angle-a').inputValue(),rotation=await page.locator('#similarity-rotate').inputValue();
+  await page.clock.runFor(1000);expect(await page.locator('#angle-a').inputValue()).not.toBe(angle);expect(await page.locator('#similarity-rotate').inputValue()).not.toBe(rotation);
+  await page.locator('#angle-a').focus();await page.keyboard.press('ArrowRight');await expect(page.locator('#angle-auto')).toHaveAttribute('aria-pressed','false');
+  const manual=await page.locator('#angle-a').inputValue();await page.clock.runFor(1000);await expect(page.locator('#angle-a')).toHaveValue(manual);
+  await page.locator('#angle-auto').click();await page.clock.runFor(1000);expect(await page.locator('#angle-a').inputValue()).not.toBe(manual);
+  await page.locator('#similarity-match').click();await expect(page.locator('#similarity-auto')).toHaveAttribute('aria-pressed','false');await expect(page.locator('#similarity-result')).toContainText('Matched');
+  await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('#angle-auto')).toBeDisabled();const stopped=await page.locator('#angle-a').inputValue();await page.clock.runFor(1000);await expect(page.locator('#angle-a')).toHaveValue(stopped);
+  await page.locator('#similarity-scale').fill('250');
+  for(const degrees of [-180,-135,-90,-45,0,45,90,135,180]){
+    await page.locator('#similarity-rotate').fill(String(degrees));
+    const bounds=await page.locator('#similarity-svg polygon').last().evaluate(n=>{const r=n.getBBox();return [r.x,r.y,r.x+r.width,r.y+r.height];});
+    expect(bounds[0]).toBeGreaterThanOrEqual(0);expect(bounds[1]).toBeGreaterThanOrEqual(0);expect(bounds[2]).toBeLessThanOrEqual(420);expect(bounds[3]).toBeLessThanOrEqual(340);
+  }
+  await page.locator('.proof-tools .station-grid').screenshot({path:testInfo.outputPath('automatic-stations.png')});
+  expect(errors).toEqual([]);
+});
+
+test('automatic bridge, familiar shapes, chords and wave cycle and pause',async({page},testInfo)=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.clock.install();await page.goto('/story');
+  await page.locator('#area-auto').scrollIntoViewIfNeeded();await expect.poll(async()=>{await page.clock.runFor(1000);return page.locator('.area-model').getAttribute('data-stage');}).toBe('1');
+  await page.locator('#area-auto').click();await page.clock.runFor(6000);await expect(page.locator('.area-model')).toHaveAttribute('data-stage','1');
+  await page.locator('#area-auto').click();
+  for(const stage of ['2','0'])await expect.poll(async()=>{await page.clock.runFor(1000);return page.locator('.area-model').getAttribute('data-stage');}).toBe(stage);
+  await page.locator('#area-auto').click();
+  await page.locator('#preset-auto').scrollIntoViewIfNeeded();await expect.poll(async()=>{await page.clock.runFor(1000);return page.locator('.preset-caption h3').textContent();}).toContain('Pythagoras');
+  await page.locator('#preset-auto').click();await page.clock.runFor(6000);await expect(page.locator('.preset-caption h3')).toContainText('Pythagoras');
+  await page.locator('#wave-auto').scrollIntoViewIfNeeded();await page.clock.runFor(300);const wave=await page.locator('#wave-phase').inputValue(),chord=await page.locator('#chord-angle').inputValue();
+  await expect.poll(async()=>{await page.clock.runFor(1000);return page.locator('#wave-phase').inputValue();}).not.toBe(wave);expect(await page.locator('#chord-angle').inputValue()).not.toBe(chord);
+  await page.locator('#wave-auto').click();const paused=await page.locator('#wave-phase').inputValue();await page.clock.runFor(1000);await expect(page.locator('#wave-phase')).toHaveValue(paused);
+  await page.locator('#familiar').scrollIntoViewIfNeeded();await page.clock.runFor(300);
+  await page.locator('#familiar').screenshot({path:testInfo.outputPath('automatic-shapes.png')});
+  const offscreen=await page.locator('#chord-angle').inputValue();await page.clock.runFor(1000);await expect(page.locator('#chord-angle')).toHaveValue(offscreen);
+});

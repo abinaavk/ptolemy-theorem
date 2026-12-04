@@ -188,3 +188,19 @@ The renderer bundles its own fonts in `scripts/fonts/` (`PTOLEMY_FONT_DIR` overr
 - Measurements on physical drawings require tolerance. The chord and wave stations on `/story` are labelled as history and analogy, not as consequences of the theorem.
 
 Verification and limits are recorded in [SELF_REVIEW.md](SELF_REVIEW.md). No live host has been configured. The public repository and source archive contain the full runnable site, including the film.
+
+
+### Automatic demonstrations
+
+The angle viewpoints, similarity cutout, Rectangle Bridge steps, familiar shapes,
+chord and circle-to-wave diagrams now run automatically while visible. Each has
+its own play/pause button. Pointer input, keyboard focus and manual controls pause
+that demonstration; press its Auto button to resume. The system reduced-motion
+preference disables automatic playback. Hidden tabs and offscreen demonstrations
+pause their clocks, and automatic readouts do not repeatedly announce to screen
+readers. The familiar-shape Speed setting controls the shape cycle as well as its
+transition. Similarity rotation uses the triangle centroid so every rotation
+stays within the figure, including at the maximum scale.
+
+Discover's notebook and condition headings match checkpoints 03 and 04. Geometry
+equality badges align with the numeric readings in a separate grid row.

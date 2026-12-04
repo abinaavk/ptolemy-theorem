@@ -1,3 +1,4 @@
+import {autoMotion} from './auto-motion.js';
 import {Diagram, products, onCircle, construction, distance,isStrictConvex} from './geometry.js';
 export const diagrams=new Map();document.querySelectorAll('.geometry').forEach(root=>diagrams.set(root.id,new Diagram(root)));
 const themeButton=document.querySelector('#theme-toggle');function themeLabel(){const dark=document.documentElement.dataset.theme==='dark';themeButton.setAttribute('aria-label',`Switch to ${dark?'light':'dark'} theme`);themeButton.textContent=dark?'☼':'☾';}themeLabel();themeButton.addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';const apply=()=>{document.documentElement.dataset.theme=theme;try{localStorage.setItem('ptolemy-theme',theme);}catch(e){}themeLabel();};
@@ -8,7 +9,10 @@ document.querySelectorAll('[data-display]').forEach(input=>input.addEventListene
 document.querySelectorAll('.randomise').forEach(b=>b.addEventListener('click',()=>{const d=diagrams.get(b.dataset.target);d.randomise();}));document.querySelectorAll('.reset-external').forEach(b=>b.addEventListener('click',()=>diagrams.get(b.dataset.target).reset()));
 const captions={square:['The square connection','All four sides are s. Both diagonals are d.','d² = s² + s² = 2s²'],rectangle:['Hello again, Pythagoras.','Opposite sides match: a with a, b with b. Both diagonals are d.','d² = a² + b²'],trapezoid:['An isosceles trapezoid.','The legs are equal, and so are the diagonals. Call the bases a and b, each leg c.','d² = ab + c²']};
 document.querySelectorAll('.preset-buttons').forEach(group=>{const d=diagrams.get(group.dataset.target);group.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{group.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});const speed=Number(document.querySelector('.preset-speed')?.value||1);if(d.freeD){d.setUnlocked(false,false);const toggle=document.querySelector('.unlock-d');if(toggle)toggle.checked=false;}d.preset(button.dataset.preset,speed);if(group.dataset.target==='preset-diagram'){const cap=document.querySelector('.preset-caption'),v=captions[button.dataset.preset];cap.querySelector('h3').textContent=v[0];cap.querySelector('p').textContent=v[1];cap.querySelector('.step-equation').textContent=v[2];}}));});
-if(diagrams.has('preset-diagram')){diagrams.get('preset-diagram').preset('square',0);document.querySelector('.preset-replay').addEventListener('click',()=>{const d=diagrams.get('preset-diagram');d.reset();d.preset(d.lastPreset||'square',Number(document.querySelector('.preset-speed').value));});}
+if(diagrams.has('preset-diagram')){
+  const d=diagrams.get('preset-diagram'),group=document.querySelector('[data-target=preset-diagram]');let hold=0;
+  autoMotion({id:'preset-auto',region:document.querySelector('#familiar'),anchor:document.querySelector('.animation-controls'),label:'shapes',update:dt=>{hold+=dt;if(hold>=5*Number(document.querySelector('.preset-speed').value)){hold=0;const buttons=[...group.querySelectorAll('button')],index=buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true');buttons[(index+1)%buttons.length].click();}},onPause:()=>{hold=0;d.cancelAnimation();}});
+  d.preset('square',0);document.querySelector('.preset-replay').addEventListener('click',()=>{const d=diagrams.get('preset-diagram');d.reset();d.preset(d.lastPreset||'square',Number(document.querySelector('.preset-speed').value));});}
 // A fixed correspondence makes the smaller triangles directly comparable.
 function triangleComparison(step){if(step===3)return [['A','B','K'],['D','B','C']];if(step===5)return [['A','B','D'],['K','B','C']];return null;}
 document.querySelectorAll('.proof-player').forEach(player=>{
@@ -110,6 +114,7 @@ if(areaDiagram){
   function showStage(){model.dataset.stage=stage;const copy=explanations[stage];document.querySelector('#area-step-label').textContent=copy[0];document.querySelector('#area-explanation').textContent=copy[1];document.querySelectorAll('[data-area-step]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===stage)));areaDiagram.setStep(stage===2?6:stage===1?1:0,true);}
   document.querySelectorAll('[data-area-step]').forEach(b=>b.addEventListener('click',()=>{stage=Number(b.dataset.areaStep);showStage();}));
   areaDiagram.root.addEventListener('geometrychange',updateArea);updateArea();showStage();
+  let hold=0;autoMotion({id:'area-auto',region:document.querySelector('#area-story'),anchor:document.querySelector('.area-steps'),label:'steps',update:dt=>{hold+=dt;if(hold>=5){hold=0;stage=(stage+1)%3;showStage();}},onPause:()=>{hold=0;areaDiagram.cancelAnimation();}});
 }
 
 const video=document.querySelector('#explainer-video');

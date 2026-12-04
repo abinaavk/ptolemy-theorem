@@ -32,3 +32,26 @@ Ramanujan Day 2026 · “Prove It!” · G12-4 — Abinaav K & Annamalai M.
 - Not tested on physical iOS/Android devices or with a screen reader; automated checks are evidence, not a full accessibility audit.
 - The final-explanation checker looks for key ideas only and cannot judge every valid wording.
 - No live host is configured; GitHub Pages cannot run the Flask routes.
+
+## Automatic demonstrations and layout follow-up · 4 December 2026
+
+- Preserved the published `390831b` tree, which uses the requested `6cfebd0` base.
+- Added automatic angle viewpoints, similarity rotation, Rectangle Bridge steps,
+  familiar-shape cycling, chord movement and circle-to-wave tracing. Every demo
+  has independent play/pause controls and stops for manual input or keyboard
+  focus. Hidden tabs and offscreen demos stop their clocks. System reduced
+  motion disables playback; live regions stay quiet during automatic updates.
+- Similarity rotates about the triangle centroid. Bounds checks pass at maximum
+  scale for nine orientations from −180° to 180°, including the endpoints.
+- The equals badge shares the numeric grid row; its center matches both readings
+  within one pixel at 320, 360, 600, 960 and 1440 px in both themes. Discover's
+  notebook and condition headings now agree with checkpoints 03 and 04.
+- All 15 unique browser scenarios pass across the final full/focused runs: the
+  full run passed 14; the remaining automatic-cycle scenario passed after its
+  test clock was changed to wait for visible animation. Coverage includes full
+  bridge cycling, manual pause/resume, offscreen pause, reduced motion, offline
+  modules, existing proof/video/quiz interactions, and accessibility on all six
+  routes in both themes at desktop and 360 px. Four Flask tests and all existing
+  numerical geometry checks pass. No geometry formula was changed.
+- Visual review used Chromium screenshots. Physical devices and other browser
+  engines were not tested.

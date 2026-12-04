@@ -1,3 +1,4 @@
+import {autoMotion} from './auto-motion.js';
 // Small stand-alone stations. Each runs only if its figure is on the page.
 import {angleAt,TAU} from './geometry.js';
 const $=s=>document.querySelector(s);
@@ -9,14 +10,23 @@ function angleLens(){const svg=$('#angle-svg');svg.replaceChildren();const point
 $('#angle-svg').style.touchAction='none';$('#angle-svg').setAttribute('role','group');
 $('#angle-svg').onpointermove=e=>{const svg=e.currentTarget;if(!svg.dataset.drag)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());let degree=(Math.atan2(p.y-170,p.x-210)*180/Math.PI+360)%360;if(svg.dataset.drag==='D'&&$('#angle-cross').checked)degree=195+(degree-30)/.8;$('#angle-'+svg.dataset.drag.toLowerCase()).value=Math.max(195,Math.min(345,degree));angleLens();};['pointerup','pointercancel','lostpointercapture'].forEach(type=>$('#angle-svg').addEventListener(type,()=>delete $('#angle-svg').dataset.drag));
 ['#angle-a','#angle-d','#angle-cross'].forEach(id=>$(id).oninput=angleLens);$('#angle-reset').onclick=()=>{$('#angle-a').value=225;$('#angle-d').value=300;$('#angle-cross').checked=false;angleLens();};angleLens();
+let phaseA=null,phaseD=null;
+for(const id of ['#angle-a','#angle-d'])$(id).step='.1';
+autoMotion({id:'angle-auto',region:$('#angle-svg').closest('article'),anchor:$('#angle-svg').parentElement,label:'viewpoints',update:dt=>{
+if(phaseA===null){phaseA=Math.asin((Number($('#angle-a').value)-270)/75);phaseD=Math.asin((Number($('#angle-d').value)-270)/75);}phaseA+=dt*.25;phaseD+=dt*.25;$('#angle-a').value=270+75*Math.sin(phaseA);$('#angle-d').value=270+75*Math.sin(phaseD);angleLens();},onPause:()=>{phaseA=null;phaseD=null;}});
 }
+
 if($('#similarity-svg')){
-function similarity(){const svg=$('#similarity-svg');svg.replaceChildren();const scale=Number($('#similarity-scale').value)/100,rotation=Number($('#similarity-rotate').value)*Math.PI/180,flip=$('#similarity-flip').checked?-1:1;const base=[{x:0,y:0},{x:90,y:0},{x:0,y:-120}],fit=p=>({x:120+p.x*.7,y:230+p.y*.7});const target=base.map(p=>fit({x:p.x*2,y:p.y*2}));const moving=base.map(p=>{const x=p.x*scale*flip,y=p.y*scale;return fit({x:x*Math.cos(rotation)-y*Math.sin(rotation),y:x*Math.sin(rotation)+y*Math.cos(rotation)});});for(const [ps,color]of [[target,'var(--amber)'],[moving,'var(--blue)']])svg.append(el('polygon',{points:ps.map(p=>`${p.x},${p.y}`).join(' '),fill:'none',stroke:color,'stroke-width':3}));svg.append(el('text',{x:12,y:24,fill:'var(--muted)','font-size':13},'3 ↔ 6     4 ↔ 8     5 ↔ 10'));$('#similarity-result').textContent=scale===2&&rotation===0&&flip===1?'Matched: each side doubles. Corresponding angles stay equal.':'Try scale factor 2, no flip and 0° rotation. Rotation and reflection change orientation, while similarity preserves all angle sizes.';}
+function similarity(){const svg=$('#similarity-svg');svg.replaceChildren();const scale=Number($('#similarity-scale').value)/100,rotation=Number($('#similarity-rotate').value)*Math.PI/180,flip=$('#similarity-flip').checked?-1:1;const base=[{x:0,y:0},{x:90,y:0},{x:0,y:-120}],fit=p=>({x:120+p.x*.7,y:230+p.y*.7});const target=base.map(p=>fit({x:p.x*2,y:p.y*2}));const moving=base.map(p=>{const x=(p.x-30)*scale*flip,y=(p.y+40)*scale;return fit({x:60+x*Math.cos(rotation)-y*Math.sin(rotation),y:-80+x*Math.sin(rotation)+y*Math.cos(rotation)});});for(const [ps,color]of [[target,'var(--amber)'],[moving,'var(--blue)']])svg.append(el('polygon',{points:ps.map(p=>`${p.x},${p.y}`).join(' '),fill:'none',stroke:color,'stroke-width':3}));svg.append(el('text',{x:12,y:24,fill:'var(--muted)','font-size':13},'3 ↔ 6     4 ↔ 8     5 ↔ 10'));$('#similarity-result').textContent=scale===2&&rotation===0&&flip===1?'Matched: each side doubles. Corresponding angles stay equal.':'Try scale factor 2, no flip and 0° rotation. Rotation and reflection change orientation, while similarity preserves all angle sizes.';}
 ['#similarity-scale','#similarity-rotate','#similarity-flip'].forEach(id=>$(id).oninput=similarity);$('#similarity-match').onclick=()=>{$('#similarity-scale').value=200;$('#similarity-rotate').value=0;$('#similarity-flip').checked=false;similarity();};$('#similarity-reset').onclick=()=>{$('#similarity-scale').value=100;$('#similarity-rotate').value=60;$('#similarity-flip').checked=true;similarity();};similarity();
+$('#similarity-rotate').step='.1';
+autoMotion({id:'similarity-auto',region:$('#similarity-svg').closest('article'),anchor:$('#similarity-svg').parentElement,label:'rotation',update:dt=>{$('#similarity-rotate').value=((Number($('#similarity-rotate').value)+180+dt*24)%360)-180;similarity();}});
 }
+
 if($('#chord-svg')){
 function chord(){const svg=$('#chord-svg');svg.replaceChildren();const t=Number($('#chord-angle').value)*Math.PI/180,a={x:310,y:140},b={x:210+100*Math.cos(t),y:140-100*Math.sin(t)};svg.append(el('circle',{cx:210,cy:140,r:100,fill:'none',stroke:'var(--muted)'}),el('path',{d:`M${a.x} ${a.y}L210 140L${b.x} ${b.y}`,stroke:'var(--muted)'}),el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'var(--teal)','stroke-width':3}));$('#chord-result').textContent=`Radius 1 cm · central angle ${$('#chord-angle').value}° · straight chord ${(2*Math.sin(t/2)).toFixed(4)} cm.`;}
-$('#chord-angle').oninput=chord;chord();
+$('#chord-angle').oninput=chord;chord();$('#chord-angle').step='.1';let direction=1;
+autoMotion({id:'chord-auto',region:$('#chord-svg').closest('article'),anchor:$('#chord-svg').parentElement,label:'chord',update:dt=>{let value=Number($('#chord-angle').value)+direction*dt*18;if(value>=170){value=170;direction=-1;}if(value<=10){value=10;direction=1;}$('#chord-angle').value=value;chord();}});
 }
 if($('#wave-svg')){
 // Circle-to-wave bridge: a rotating point and its height traced as a sine curve.
@@ -28,5 +38,6 @@ const px=cx+r*Math.cos(t),py=yOf(t),wx=xOf(t);
 svg.append(el('line',{x1:cx,y1:cy,x2:px,y2:py,stroke:'var(--brass)','stroke-width':2}),el('line',{x1:px,y1:py,x2:px,y2:cy,stroke:'var(--amber)','stroke-width':2,'stroke-dasharray':'4 4'}),el('line',{x1:px,y1:py,x2:wx,y2:py,stroke:'var(--muted)','stroke-dasharray':'2 5'}),el('circle',{cx:px,cy:py,r:6,fill:'var(--brass)'}),el('circle',{cx:wx,cy:py,r:5,fill:'var(--teal)'}));
 svg.append(el('text',{x:cx-8,y:cy+r+26,fill:'var(--muted)','font-size':13},'θ'),el('text',{x:x1,y:cy+r+26,fill:'var(--muted)','font-size':12,'text-anchor':'end'},'360°'),el('text',{x:x0,y:cy+r+26,fill:'var(--muted)','font-size':12},'0°'));
 $('#wave-result').textContent=`θ = ${deg}° · height sin θ = ${Math.sin(t).toFixed(4)}`;}
-$('#wave-phase').oninput=wave;wave();
+$('#wave-phase').oninput=wave;wave();$('#wave-phase').step='.1';
+autoMotion({id:'wave-auto',region:$('#wave-svg').closest('article'),anchor:$('#wave-svg').parentElement,label:'wave',update:dt=>{$('#wave-phase').value=(Number($('#wave-phase').value)+dt*30)%360;wave();}});
 }
