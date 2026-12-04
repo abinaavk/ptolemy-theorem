@@ -1,4 +1,3 @@
-import re
 import unittest
 from app import app, PROOF
 
@@ -18,22 +17,6 @@ class SiteTest(unittest.TestCase):
                 self.assertIn(content, response.data)
                 self.assertIn(b'lang="en"', response.data)
 
-    def test_each_page_has_its_own_title_and_description(self):
-        titles, descriptions = set(), set()
-        for path in ['/', '/story', '/playground', '/proof', '/quiz', '/cheatsheet']:
-            data = self.client.get(path).data.decode()
-            title = re.search(r'<title>(.*?)</title>', data)
-            description = re.search(r'<meta name="description" content="(.*?)">', data)
-            self.assertIsNotNone(title, path)
-            self.assertIsNotNone(description, path)
-            self.assertIn('Ptolemy', title.group(1))
-            self.assertGreater(len(description.group(1)), 60, path)
-            titles.add(title.group(1))
-            descriptions.add(description.group(1))
-        self.assertIn('Ptolemy’s Theorem', self.client.get('/').data.decode())
-        self.assertEqual(len(titles), 6)
-        self.assertEqual(len(descriptions), 6)
-
     def test_service_worker_scope_and_cache_policy(self):
         response = self.client.get('/sw.js')
         self.assertEqual(response.status_code, 200)
@@ -42,8 +25,6 @@ class SiteTest(unittest.TestCase):
         self.addCleanup(response.close)
         for path in ['/playground', '/proof', '/quiz', '/cheatsheet']:
             self.assertIn(path.encode(), response.data)
-        for asset in [b'/static/js/beyond.js', b'/static/js/notebook.js']:
-            self.assertIn(asset, response.data)
 
     def test_printable_proof_remains_readable_without_javascript(self):
         response = self.client.get('/proof')

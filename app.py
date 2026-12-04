@@ -16,44 +16,27 @@ PROOF = [
 
 @app.get('/')
 def home():
-    return render_template('museum.html', page='museum',
-        title='Ptolemy’s Theorem · four points on one circle',
-        description='Ptolemy’s Theorem for the Grade 12 “Prove It!” entry G12-4: multiply the diagonals of a cyclic quadrilateral and compare with the two opposite-side products added. Drag the pins, predict, prove, and test what happens off the circle.',
-        proof=PROOF)
+    return render_template('museum.html', page='museum', title='A circle. Four points. One beautiful truth.', proof=PROOF)
 
 @app.get('/story')
 def story():
-    return render_template('home.html', page='story',
-        title='The story · Ptolemy’s theorem',
-        description='The story of Ptolemy’s theorem: the cyclic-quadrilateral product identity, the Rectangle Bridge, three worked examples with diagrams and hidden solutions, and a derivation of sin(α+β) from chords, with a one-minute narrated film.',
-        proof=PROOF)
+    return render_template('home.html', page='story', title='The animated story', proof=PROOF)
 
 @app.get('/playground')
 def playground():
-    return render_template('playground.html', page='playground',
-        title='The geometry playground · Ptolemy’s theorem',
-        description='A hands-on geometry playground for Ptolemy’s theorem: drag four points, try presets, unlock them off the circle, and record experiments in the discovery notebook.',
-        proof=PROOF)
+    return render_template('playground.html', page='playground', title='The geometry playground', proof=PROOF)
 
 @app.get('/proof')
 def proof():
-    return render_template('proof.html', page='proof',
-        title='The proof, step by step · Ptolemy’s theorem',
-        description='A seven-step proof of Ptolemy’s theorem: the circle’s equal angles, the point K chosen to make similar triangles, the two products, where the circle is really needed, and the converse off the circle.',
-        proof=PROOF)
+    return render_template('proof.html', page='proof', title='The proof, one idea at a time', proof=PROOF)
 
 @app.get('/quiz')
 def quiz():
-    return render_template('quiz.html', page='quiz',
-        title='Practice · Ptolemy’s theorem',
-        description='Practise Ptolemy’s theorem with fresh numerical problems, eight reasoning checks, and a formula-hidden final explanation challenge.')
+    return render_template('quiz.html', page='quiz', title='Make the theorem yours')
 
 @app.get('/cheatsheet')
 def cheatsheet():
-    return render_template('cheatsheet.html', page='cheatsheet',
-        title='Memory card · Ptolemy’s theorem',
-        description='A one-page printable memory card for Ptolemy’s theorem: the statement, a labelled figure, the proof in seven moves, the off-circle inequality, and the sine addition formula.',
-        proof=PROOF)
+    return render_template('cheatsheet.html', page='cheatsheet', title='Your one-page memory card', proof=PROOF)
 
 @app.get('/sw.js')
 def service_worker():

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
-<meta name="description" content="{{ description|default('Discover Ptolemy’s theorem by dragging, exploring and proving. An interactive geometry observatory for Ramanujan Day 2026.') }}">
-<title>{{ title }}</title>
+<meta name="description" content="Discover Ptolemy’s theorem by dragging, exploring and proving. An interactive geometry observatory for Ramanujan Day 2026.">
+<title>{{ title }} · Ptolemy</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ptolemy-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
 <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
 <link rel="preload" href="{{ url_for('static', filename='fonts/Inter.woff2') }}" as="font" type="font/woff2" crossorigin>
@@ -43,7 +43,7 @@
       <a href="/">Discover</a><a href="/story">Film &amp; story</a><a href="/playground">Playground</a><a href="/proof">Proof</a><a href="/quiz">Practice</a><a href="/cheatsheet">Memory card</a>
     </nav>
     <div class="footer-meta">
-      <span>Ramanujan Day · National Mathematics Day 2026 · “Prove It!” · G12-4</span>
+      <span>Ramanujan Day 2026 · “Prove It!” · G12-4</span>
       <span>Team: <a href="https://abinaavk.com" target="_blank" rel="noopener">Abinaav K</a> &amp; <a href="https://annamalai.techorigin.online" target="_blank" rel="noopener">Annamalai M</a></span>
       <span class="footer-formula"><span class="blue">AC·BD</span> = <span class="teal">AB·CD</span> + <span class="amber">AD·BC</span></span>
     </div>
