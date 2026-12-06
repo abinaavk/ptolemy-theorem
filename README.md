@@ -1,5 +1,12 @@
 # Ptolemy — the geometry observatory
 
+Interactive Flask geometry story to explore and prove Ptolemy’s theorem.
+
+**Tech stack:** Python, Flask, HTML/CSS, SVG and vanilla JavaScript; self-hosted fonts.
+
+**Status:** TODO — owner to confirm active / finished / archived. See the existing verification notes for current implementation limits.
+
+
 A Flask science-museum journey through Ptolemy’s theorem, for Ramanujan Day 2026, **“Prove It!” — G12-4**. Connect four pins, predict a relationship, test it in linked 2D and 3D views, then explain it through angles, similarity and the Rectangle Bridge.
 
 It includes a four-point mission (Connect, Predict, Test, Explain), a linked 2D/3D laboratory, five notebook experiments, an angle lens and triangle cutouts, the seven-step proof, the exact 25 cm template, six quick problems, eight reasoning checks, a formula-hidden final explanation and a narrated one-minute film. Each topic lives on exactly one page. Made by **Abinaav K** ([abinaavk.com](https://abinaavk.com)) and **Annamalai M** ([annamalai.techorigin.online](https://annamalai.techorigin.online)).
@@ -220,3 +227,7 @@ The card uses local fonts and SVG geometry, remains readable without JavaScript,
 ### Clear prediction feedback
 
 Discover keeps the four mission points and removes the depth selector. Step 2 asks which relationship always holds on a circle; a themed, keyboard-accessible popup gives a correct/incorrect verdict, explains the answer and displays the current product totals. Step 3 has an explicit “totals agree / totals differ” prediction, an optional reason, and a check-and-record action. The popup grades that trial using unrounded values (10⁻⁹ cm² tolerance), distinguishes on-circle equality from the off-circle shortfall, and saves the verdict with the measurements. Free-text reasons are retained as notes, not automatically graded. Escape, the close control and Keep exploring dismiss the popup; the next-step link leads to the relevant station. The animation respects reduced motion, and the feedback works offline after the initial cache.
+
+## Reuse
+
+TODO: Confirm whether this project is intended for reuse and choose a project license. Existing dependency/font/vendor notices keep their own terms; they do not license this entire repository.
